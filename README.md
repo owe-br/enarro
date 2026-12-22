@@ -47,8 +47,8 @@ There are templates for a product tour, a how-to, a release demo and a bug repor
 
 Open **Settings**, then **AI**.
 
-- **A key**: OpenAI, Anthropic, Google Gemini, OpenRouter, Groq, DeepSeek, Mistral, xAI, Moonshot (Kimi), Z.ai, OpenCode Go, Together, Fireworks or Cerebras.
-- **A plan you already pay for**: Google Antigravity, ChatGPT or Claude. Google and Anthropic may limit their use outside their own apps.
+- **A key**: OpenAI, Anthropic, Google Gemini, OpenRouter, Groq, DeepSeek, Mistral, xAI, Moonshot (Kimi), Kimi Coding, Z.ai, Qwen, OpenCode Go, Together, Fireworks or Cerebras.
+- **A plan you already pay for**: Google Antigravity, ChatGPT, Claude, OpenCode Zen, Kimi Coding, Grok, Meta Muse or GitHub Copilot. Google and Anthropic may limit their use outside their own apps.
 - **A model on your computer**: Ollama or LM Studio.
 - **Anything else** that follows OpenAI's API format.
 

@@ -26,7 +26,7 @@ With a real Gemini key, on 2026-11-04, the packaged extension made one short voi
 - A real run in the packaged build after the account was removed, from pasting a real Google key to the finished video.
 - A real ElevenLabs or Deepgram key, or a real OpenAI-compatible speech server.
 - Chrome's own permission prompts. Headless Chrome can't show them, so the checks answer them.
-- The ChatGPT, Claude and Google Antigravity sign-ins in the packaged build, and whether their servers accept the header rules in `provider-rules.ts`.
+- The plan sign-ins (ChatGPT, Claude, Google Antigravity, OpenCode Zen, Kimi Coding, Grok, Meta Muse and GitHub Copilot) in the packaged build, and whether their servers accept the header rules in `provider-rules.ts`.
 - Screen and window recordings while the agent works, with the address bar, a separate popup and Chrome's debugging notice in the picture.
 - Recordings of an hour or more, a full disk, denied system permissions and a worker restart while recording.
 - An unattended tab recording longer than 5 minutes, or one whose window is behind another app.
