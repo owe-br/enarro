@@ -3,7 +3,7 @@
   "name": "app.enarro/enarro",
   "title": "Enarro",
   "description": "Ask the Enarro Chrome extension to record real browser videos, then save the ones you approve.",
-  "version": "0.3.35",
+  "version": "0.4.0",
   "websiteUrl": "https://enarro.app",
   "repository": {
     "url": "https://github.com/owe-br/enarro",
@@ -26,7 +26,7 @@
     {
       "registryType": "npm",
       "identifier": "enarro-mcp",
-      "version": "0.3.35",
+      "version": "0.4.0",
       "runtimeHint": "bunx",
       "transport": {
         "type": "stdio"

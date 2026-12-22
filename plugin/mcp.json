@@ -4,7 +4,7 @@
     "enarro": {
       "type": "stdio",
       "command": "bunx",
-      "args": ["enarro-mcp@0.3.35"]
+      "args": ["enarro-mcp@0.4.0"]
     }
   }
 }

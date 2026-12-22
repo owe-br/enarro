@@ -1,7 +1,7 @@
 {
   "name": "enarro",
   "displayName": "Enarro",
-  "version": "0.3.35",
+  "version": "0.4.0",
   "description": "Ask the Enarro Chrome extension to plan and record real browser videos, then save approved recordings locally.",
   "author": {
     "name": "Gustavo Salomé",

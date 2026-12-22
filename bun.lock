@@ -28,7 +28,7 @@
     },
     "apps/extension": {
       "name": "@enarro/extension",
-      "version": "0.3.35",
+      "version": "0.4.0",
       "dependencies": {
         "@enarro/shared": "workspace:*",
         "@enarro/ui": "workspace:*",
@@ -57,7 +57,7 @@
     },
     "apps/mcp": {
       "name": "enarro-mcp",
-      "version": "0.3.35",
+      "version": "0.4.0",
       "bin": {
         "enarro-mcp": "dist/enarro-mcp.js",
       },
