@@ -1,8 +1,8 @@
 /**
- * Chrome Web Store screenshots (1280×800 PNGs in `docs/chrome-web-store/`), one per supported
- * language (`en`, `pt-BR`, `es`): the chat with a run in progress beside the page it records.
- * The goal and folded plan sit below two logged steps and the agent's question about a Send
- * the plan did not mark.
+ * Chrome Web Store screenshots (1280×800 PNGs in `docs/chrome-web-store/`), two per supported
+ * language (`en`, `pt-BR`, `es`), each beside Fennel, a made-up app: the video templates a new chat
+ * opens on (`screenshot-<language>-templates.png`), and a run on its last step
+ * (`screenshot-<language>.png`), with its goal, its plan and the actions it has done.
  *
  *   bun run scripts/shoot-extension.ts
  *
@@ -51,7 +51,7 @@ const GRANTS = ["https://api.openai.com/*", "http://localhost/*"];
 /** A made-up connection. The worker's fetch stand-in answers it; nothing reaches OpenAI. */
 const FAKE_CONNECTION = {
   provider: "openai",
-  model: "fake-model-for-store-screenshots",
+  model: "demo-model",
   apiKey: "fake-key-not-a-real-secret",
 };
 /** Typed in the plan's sign-in field so the agent can fill the fixture's test password. */
@@ -60,48 +60,38 @@ const FAKE_PASSWORD = "fake-fixture-password";
 /** What a person asks and the fake model's plan, written natively per language. */
 const EXAMPLES = {
   en: {
-    goal: "Show how to send a test note.",
+    goal: "Show how to connect a calendar in Fennel.",
     plan: {
-      title: "Send a test note",
+      title: "Connect a calendar in Fennel",
       steps: [
-        "Open the walkthrough",
-        "Sign in with the test password",
-        "Send the test note",
-        "Open the result",
-        "Check the final page",
+        "Open the calendar connection",
+        "Sign in to Fennel ID",
+        "Show the meetings in the week",
       ],
       sites: [],
-      consequentialSteps: [2],
+      consequentialSteps: [],
     },
   },
   "pt-BR": {
-    goal: "Mostre como enviar uma nota de teste.",
+    goal: "Mostre como conectar uma agenda no Fennel.",
     plan: {
-      title: "Enviar uma nota de teste",
-      steps: [
-        "Abrir o passo a passo",
-        "Entrar com a senha de teste",
-        "Enviar a nota de teste",
-        "Abrir o resultado",
-        "Conferir a página final",
-      ],
+      title: "Conectar uma agenda no Fennel",
+      steps: ["Abrir a conexão da agenda", "Entrar no Fennel ID", "Mostrar as reuniões na semana"],
       sites: [],
-      consequentialSteps: [2],
+      consequentialSteps: [],
     },
   },
   es: {
-    goal: "Muestra cómo enviar una nota.",
+    goal: "Muestra cómo conectar un calendario en Fennel.",
     plan: {
-      title: "Enviar una nota de prueba",
+      title: "Conectar un calendario en Fennel",
       steps: [
-        "Abrir el recorrido",
-        "Iniciar sesión con la contraseña de prueba",
-        "Enviar la nota de prueba",
-        "Abrir el resultado",
-        "Revisar la página final",
+        "Abrir la conexión del calendario",
+        "Iniciar sesión en Fennel ID",
+        "Mostrar las reuniones en la semana",
       ],
       sites: [],
-      consequentialSteps: [2],
+      consequentialSteps: [],
     },
   },
 } as const;
@@ -109,16 +99,25 @@ type Locale = keyof typeof EXAMPLES;
 const LOCALES = ["en", "pt-BR", "es"] as const satisfies readonly Locale[];
 const STRINGS: Record<Locale, typeof en> = { en, "pt-BR": ptBR, es };
 
-/**
- * The fake model's run on the fixture: one action per plan step, each on the control the page
- * names. The first two run on their own; the screenshot is the third, a Send on a step the plan
- * did not mark, waiting for Allow.
- */
+/** The fake model's run on Fennel, each action on the control the page names. */
 const ACTIONS = [
-  { tool: "click", control: "Start the walkthrough", path: "/start", step: 1, completedStep: 0 },
-  { tool: "credential", control: "Test password", path: "/details", step: 2, completedStep: 1 },
-  { tool: "click", control: "Send test note", path: "/details", step: 3, completedStep: 2 },
+  { tool: "click", control: "Connect calendar", path: "/fennel", step: 1, completedStep: 0 },
+  {
+    tool: "fill",
+    control: "Email",
+    path: "/fennel/id",
+    step: 2,
+    completedStep: 1,
+    text: "maya@fennel.example",
+  },
+  { tool: "credential", control: "Password", path: "/fennel/id", step: 2, completedStep: 1 },
+  { tool: "click", control: "Continue", path: "/fennel/id", step: 2, completedStep: 1 },
 ] as const;
+const DONE_LABEL = {
+  click: "stepClickDone",
+  fill: "stepFillDone",
+  credential: "stepCredentialDone",
+} as const;
 
 const ResponseSchema = z.object({ ok: z.boolean(), error: z.string().optional() });
 const WireSchema = z.object({
@@ -354,7 +353,7 @@ async function shoot(locale: Locale): Promise<void> {
 
     const fixture = await browser.newPage();
     await fixture.setViewport({ width: PAGE_W, height: H });
-    await fixture.goto(`${PROOF_ORIGIN}/start`, { waitUntil: "load" });
+    await fixture.goto(`${PROOF_ORIGIN}/fennel`, { waitUntil: "load" });
 
     const panel = await browser.newPage();
     await panel.setViewport({ width: PANEL_W, height: H });
@@ -383,12 +382,13 @@ async function shoot(locale: Locale): Promise<void> {
     // Ready when the chat is in this language, bound to the fixture and using the fake provider.
     await panel
       .waitForFunction(
-        (language) =>
+        (language, model) =>
           document.documentElement.lang === language &&
           document.querySelector(".welcome .site-chip") !== null &&
-          document.querySelector(".composer .ai-chip")?.textContent.includes("OpenAI") === true,
+          document.querySelector(".composer .ai-chip")?.textContent.includes(model) === true,
         { timeout: 10_000 },
         locale,
+        FAKE_CONNECTION.model,
       )
       .catch(async () => {
         const state = await panel.evaluate(() => ({
@@ -398,6 +398,21 @@ async function shoot(locale: Locale): Promise<void> {
         }));
         fail(`The ${locale} chat is not ready for the fake OpenAI run: ${JSON.stringify(state)}`);
       });
+
+    const save = async (name: string): Promise<void> => {
+      await fixture.bringToFront();
+      await settle(fixture);
+      const page64 = await fixture.screenshot({ encoding: "base64" });
+      await panel.bringToFront();
+      await settle(panel);
+      const panel64 = await panel.screenshot({ encoding: "base64" });
+      mkdirSync(STORE, { recursive: true });
+      const out = join(STORE, `${name}.png`);
+      writeFileSync(out, await composite(browser, page64, panel64));
+      console.log(`Wrote ${out}`);
+    };
+    await panel.waitForSelector("[data-template]", { timeout: 10_000 });
+    await save(`screenshot-${locale}-templates`);
 
     await panel.type("#chat-input", example.goal);
     await panel.keyboard.press("Enter");
@@ -424,56 +439,39 @@ async function shoot(locale: Locale): Promise<void> {
         ref: control.ref,
         step: action.step,
         completedStep: action.completedStep,
+        ...("text" in action ? { text: action.text } : {}),
       });
     }
-    // The last action asks: its Send may send something, and the plan did not mark its step.
-    await panel.waitForSelector('[data-action-id] [data-action="allow"]:not(:disabled)', {
-      timeout: 15_000,
-    });
+    // The last step only looks at the result. The next request stays open, so the run is still on it.
+    const steps = example.plan.steps;
+    const result = latestPage(await nextModelRequest(worker, "the result"));
+    if (new URL(result.url).pathname !== "/fennel/connected")
+      fail(`The agent should end on /fennel/connected, not ${result.url}.`);
+    await modelReply(worker, "observe", { step: steps.length, completedStep: steps.length - 1 });
+    await nextModelRequest(worker, "the last step");
 
-    // Fold the video list to keep the goal, progress and approval card in the same shot.
-    const phase =
-      '.composer .run-plan [data-phase="plan"] [data-part="plan"][data-state="waiting"]';
-    await panel.click(`${phase}[open] > summary`);
-    const done = ACTIONS.slice(0, -1).map((action) =>
-      action.tool === "credential"
-        ? strings.stepCredentialDone
-        : filled(strings.stepClickDone, { control: action.control }),
-    );
-    const step = example.plan.steps[ACTIONS.length - 1];
-    const stepAt = filled(strings.planStepAt, { current: ACTIONS.length });
     const expected = {
       goal: example.goal,
-      planOpen: false,
-      planLine: `${strings.agentAction} · ${stepAt}`,
-      count: filled(strings.planStepsMarked, {
-        done: done.length,
-        total: example.plan.steps.length,
-      }),
-      bar: `${filled(strings.planProgress, { current: ACTIONS.length, total: example.plan.steps.length })}: ${step}`,
-      rows: done,
-      card: `${stepAt}: ${step}`,
-      control: ACTIONS[ACTIONS.length - 1]?.control,
+      count: filled(strings.planStepsMarked, { done: steps.length - 1, total: steps.length }),
+      bar: `${filled(strings.planProgress, { current: steps.length, total: steps.length })}: ${steps[steps.length - 1]}`,
+      rows: ACTIONS.map(({ tool, control }) => filled(strings[DONE_LABEL[tool]], { control })),
     };
     // Rows are written to the recording's log as each action returns; give the last one a moment.
     await panel
       .waitForFunction(
         (count) => document.querySelectorAll(".chat .trail .journal li:not(.live)").length >= count,
         { timeout: 5_000 },
-        done.length,
+        ACTIONS.length,
       )
       .catch(() => undefined);
-    const shown = await panel.$eval(phase, (list) => ({
+    const shown = await panel.evaluate(() => ({
       goal: document.querySelector(".composer .plan-goal .goal-text")?.textContent,
-      planOpen: list.hasAttribute("open"),
-      planLine: list.querySelector(".plan-phase-current")?.textContent,
-      count: list.querySelector(".plan-phase-count")?.textContent,
+      count: document.querySelector('.composer .run-plan [data-part="plan"] .plan-phase-count')
+        ?.textContent,
       bar: document.querySelector('.live-bar [role="status"]')?.textContent,
       rows: [...document.querySelectorAll(".chat .trail .journal li:not(.live)")].map(
         (row) => row.querySelector(".journal-step")?.firstChild?.textContent,
       ),
-      card: document.querySelector("[data-action-id] .card-heading .hint")?.textContent,
-      control: document.querySelector("[data-action-id] .action-summary dd")?.textContent,
     }));
     if (JSON.stringify(shown) !== JSON.stringify(expected))
       fail(
@@ -482,54 +480,28 @@ async function shoot(locale: Locale): Promise<void> {
         `  shown    ${JSON.stringify(shown)}`,
       );
 
-    // Keep the pointer off the new card's buttons so none of them shows its hover color.
+    // Keep the pointer off the panel's buttons so none of them shows its hover color.
     await panel.mouse.move(1, H - 1);
     await settle(panel);
     const framed = await panel.evaluate(() => {
-      // Focus moves to the newest card's heading. Clear it so every language looks the same.
+      // Clear focus so every language looks the same.
       if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
-      const top = document.querySelector(".live-bar")?.getBoundingClientRect().bottom;
-      const first = document.querySelector(".chat .trail .journal li");
-      const card = document.querySelector("[data-action-id]");
+      const bar = document.querySelector(".live-bar")?.getBoundingClientRect();
       const dock = document.querySelector(".composer")?.getBoundingClientRect();
-      const goal = document.querySelector(".composer .goal-text")?.getBoundingClientRect();
-      const step = document.querySelector(".composer .plan-phase-current")?.getBoundingClientRect();
-      if (top === undefined || !first || !card || !dock || !goal || !step) return null;
-      // The request is pinned below the card. Frame both logged rows above it, clear of both bars.
-      const room =
-        dock.top - top - (card.getBoundingClientRect().bottom - first.getBoundingClientRect().top);
-      window.scrollBy(
-        0,
-        first.getBoundingClientRect().top - top - Math.min(12, Math.max(0, room) / 2),
-      );
-      const rowsTop = first.getBoundingClientRect().top;
-      const cardBottom = card.getBoundingClientRect().bottom;
-      const fits =
-        rowsTop >= top &&
-        cardBottom <= dock.top &&
-        goal.height > 0 &&
-        goal.top >= dock.top &&
-        step.height > 0 &&
-        step.bottom <= innerHeight;
-      return { fits, room, top, rowsTop, cardBottom, dockTop: dock.top, goal, step };
+      const rows = [...document.querySelectorAll(".chat .trail .journal li")];
+      if (!bar || !dock || !rows[0]) return null;
+      window.scrollBy(0, rows[0].getBoundingClientRect().top - bar.bottom - 12);
+      const top = rows[0].getBoundingClientRect().top;
+      const bottom = rows.at(-1)?.getBoundingClientRect().bottom ?? Infinity;
+      return { fits: top >= bar.bottom && bottom <= dock.top, bar, dock, top, bottom };
     });
     if (!framed?.fits)
       fail(
-        `The ${locale} request, plan line, steps and approval card do not fit in one ${H} px panel:`,
+        `The ${locale} log does not fit between the recording bar and the plan in one ${H} px panel:`,
         `  ${JSON.stringify(framed)}`,
       );
 
-    await fixture.bringToFront();
-    await settle(fixture);
-    const page64 = await fixture.screenshot({ encoding: "base64" });
-    await panel.bringToFront();
-    await settle(panel);
-    const panel64 = await panel.screenshot({ encoding: "base64" });
-
-    mkdirSync(STORE, { recursive: true });
-    const out = join(STORE, `screenshot-${locale}.png`);
-    writeFileSync(out, await composite(browser, page64, panel64));
-    console.log(`Wrote ${out}`);
+    await save(`screenshot-${locale}`);
   } finally {
     await browser.close();
   }
