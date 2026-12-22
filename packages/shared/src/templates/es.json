@@ -1,0 +1,95 @@
+{
+  "google-oauth": {
+    "name": "Verificación de Google",
+    "summary": "Para que Google apruebe el acceso de tu app a Gmail, Drive, Calendar y otros datos.",
+    "starter": "Graba el vídeo para la verificación OAuth de Google. Mi app pide estos permisos (scopes): ",
+    "before": [
+      "Usa una cuenta de prueba que aún no esté conectada a tu app.",
+      "El nombre de tu app debe ser el mismo en el vídeo y en la pantalla de consentimiento.",
+      "Graba la ventana del navegador, porque Google revisa la barra de direcciones."
+    ],
+    "after": [
+      "La barra de direcciones muestra el client ID de OAuth en la pantalla de consentimiento de Google.",
+      "La pantalla de consentimiento está en inglés y muestra los mismos permisos que enviaste.",
+      "Cada permiso se usa al menos una vez.",
+      "Sube el vídeo a YouTube como No listado y pega el enlace en el formulario de Google."
+    ]
+  },
+  "meta-app-review": {
+    "name": "Revisión de apps de Meta",
+    "summary": "Para que Meta apruebe un permiso de Facebook, Instagram o WhatsApp.",
+    "starter": "Graba el vídeo para la revisión de apps de Meta. El permiso es: ",
+    "before": [
+      "Haz un vídeo por cada permiso.",
+      "Cierra la sesión en tu app para que el vídeo muestre todo el inicio de sesión.",
+      "Pon tu app en inglés si tiene esa opción."
+    ],
+    "after": [
+      "El vídeo empieza sin sesión iniciada y muestra todo el inicio de sesión.",
+      "Se ve cómo se concede el permiso y cómo se usa después.",
+      "El texto en pantalla se lee bien. Meta pide 1080p o más.",
+      "Añade el vídeo en el apartado de ese permiso, en el formulario de revisión."
+    ]
+  },
+  "tiktok-app-review": {
+    "name": "Revisión de apps de TikTok",
+    "summary": "Para que TikTok apruebe los productos y permisos que usa tu app.",
+    "starter": "Graba el vídeo para la revisión de apps de TikTok. Mi app usa estos productos y permisos: ",
+    "before": [
+      "Si TikTok nunca aprobó tu app, configura antes su sandbox.",
+      "Usa la misma dirección web que le diste a TikTok.",
+      "Quita los productos y permisos que no usas. Retrasan la revisión."
+    ],
+    "after": [
+      "Todos los productos y permisos se usan en el vídeo.",
+      "La dirección web es la que le diste a TikTok.",
+      "El archivo pesa 50 MB o menos. Puedes enviar hasta 5 vídeos.",
+      "Súbelo en la sección App review de la página de tu app."
+    ]
+  },
+  "slack-marketplace": {
+    "name": "Slack Marketplace",
+    "summary": "Para que Slack revise tu app nueva o una actualización.",
+    "starter": "Graba el vídeo para la revisión de Slack Marketplace. Mi app ",
+    "before": [
+      "Usa un espacio de trabajo con datos inventados.",
+      "Desinstala antes la app para que el vídeo muestre la instalación."
+    ],
+    "after": [
+      "El vídeo muestra la instalación, la configuración, cada función y la desinstalación.",
+      "No aparece ningún editor de código ni terminal.",
+      "Envía el enlace con tu solicitud."
+    ]
+  },
+  "tour": {
+    "name": "Recorrido del producto",
+    "summary": "Un minuto que enseña a quien acaba de llegar qué hace tu app.",
+    "starter": "Haz un recorrido de un minuto por esta app para quien acaba de registrarse. Muestra las áreas principales y para qué sirve cada una.",
+    "before": ["Usa una cuenta con contenido. Una página vacía no enseña nada."],
+    "after": ["No aparece ningún dato personal.", "Alguien nuevo sabría qué hacer primero."]
+  },
+  "how-to": {
+    "name": "Tutorial",
+    "summary": "Una tarea, clic a clic, para tu página de ayuda.",
+    "starter": "Muestra paso a paso cómo ",
+    "before": ["Elige una tarea por vídeo."],
+    "after": ["Todos los clics se ven en pantalla.", "El final muestra que funcionó."]
+  },
+  "release": {
+    "name": "Novedad del producto",
+    "summary": "30 segundos que muestran qué hay de nuevo.",
+    "starter": "Haz una demo de 30 segundos de la novedad: ",
+    "before": ["La novedad ya debe funcionar en la app que vas a grabar."],
+    "after": ["La novedad aparece en los primeros segundos.", "No aparece ningún dato personal."]
+  },
+  "bug": {
+    "name": "Reporte de error",
+    "summary": "Muestra un problema a quien lo va a corregir.",
+    "starter": "Graba este problema para que el equipo lo corrija: ",
+    "before": ["Escribe qué haces, qué esperabas y qué pasa."],
+    "after": [
+      "El error se puede leer en pantalla.",
+      "Descarga también el registro de acciones. Muestra cada paso con su hora."
+    ]
+  }
+}

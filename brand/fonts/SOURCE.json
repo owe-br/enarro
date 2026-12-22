@@ -1,0 +1,20 @@
+{
+  "family": "Schibsted Grotesk",
+  "use": "Share cards and the lockup, drawn by scripts/gen-brand-assets.ts. resvg cannot read woff2 or variable fonts, so this folder holds static TrueType instances.",
+  "source": "https://github.com/google/fonts/blob/main/ofl/schibstedgrotesk/SchibstedGrotesk%5Bwght%5D.ttf",
+  "sourceSha256": "6ceeadf6be8e1fd7687011c7fa38ed0edd1abe967a0b73d97caec183552e823d",
+  "sourceRepository": "https://github.com/schibsted/schibsted-grotesk",
+  "license": "OFL-1.1",
+  "licenseFile": "OFL.txt",
+  "files": {
+    "SchibstedGrotesk-Regular.ttf": {
+      "weight": 400,
+      "sha256": "5b39e626e171e514e2d4a5012ba4f09a2dae9d764d9839d535ca7ea08c289b8e"
+    },
+    "SchibstedGrotesk-Bold.ttf": {
+      "weight": 700,
+      "sha256": "4f452d74244d141eb7a8c0c1a799a2018249a88561874fa911b0d18fa39303cf"
+    }
+  },
+  "modifications": "Cut from the variable font at wght=400 and wght=700 with fontTools 4.68.0 (fonttools varLib.instancer --static --update-name-table), then reduced to U+0020-007E, U+00A0-00FF, U+2013, U+2018-201D, U+2022 and U+2026 with every layout feature kept (pyftsubset --layout-features='*'). That covers English, Brazilian Portuguese and Spanish."
+}

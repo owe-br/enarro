@@ -1,0 +1,45 @@
+{
+  "name": "enarro-mcp",
+  "description": "Local MCP server that lets Claude Code, Cursor, Codex or any MCP client ask the Enarro Chrome extension to record real browser videos",
+  "version": "0.3.35",
+  "type": "module",
+  "license": "MIT",
+  "author": "Gustavo Salomé <contato@openwings.com.br>",
+  "homepage": "https://enarro.app",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/owe-br/enarro.git",
+    "directory": "apps/mcp"
+  },
+  "keywords": [
+    "mcp",
+    "browser",
+    "chrome",
+    "video",
+    "recording",
+    "demo",
+    "enarro"
+  ],
+  "mcpName": "app.enarro/enarro",
+  "bin": {
+    "enarro-mcp": "dist/enarro-mcp.js"
+  },
+  "files": [
+    "dist/enarro-mcp.js"
+  ],
+  "scripts": {
+    "start": "bun src/index.ts",
+    "build": "bun build --target=bun src/index.ts --outfile dist/enarro-mcp.js",
+    "prepack": "bun build --target=bun src/index.ts --outfile dist/enarro-mcp.js",
+    "typecheck": "tsc --noEmit",
+    "lint": "oxlint -c ../../.oxlintrc.json src smoke.ts"
+  },
+  "devDependencies": {
+    "@enarro/shared": "workspace:*",
+    "@modelcontextprotocol/sdk": "catalog:",
+    "@types/bun": "catalog:",
+    "typescript": "catalog:",
+    "vitest": "catalog:",
+    "zod": "catalog:"
+  }
+}

@@ -1,0 +1,98 @@
+{
+  "google-oauth": {
+    "name": "Verificação do Google",
+    "summary": "Para o Google liberar o acesso do seu app ao Gmail, Drive, Agenda e outros dados.",
+    "starter": "Grave o vídeo da verificação OAuth do Google. Meu app pede estes escopos: ",
+    "before": [
+      "Use uma conta de teste que ainda não esteja conectada ao seu app.",
+      "O nome do app precisa ser o mesmo no vídeo e na tela de consentimento.",
+      "Grave a janela do navegador, porque o Google confere a barra de endereço."
+    ],
+    "after": [
+      "A barra de endereço mostra o client ID do OAuth na tela de consentimento do Google.",
+      "A tela de consentimento está em inglês e lista os mesmos escopos que você enviou.",
+      "Cada escopo é usado pelo menos uma vez.",
+      "Suba o vídeo no YouTube como Não listado e cole o link no formulário do Google."
+    ]
+  },
+  "meta-app-review": {
+    "name": "Análise de app da Meta",
+    "summary": "Para a Meta liberar uma permissão do Facebook, Instagram ou WhatsApp.",
+    "starter": "Grave o vídeo da análise de app da Meta. A permissão é: ",
+    "before": [
+      "Faça um vídeo para cada permissão.",
+      "Saia da sua conta no app, para o vídeo mostrar o login inteiro.",
+      "Deixe o app em inglês, se ele tiver essa opção."
+    ],
+    "after": [
+      "O vídeo começa sem ninguém logado e mostra o login inteiro.",
+      "Dá para ver a permissão sendo concedida e depois usada.",
+      "Dá para ler o que está na tela. A Meta pede 1080p ou mais.",
+      "Anexe o vídeo no item dessa permissão, no formulário da análise."
+    ]
+  },
+  "tiktok-app-review": {
+    "name": "Análise de app do TikTok",
+    "summary": "Para o TikTok liberar os produtos e escopos que seu app usa.",
+    "starter": "Grave o vídeo da análise de app do TikTok. Meu app usa estes produtos e escopos: ",
+    "before": [
+      "Se o TikTok nunca aprovou seu app, configure o sandbox antes.",
+      "Use o mesmo endereço de site que você informou ao TikTok.",
+      "Remova os produtos e escopos que você não usa. Eles atrasam a análise."
+    ],
+    "after": [
+      "Todos os produtos e escopos são usados no vídeo.",
+      "O endereço do site é o que você informou ao TikTok.",
+      "O arquivo tem até 50 MB. Dá para enviar até 5 vídeos.",
+      "Envie o arquivo na seção App review da página do seu app."
+    ]
+  },
+  "slack-marketplace": {
+    "name": "Slack Marketplace",
+    "summary": "Para o Slack analisar seu app novo ou uma atualização dele.",
+    "starter": "Grave o vídeo da análise do Slack Marketplace. Meu app ",
+    "before": [
+      "Use um workspace com dados inventados.",
+      "Desinstale o app antes, para o vídeo mostrar a instalação."
+    ],
+    "after": [
+      "O vídeo mostra a instalação, a configuração, cada função e a desinstalação.",
+      "Não aparece editor de código nem terminal.",
+      "Envie o link junto com o pedido de análise."
+    ]
+  },
+  "tour": {
+    "name": "Tour do produto",
+    "summary": "Um minuto que mostra a quem chegou agora o que seu app faz.",
+    "starter": "Faça um tour de um minuto deste app para quem acabou de criar a conta. Mostre as áreas principais e para que serve cada uma.",
+    "before": ["Use uma conta com conteúdo. Página vazia não ensina nada."],
+    "after": ["Nenhum dado pessoal aparece na tela.", "Quem é novo sabe o que fazer primeiro."]
+  },
+  "how-to": {
+    "name": "Passo a passo",
+    "summary": "Uma tarefa, clique por clique, para sua página de ajuda.",
+    "starter": "Mostre passo a passo como ",
+    "before": ["Escolha uma tarefa por vídeo."],
+    "after": ["Todos os cliques aparecem na tela.", "O final mostra que deu certo."]
+  },
+  "release": {
+    "name": "Novidade do produto",
+    "summary": "30 segundos que mostram o que mudou.",
+    "starter": "Faça uma demonstração de 30 segundos da novidade: ",
+    "before": ["A novidade já precisa funcionar no app que você vai gravar."],
+    "after": [
+      "A novidade aparece logo nos primeiros segundos.",
+      "Nenhum dado pessoal aparece na tela."
+    ]
+  },
+  "bug": {
+    "name": "Relato de erro",
+    "summary": "Mostre um problema a quem vai corrigir.",
+    "starter": "Grave este problema para a equipe corrigir: ",
+    "before": ["Escreva o que você faz, o que esperava e o que acontece."],
+    "after": [
+      "Dá para ler o erro na tela.",
+      "Baixe também o registro de ações. Ele lista cada passo com o horário."
+    ]
+  }
+}

@@ -1,0 +1,39 @@
+/* The kinds of video on the empty chat, the picked one's notes and the finished video's checks. */
+
+.template-group {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.template-group h2 {
+  font-size: var(--text-secondary);
+  line-height: var(--leading-secondary);
+  color: var(--muted);
+}
+
+.template-brief h3 {
+  font-size: var(--text-secondary);
+  line-height: var(--leading-secondary);
+  color: var(--muted);
+}
+
+.check-list {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.check-list li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--space-2);
+  overflow-wrap: anywhere;
+}
+
+/* The mark sits on the first line of a note that wraps. */
+.check-list .icon {
+  margin-block-start: calc((1lh - 1rem) / 2);
+  color: var(--muted);
+}

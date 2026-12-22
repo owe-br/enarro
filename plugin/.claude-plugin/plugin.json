@@ -1,0 +1,19 @@
+{
+  "name": "enarro",
+  "displayName": "Enarro",
+  "version": "0.3.35",
+  "description": "Ask the Enarro Chrome extension to plan and record real browser videos, then save approved recordings locally.",
+  "author": {
+    "name": "Gustavo Salomé",
+    "email": "contato@openwings.com.br",
+    "url": "https://enarro.app"
+  },
+  "homepage": "https://enarro.app",
+  "repository": "https://github.com/owe-br/plugins",
+  "license": "MIT",
+  "keywords": ["browser", "chrome", "video", "recording", "demo", "enarro"],
+  "icon": "./assets/logo.png",
+  "documentationUrl": "https://enarro.app",
+  "privacyPolicyUrl": "https://enarro.app/privacy",
+  "termsOfServiceUrl": "https://enarro.app/terms"
+}

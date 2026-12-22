@@ -1,0 +1,98 @@
+{
+  "google-oauth": {
+    "name": "Google verification",
+    "summary": "For Google to approve your app's access to Gmail, Drive, Calendar and other data.",
+    "starter": "Record the video for Google's OAuth verification. My app asks for these scopes: ",
+    "before": [
+      "Use a test account that isn't connected to your app yet.",
+      "Your app's name must be the same on the consent screen and in the video.",
+      "Record the browser window, because Google checks the address bar."
+    ],
+    "after": [
+      "The address bar shows your OAuth client ID on Google's consent screen.",
+      "The consent screen is in English and lists the same scopes you submitted.",
+      "Every scope is used at least once.",
+      "Upload the video to YouTube as Unlisted and paste the link in the Google form."
+    ]
+  },
+  "meta-app-review": {
+    "name": "Meta App Review",
+    "summary": "For Meta to approve a Facebook, Instagram or WhatsApp permission.",
+    "starter": "Record the video for Meta's App Review. The permission is: ",
+    "before": [
+      "Make one video for each permission.",
+      "Sign out of your app, so the video shows the whole login.",
+      "Set your app to English if it has an English version."
+    ],
+    "after": [
+      "The video starts signed out and shows the whole login.",
+      "You can see the permission being granted and then used.",
+      "The words on screen are easy to read. Meta asks for 1080p or better.",
+      "Add the video to that permission's entry in the App Review form."
+    ]
+  },
+  "tiktok-app-review": {
+    "name": "TikTok app review",
+    "summary": "For TikTok to approve the products and scopes your app uses.",
+    "starter": "Record the video for TikTok's app review. My app uses these products and scopes: ",
+    "before": [
+      "If TikTok never approved your app, set up its sandbox first.",
+      "Use the same website address you gave TikTok.",
+      "Remove the products and scopes you don't use. They delay the review."
+    ],
+    "after": [
+      "Every product and scope is used in the video.",
+      "The website address is the one you gave TikTok.",
+      "The file has 50 MB or less. You can send up to 5 videos.",
+      "Upload it in the App review section of your app's page."
+    ]
+  },
+  "slack-marketplace": {
+    "name": "Slack Marketplace",
+    "summary": "For Slack to review your new app or an update to it.",
+    "starter": "Record the video for the Slack Marketplace review. My app ",
+    "before": [
+      "Use a workspace with made-up data.",
+      "Uninstall the app first, so the video can show the installation."
+    ],
+    "after": [
+      "The video shows the install, the setup, every feature and the uninstall.",
+      "No code editor or terminal appears.",
+      "Send the link with your submission."
+    ]
+  },
+  "tour": {
+    "name": "Product tour",
+    "summary": "One minute that shows new people what your app does.",
+    "starter": "Make a one-minute tour of this app for people who just signed up. Show the main areas and what each one is for.",
+    "before": ["Use an account with content in it. Empty pages teach nothing."],
+    "after": ["No private data appears on screen.", "Someone new would know what to do first."]
+  },
+  "how-to": {
+    "name": "How-to video",
+    "summary": "One task, click by click, for your help page.",
+    "starter": "Show step by step how to ",
+    "before": ["Choose one task per video."],
+    "after": ["Every click is on screen.", "The end shows that it worked."]
+  },
+  "release": {
+    "name": "Release demo",
+    "summary": "30 seconds that show what's new.",
+    "starter": "Make a 30-second demo of what's new: ",
+    "before": ["The new feature must already work in the app you will record."],
+    "after": [
+      "The new feature shows up in the first seconds.",
+      "No private data appears on screen."
+    ]
+  },
+  "bug": {
+    "name": "Bug report",
+    "summary": "Show a problem to whoever will fix it.",
+    "starter": "Record this problem so the team can fix it: ",
+    "before": ["Write what you do, what you expect and what happens instead."],
+    "after": [
+      "The error can be read on screen.",
+      "Download the action log too. It lists each step with its time."
+    ]
+  }
+}

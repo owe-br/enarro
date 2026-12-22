@@ -1,0 +1,52 @@
+{
+  "recordedAt": "2026-11-05T06:56:27.834Z",
+  "browser": "Chrome/151.0.7922.47",
+  "language": "en",
+  "source": "Real tab capture through the built Enarro extension, driven by a real model. Fennel is a made-up app served by scripts/proof-server.ts.",
+  "scripted": false,
+  "provider": "Google Gemini, the person's own key",
+  "model": "gemini-3.8-flash",
+  "goal": "Make a help video that shows how to connect a calendar in Fennel. I'll sign in to Fennel ID myself.",
+  "modelCalls": 5,
+  "simulations": "Headless Chrome shows no permission prompt, so this script answered Chrome's host-permission prompt for the model's host. The script also played the person: it answered the agent, pressed Start recording, allowed each action and signed in at Fennel ID with made-up values while it had control. No capture or model response was simulated.",
+  "realAccounts": false,
+  "audio": false,
+  "untouchedVideo": true,
+  "minimumHoldSeconds": 0,
+  "captureDurationMs": 21390.399999976158,
+  "chunks": 4,
+  "bytes": 117367,
+  "media": {
+    "width": 1280,
+    "height": 720,
+    "durationSeconds": 18.565133,
+    "mimeType": "video/mp4;codecs=avc3"
+  },
+  "files": [
+    {
+      "name": "poster.webp",
+      "bytes": 17768,
+      "sha256": "d4273b58a47cecb24d62763a05d3d2226b431c3a0ed60ade066b4a2bc9c44fcf"
+    },
+    {
+      "name": "walkthrough.mp4",
+      "bytes": 117367,
+      "sha256": "027652716aec01a31f2bab3ccae17bef846e507dc562ec6ed0a25b04a8ad3d3d"
+    },
+    {
+      "name": "walkthrough.json",
+      "bytes": 2269,
+      "sha256": "d0b0365b635550dd9716cac70df2ecb2f82201bfe569b382585e80ce5426ba58"
+    },
+    {
+      "name": "walkthrough.md",
+      "bytes": 1034,
+      "sha256": "2309c2407b687bea1a458d80a79ce361b13236ec262e5035d201894d238e36cf"
+    },
+    {
+      "name": "walkthrough.vtt",
+      "bytes": 105,
+      "sha256": "df47d0e09ab7d41f76b8470a4baf4b8e9209cd19b4aa604054defae63eac51cb"
+    }
+  ]
+}

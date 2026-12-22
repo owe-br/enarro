@@ -1,0 +1,40 @@
+{
+  "name": "@enarro/extension",
+  "version": "0.3.35",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wxt",
+    "build": "wxt build",
+    "pack": "wxt zip",
+    "typecheck": "wxt prepare && tsc --noEmit",
+    "lint": "oxlint -c .oxlintrc.json",
+    "test": "vitest run",
+    "postinstall": "wxt prepare"
+  },
+  "dependencies": {
+    "@enarro/shared": "workspace:*",
+    "@enarro/ui": "workspace:*",
+    "@gusnips/react": "catalog:",
+    "@providerkit/agents": "catalog:",
+    "@providerkit/core": "catalog:",
+    "i18next": "catalog:",
+    "mediabunny": "catalog:",
+    "react": "catalog:",
+    "react-dom": "catalog:",
+    "react-i18next": "catalog:",
+    "zod": "catalog:"
+  },
+  "devDependencies": {
+    "@gusnips/vite": "catalog:",
+    "@types/chrome": "catalog:",
+    "@types/react": "catalog:",
+    "@types/react-dom": "catalog:",
+    "@wxt-dev/module-react": "catalog:",
+    "fake-indexeddb": "catalog:",
+    "typescript": "catalog:",
+    "vitest": "catalog:",
+    "vite": "catalog:",
+    "wxt": "catalog:"
+  }
+}

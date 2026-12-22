@@ -1,0 +1,6822 @@
+@import "@enarro/ui/base.css";
+
+/* Page frame. Colors, type, radii, shadows and motion come from @enarro/ui tokens. */
+:root {
+  --gutter: 2rem;
+  --content: 86rem;
+  --section-space: clamp(4rem, 8vw, 7rem);
+  /* Deep graphite blocks: primary in the light theme, a raised surface in the dark one. */
+  --deep: var(--primary);
+  --deep-ink: var(--primary-ink);
+  --deep-muted: color-mix(in srgb, var(--primary-ink) 80%, var(--primary));
+  --deep-button: var(--primary-ink);
+  --deep-button-ink: var(--primary);
+  /* The big tinted areas: the job bands and the film's frame with its four chapter tints. */
+  --area-butter: var(--tint-butter);
+  --area-sky: var(--tint-sky);
+  --area-rose: var(--tint-rose);
+  --area-stone: var(--tint-stone);
+}
+
+/* Written twice, like the tokens: for the person's choice, and for a page the theme script has not
+   reached (scripts off), which follows the system. Screen only, like the tokens: paper stays light. */
+@media screen {
+  :root[data-theme="dark"] {
+    --deep: var(--surface-hover);
+    --deep-ink: var(--ink);
+    --deep-muted: var(--muted);
+    --deep-button: var(--primary);
+    --deep-button-ink: var(--primary-ink);
+    /* Cards and chips need the tints at full strength, but a whole section of them is loud on a
+       near-black page: the big areas take a third of each, so they stay a step above the ground. */
+    --area-butter: color-mix(in srgb, var(--tint-butter) 30%, var(--ground));
+    --area-sky: color-mix(in srgb, var(--tint-sky) 30%, var(--ground));
+    --area-rose: color-mix(in srgb, var(--tint-rose) 30%, var(--ground));
+    --area-stone: color-mix(in srgb, var(--tint-stone) 30%, var(--ground));
+  }
+}
+
+@media screen and (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    --deep: var(--surface-hover);
+    --deep-ink: var(--ink);
+    --deep-muted: var(--muted);
+    --deep-button: var(--primary);
+    --deep-button-ink: var(--primary-ink);
+    --area-butter: color-mix(in srgb, var(--tint-butter) 30%, var(--ground));
+    --area-sky: color-mix(in srgb, var(--tint-sky) 30%, var(--ground));
+    --area-rose: color-mix(in srgb, var(--tint-rose) 30%, var(--ground));
+    --area-stone: color-mix(in srgb, var(--tint-stone) 30%, var(--ground));
+  }
+}
+
+@media (max-width: 40rem) {
+  :root {
+    --gutter: 1.25rem;
+  }
+}
+
+html {
+  scroll-padding-top: 6rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  min-width: 280px;
+}
+
+h1,
+h2,
+h3,
+p,
+figure,
+ol,
+ul {
+  margin: 0;
+}
+
+ol,
+ul {
+  padding: 0;
+  list-style: none;
+}
+
+a {
+  text-decoration-thickness: 1px;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.icon {
+  flex: none;
+}
+
+.skip {
+  position: absolute;
+  top: var(--space-3);
+  left: var(--space-4);
+  z-index: 50;
+  padding: 0.625rem 1rem;
+  border-radius: var(--radius-control);
+  background: var(--primary);
+  color: var(--primary-ink);
+  translate: 0 -200%;
+}
+
+.skip:focus {
+  translate: 0 0;
+}
+
+/* Buttons and links that look like buttons. */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: var(--target-min);
+  padding: 0 var(--space-5);
+  border: 1px solid transparent;
+  border-radius: var(--radius-control);
+  font-weight: 650;
+  text-align: center;
+  text-decoration: none;
+  transition:
+    transform var(--duration-press) var(--ease-settle),
+    background-color var(--duration-settle) var(--ease-settle);
+}
+
+.button:active {
+  transform: scale(var(--press-scale));
+}
+
+.button.large {
+  min-height: 3.25rem;
+  padding-inline: var(--space-6);
+  font-size: 1.0625rem;
+}
+
+.button.primary {
+  background: var(--primary);
+  color: var(--primary-ink);
+}
+
+.button.primary:active {
+  background: var(--primary-pressed);
+}
+
+.button.quiet {
+  background: var(--quiet);
+  color: var(--quiet-ink);
+}
+
+.button.quiet:active {
+  background: var(--quiet-pressed);
+}
+
+.button.inverse {
+  background: var(--deep-button);
+  color: var(--deep-button-ink);
+}
+
+.button.on-deep {
+  border-color: color-mix(in srgb, var(--deep-ink) 55%, transparent);
+  color: var(--deep-ink);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .button.primary:hover:not(:active) {
+    background: var(--primary-hover);
+  }
+
+  .button.quiet:hover:not(:active) {
+    background: var(--quiet-hover);
+  }
+
+  .button.inverse:hover:not(:active),
+  .button.on-deep:hover:not(:active) {
+    background: color-mix(in srgb, var(--deep-ink) 14%, var(--deep));
+  }
+
+  .button.inverse:hover:not(:active) {
+    background: color-mix(in srgb, var(--deep-button) 88%, var(--deep));
+  }
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+/* Floating nav. */
+.topbar {
+  position: sticky;
+  top: var(--space-3);
+  z-index: 20;
+  width: min(100% - 2 * var(--gutter), var(--content));
+  margin: var(--space-3) auto 0;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 4rem;
+  padding: var(--space-2) var(--space-2) var(--space-2) var(--space-4);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+  box-shadow: var(--shadow-rest);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: var(--target-min);
+  min-height: var(--target-min);
+  color: var(--ink);
+  font-size: 1.375rem;
+  font-weight: 750;
+  letter-spacing: -0.03em;
+  text-decoration: none;
+}
+
+.brand img {
+  display: block;
+  flex: none;
+}
+
+.nav > .button {
+  white-space: nowrap;
+}
+
+.nav-links {
+  display: flex;
+  gap: var(--space-1);
+  margin-left: var(--space-4);
+}
+
+.nav-links a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--target-min);
+  min-height: var(--target-min);
+  padding-inline: var(--space-3);
+  border-radius: var(--radius-control);
+  color: var(--ink);
+  font-weight: 550;
+  text-decoration: none;
+}
+
+/* Help (Portuguese pages only) and the nav's two native menus, language and theme. Whichever comes
+   first pushes the group to the right. */
+.menu {
+  position: relative;
+}
+
+.help,
+.nav > :not(.help) + .lang {
+  margin-left: auto;
+}
+
+.help,
+.menu summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  min-height: var(--target-min);
+  padding-inline: var(--space-3);
+  border-radius: var(--radius-control);
+  color: var(--ink);
+  font-weight: 550;
+  text-decoration: none;
+  list-style: none;
+  cursor: pointer;
+}
+
+.help:active {
+  background: var(--surface-pressed);
+}
+
+.menu summary::-webkit-details-marker {
+  display: none;
+}
+
+.lang[open] summary .icon:last-child {
+  rotate: 180deg;
+}
+
+.menu-panel {
+  position: absolute;
+  top: calc(100% + var(--space-2));
+  right: 0;
+  z-index: 30;
+  min-width: 11rem;
+  padding: var(--space-2);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+  box-shadow: var(--shadow-layer);
+}
+
+.lang a {
+  display: flex;
+  align-items: center;
+  min-height: var(--target-min);
+  padding-inline: var(--space-3);
+  border-radius: var(--radius-small);
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.lang a[aria-current="page"] {
+  background: var(--tint-stone);
+  font-weight: 700;
+}
+
+/* Theme choice: one icon on the nav button (the current choice), three radios in the menu and, on a
+   phone, in the footer. The script that sets the theme also reveals them. */
+.theme summary {
+  justify-content: center;
+  min-width: var(--target-min);
+  padding-inline: 0;
+}
+
+.theme-icon {
+  display: inline-flex;
+}
+
+.theme[data-mode="light"] .theme-icon:not(.theme-icon-light),
+.theme[data-mode="dark"] .theme-icon:not(.theme-icon-dark),
+.theme[data-mode="system"] .theme-icon:not(.theme-icon-system) {
+  display: none;
+}
+
+.theme-choice {
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.theme-choice legend {
+  padding: var(--space-1) var(--space-3);
+  color: var(--muted);
+  font-size: var(--text-secondary);
+  font-weight: 600;
+}
+
+.theme-option {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: var(--target-min);
+  padding-inline: var(--space-3);
+  border-radius: var(--radius-small);
+  cursor: pointer;
+}
+
+.theme-option input {
+  margin: 0;
+  margin-inline-start: auto;
+}
+
+.theme-option:has(input:checked) {
+  background: var(--tint-stone);
+  font-weight: 700;
+}
+
+.theme-option:has(input:focus-visible) {
+  outline: var(--focus-width) solid var(--focus);
+  outline-offset: var(--focus-gap);
+}
+
+.theme-option input:focus-visible {
+  outline: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .nav-links a:hover,
+  .help:hover:not(:active),
+  .menu summary:hover,
+  .lang a:hover,
+  .theme-option:hover {
+    background: var(--surface-hover);
+  }
+}
+
+@media (forced-colors: active) {
+  /* Forced colors drop the panel's fill and shadow, so it keeps an edge. */
+  .menu-panel {
+    outline: 1px solid CanvasText;
+  }
+}
+
+@media (max-width: 70rem) {
+  .nav-links {
+    display: none;
+  }
+}
+
+/* The nav has no room for the theme button below 47rem (Spanish needs about 740 px with it, a
+   phone has less), so there the choice sits in the footer instead. */
+@media (max-width: 47rem) {
+  .nav > .theme {
+    display: none;
+  }
+
+  .footer-theme:not([hidden]) {
+    display: block;
+  }
+}
+
+/* Portuguese pages have one more control, Help. Each step makes room for it: first the section links
+   go, then its word, then the language's. */
+@media (max-width: 78rem) {
+  .nav-links:has(+ .help) {
+    display: none;
+  }
+}
+
+@media (max-width: 50rem) {
+  .help {
+    justify-content: center;
+    min-width: var(--target-min);
+    padding-inline: 0;
+  }
+
+  .help span {
+    display: none;
+  }
+}
+
+@media (max-width: 47rem) {
+  .help + .lang summary {
+    justify-content: center;
+    min-width: var(--target-min);
+    padding-inline: 0;
+  }
+
+  .help + .lang summary > :not(.sr-only, .icon:first-child) {
+    display: none;
+  }
+}
+
+@media (max-width: 40rem) {
+  html {
+    scroll-padding-top: var(--space-4);
+  }
+
+  .topbar {
+    position: static;
+  }
+
+  .lang summary > span:not(.sr-only) {
+    display: none;
+  }
+
+  .lang summary .icon:last-child {
+    display: none;
+  }
+
+  /* Sign in stays in the closing panel and footer; the header keeps the one main action (on the
+     home page, the hero's). */
+  .nav > .button.quiet {
+    display: none;
+  }
+
+  /* The wordmark never shrinks under the language button, and the menu opens toward the middle of
+     the screen, so it stays inside it at 320 px. */
+  .nav {
+    gap: var(--space-2);
+  }
+
+  .brand {
+    flex: none;
+  }
+
+  .nav > .button {
+    padding-inline: 0.875rem;
+  }
+
+  .lang summary {
+    justify-content: center;
+    min-width: var(--target-min);
+    padding-inline: 0;
+  }
+
+  .lang .menu-panel {
+    right: auto;
+    left: 0;
+  }
+
+  /* On the home page the hero's button is the main action, so the language button ends the
+     header and its menu opens leftward from the right edge. */
+  .topbar.home .lang .menu-panel {
+    right: 0;
+    left: auto;
+  }
+}
+
+/* Beside Help the main button no longer fits a phone, and a phone can't add the extension anyway.
+   The language button then ends the header, as on the home page. */
+@media (max-width: 28rem) {
+  .help ~ .button.primary {
+    display: none;
+  }
+
+  .help + .lang .menu-panel {
+    right: 0;
+    left: auto;
+  }
+}
+
+@media (max-width: 24rem) {
+  .nav .brand span {
+    display: none;
+  }
+}
+
+/* "Añadir a Chrome" is the longest main button: under 26rem it only fits with tighter gaps and padding. */
+@media (max-width: 26rem) {
+  .nav {
+    gap: var(--space-1);
+  }
+
+  .nav > .button {
+    padding-inline: 0.75rem;
+  }
+}
+
+/* Shared section layout. */
+.section {
+  width: min(100% - 2 * var(--gutter), var(--content));
+  margin-inline: auto;
+  padding-block: var(--section-space);
+}
+
+/* Everything after the hero renders when it comes near the screen. */
+.landing > .section,
+.faq {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 56rem;
+}
+
+/* Display type gets lighter as it grows: the hero and section headings sit at 520, under the 700 of
+   card titles, so the big lines read calm instead of shouting. */
+.section h2,
+.faq h2,
+.closing h2 {
+  font-size: clamp(1.875rem, 1.4vw + 1.15rem, 2.375rem);
+  font-weight: 520;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+
+.section-head,
+.split {
+  display: grid;
+  gap: var(--space-5) var(--space-16);
+  align-items: start;
+}
+
+.section-head {
+  margin-bottom: var(--space-12);
+}
+
+.section-head p,
+.split-head p {
+  max-width: 40rem;
+  color: var(--muted);
+  font-size: 1.125rem;
+  line-height: 1.6;
+}
+
+.split-head {
+  display: grid;
+  gap: var(--space-4);
+  align-content: start;
+}
+
+@media (min-width: 62rem) {
+  .section-head,
+  .split {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  }
+
+  .section-head p {
+    padding-top: var(--space-2);
+  }
+}
+
+.dot {
+  display: inline-grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: var(--radius-pill);
+  color: var(--dot-ink);
+}
+
+.dot-graphite {
+  background: var(--dot-graphite);
+}
+
+.dot-blue {
+  background: var(--dot-blue);
+}
+
+.dot-gold {
+  background: var(--dot-gold);
+}
+
+.dot-rose {
+  background: var(--dot-rose);
+}
+
+/* Viewfinder brackets: the logo's corners, around a take or an empty place. */
+.brackets {
+  --b-size: 1rem;
+  --b-width: 3px;
+  --b-color: var(--ink);
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.brackets i {
+  position: absolute;
+  width: var(--b-size);
+  height: var(--b-size);
+  border: 0 solid var(--b-color);
+}
+
+.brackets i:nth-child(1) {
+  top: 0;
+  left: 0;
+  border-width: var(--b-width) 0 0 var(--b-width);
+  border-top-left-radius: calc(var(--b-size) / 3);
+}
+
+.brackets i:nth-child(2) {
+  top: 0;
+  right: 0;
+  border-width: var(--b-width) var(--b-width) 0 0;
+  border-top-right-radius: calc(var(--b-size) / 3);
+}
+
+.brackets i:nth-child(3) {
+  right: 0;
+  bottom: 0;
+  border-width: 0 var(--b-width) var(--b-width) 0;
+  border-bottom-right-radius: calc(var(--b-size) / 3);
+}
+
+.brackets i:nth-child(4) {
+  bottom: 0;
+  left: 0;
+  border-width: 0 0 var(--b-width) var(--b-width);
+  border-bottom-left-radius: calc(var(--b-size) / 3);
+}
+
+/* Hero: the headline and the intro in a strip, then the film at full width. One Add to Chrome per
+   screen: the hero's below a wide window, the header's from 1164 px, where the header holds it right
+   above the strip. On a phone the header leaves it to the hero's full-width button. */
+.hero {
+  display: grid;
+  gap: var(--space-5);
+  width: min(100% - 2 * var(--gutter), var(--content));
+  margin-inline: auto;
+  padding-block: var(--space-6) var(--space-8);
+}
+
+.hero-copy {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-3);
+}
+
+.hero h1 {
+  font-size: clamp(2rem, 1.6vw + 1.2rem, 2.5rem);
+  font-weight: 520;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.hero .lede {
+  max-width: 44rem;
+  margin-top: 0;
+  color: var(--muted);
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+
+.hero .availability {
+  max-width: 20rem;
+  margin-top: 0;
+}
+
+.availability {
+  display: flex;
+  gap: var(--space-2);
+  margin-top: var(--space-5);
+  color: var(--muted);
+  font-size: 0.9375rem;
+  line-height: 1.4;
+}
+
+.availability .icon {
+  margin-top: 1px;
+}
+
+@media (max-width: 40rem) {
+  .hero .button {
+    width: 100%;
+  }
+
+  .topbar.home .button.primary {
+    display: none;
+  }
+}
+
+/* A film container of 1100 px is a viewport of 1164 px: the strip puts the availability line
+   beside the headline and the intro. */
+@media (min-width: 72.75rem) {
+  .hero {
+    padding-top: var(--space-4);
+  }
+
+  .hero-copy {
+    grid-template-areas:
+      "title note"
+      "intro note";
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: var(--space-2) var(--space-12);
+    align-items: end;
+  }
+
+  .hero h1 {
+    grid-area: title;
+  }
+
+  .hero .lede {
+    grid-area: intro;
+  }
+
+  .hero .button {
+    display: none;
+  }
+
+  .hero .availability {
+    grid-area: note;
+    justify-self: end;
+    max-width: 15rem;
+  }
+}
+
+/* Between 1164 and 1239 px the headline column is narrower than 40 px type needs, and a second
+   line pushes Pause off the first screen. */
+@media (min-width: 72.75rem) and (max-width: 1239px) {
+  .hero h1 {
+    font-size: 2.125rem;
+  }
+}
+
+/* A tall screen has room the 900 px rule does not: give the strip some air. Not below 1040 px, so the
+   first chapter's sentence still starts in view at 1440 x 960. */
+@media (min-width: 72.75rem) and (min-height: 1040px) {
+  .hero {
+    padding-top: var(--space-8);
+    gap: var(--space-5);
+  }
+}
+
+/* Components the jobs section still draws in real pixels: a person's message, the plan card,
+   the source control, buttons, the result card and the review row. */
+.msg {
+  max-width: 92%;
+}
+
+.msg.person {
+  align-self: flex-end;
+  padding: 0.5rem 0.75rem;
+  border-radius: var(--radius-card) var(--radius-card) 0.375rem;
+  background: var(--tint-stone);
+  box-shadow: var(--shadow-rest);
+}
+
+.plan,
+.result {
+  display: grid;
+  gap: 0.625rem;
+  padding: 0.875rem;
+  border-radius: var(--radius-card);
+  background: var(--surface);
+  box-shadow: var(--shadow-rest);
+}
+
+.plan-title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: 0.9375rem;
+  font-weight: 700;
+}
+
+.plan-steps {
+  display: grid;
+  gap: 0.375rem;
+  counter-reset: step;
+}
+
+.plan-steps li {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  counter-increment: step;
+}
+
+.plan-steps li::before {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 1.375rem;
+  height: 1.375rem;
+  border-radius: var(--radius-pill);
+  background: var(--tint-stone);
+  content: counter(step);
+  font-size: 0.75rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.plan-sites,
+.plan-source {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.375rem;
+}
+
+.plan-label {
+  width: 100%;
+  color: var(--muted);
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.125rem;
+}
+
+.segmented {
+  display: inline-flex;
+  gap: 2px;
+  padding: 3px;
+  border-radius: var(--radius-control);
+  background: var(--band);
+}
+
+.segmented > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.25rem 0.625rem;
+  border-radius: calc(var(--radius-control) - 3px);
+  color: var(--muted);
+}
+
+.segmented .on {
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: var(--shadow-rest);
+  font-weight: 650;
+}
+
+.fake-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  min-height: 2.5rem;
+  padding: 0 0.875rem;
+  border-radius: var(--radius-control);
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.fake-button.small {
+  min-height: 2rem;
+  padding-inline: 0.625rem;
+  border-radius: var(--radius-small);
+  font-size: 0.8125rem;
+}
+
+.fake-button.primary {
+  background: var(--primary);
+  color: var(--primary-ink);
+}
+
+.fake-button.quiet {
+  background: var(--quiet);
+  color: var(--quiet-ink);
+}
+
+.result {
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 0.625rem 0.75rem;
+  padding: 0.75rem;
+}
+
+.thumb {
+  position: relative;
+  display: block;
+  width: 7.25rem;
+  aspect-ratio: 16 / 10;
+  padding: 5px;
+}
+
+.thumb .brackets {
+  --b-size: 0.75rem;
+  --b-width: 2px;
+}
+
+.thumb-frame {
+  position: relative;
+  display: block;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 6px;
+  background: var(--media-matte);
+}
+
+.result-text {
+  display: grid;
+  gap: 0.125rem;
+}
+
+.result-text b {
+  line-height: 1.25;
+}
+
+.result-text span {
+  color: var(--muted);
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.result-actions {
+  display: flex;
+  flex-wrap: wrap;
+  grid-column: 1 / -1;
+  gap: 0.375rem;
+}
+
+.dark-thumb {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  align-content: center;
+  gap: 8%;
+  padding: 12%;
+}
+
+.dark-thumb i {
+  height: 0.375rem;
+  border-radius: var(--radius-pill);
+  background: var(--media-ink);
+  opacity: 0.6;
+}
+
+.dark-thumb i:nth-child(2) {
+  width: 70%;
+  opacity: 0.35;
+}
+
+.dark-thumb i:nth-child(3) {
+  width: 45%;
+  opacity: 0.35;
+}
+
+.status-control {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 0.5rem 0.5rem 0.5rem 0.75rem;
+  border-radius: var(--radius-card);
+  background: var(--tint-butter);
+}
+
+.status-control > span:first-of-type {
+  flex: 1 1 8rem;
+}
+
+/* The film section: the frame, its controls and its chapters. */
+.film {
+  display: grid;
+  gap: var(--space-3);
+  min-width: 0;
+  container: film / inline-size;
+}
+
+/* Tighter rows on a wide screen keep the Pause row on the first screen at 1440 x 900. */
+@media (min-width: 72.75rem) {
+  .film {
+    gap: var(--space-2);
+  }
+}
+
+/* Film controls and chapter words. */
+.film-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-5);
+}
+
+.film-controls {
+  display: flex;
+  flex: 1 1 34rem;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.film-controls[hidden] {
+  display: none;
+}
+
+.film-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  /* Wide enough for "Watch again", so the scrubber does not shift when the film ends. */
+  min-width: 10rem;
+  min-height: var(--target-min);
+  border-color: var(--quiet);
+  background: var(--quiet);
+  color: var(--quiet-ink);
+  font-size: 1.0625rem;
+  font-weight: 700;
+}
+
+.film-toggle .icon {
+  display: none;
+}
+
+.film-toggle .icon:nth-child(2),
+.film[data-state="playing"] .film-toggle .icon:nth-child(1),
+.film[data-state="ended"] .film-toggle .icon:nth-child(3) {
+  display: block;
+}
+
+.film[data-state="playing"] .film-toggle .icon:nth-child(2),
+.film[data-state="ended"] .film-toggle .icon:nth-child(2) {
+  display: none;
+}
+
+.film-scrubber {
+  flex: 1;
+  min-width: 0;
+  min-height: var(--target-min);
+  margin: 0;
+  accent-color: var(--primary);
+  cursor: pointer;
+}
+
+.film-label {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  max-width: 100%;
+  color: var(--muted);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.film-label .icon {
+  margin-top: 4px;
+}
+
+.chapters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: var(--space-4) var(--space-6);
+}
+
+@container film (min-width: 46.25rem) {
+  .chapters {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.chapter-title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: 1rem;
+  line-height: 1.25;
+  letter-spacing: 0;
+}
+
+/* A round feature icon in the chapter's own colour; the list's order carries the number. */
+.chapter-icon {
+  width: 2rem;
+  height: 2rem;
+}
+
+.chapter p {
+  margin-top: var(--space-1);
+  color: var(--muted);
+  font-size: 1.125rem;
+  line-height: 1.5;
+}
+
+/* With the script, the chapters become one row of buttons with the current chapter's words
+   under them. Labels never break inside a word: the widest one ("Responda", "Responde") needs
+   a column of about 7.5 rem, so narrower films switch to 3 by 2, then to 2 columns. */
+.is-film .chapters {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: var(--space-1);
+}
+
+.is-film .chapter {
+  display: contents;
+}
+
+.is-film .chapter-title {
+  grid-row: 1;
+  align-items: stretch;
+}
+
+.is-film .chapter p {
+  visibility: hidden;
+  grid-row: 2;
+  grid-column: 1 / -1;
+  margin-top: var(--space-1);
+  padding-inline: var(--space-2);
+}
+
+.is-film .chapter.is-current p {
+  visibility: visible;
+}
+
+.chapter-button {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  width: 100%;
+  min-height: var(--target-min);
+  padding: 0.25rem 0.5rem 0.25rem 0.375rem;
+  border-color: transparent;
+  background: transparent;
+  color: var(--muted);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: left;
+}
+
+.chapter-button > span:last-child {
+  min-width: 0;
+  overflow-wrap: normal;
+  word-break: normal;
+  hyphens: manual;
+}
+
+.chapter-button[aria-current="step"] {
+  background: var(--surface);
+  color: var(--ink);
+  /* Light: the soft shadow and a control edge. Dark drops the edge below: --shadow-rest has its own. */
+  box-shadow:
+    var(--shadow-rest),
+    inset 0 0 0 1px var(--line);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .chapter-button:hover:not([aria-current="step"]) {
+    border-color: transparent;
+    background: var(--surface-hover);
+    color: var(--ink);
+  }
+}
+
+@container film (max-width: 46.25rem) {
+  .is-film .chapters {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  /* A label that wraps ("Assuma o controle") would make its row taller than the other one, so every
+     button gets room for two lines. */
+  .chapter-button {
+    min-height: 3rem;
+  }
+
+  .is-film .chapter:nth-child(n + 4) .chapter-title {
+    grid-row: 2;
+  }
+
+  .is-film .chapter p {
+    grid-row: 3;
+  }
+}
+
+/* On a phone the scrubber takes its own full-width row, so a thumb can land on a time. */
+@container film (max-width: 24rem) {
+  .film-controls {
+    flex-wrap: wrap;
+  }
+
+  .film-scrubber {
+    flex: 1 0 100%;
+  }
+}
+
+/* A phone keeps the 16 px label: two columns of three give each one room for its words. */
+@container film (max-width: 23rem) {
+  .chapter-button {
+    gap: 0.25rem;
+    padding: 0.25rem;
+  }
+
+  .chapter-icon {
+    width: 1.75rem;
+    height: 1.75rem;
+  }
+
+  .is-film .chapters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .is-film .chapter:nth-child(n + 3) .chapter-title {
+    grid-row: 2;
+  }
+
+  .is-film .chapter:nth-child(n + 5) .chapter-title {
+    grid-row: 3;
+  }
+
+  .is-film .chapter p {
+    grid-row: 4;
+  }
+}
+
+@property --rec {
+  syntax: "<integer>";
+  inherits: false;
+  initial-value: 0;
+}
+
+/* ==========================================================================================
+   The film: a drawn browser, the Enarro panel and the files they make.
+   Everything inside .stage is drawn on a fixed design canvas and scaled by one registered length,
+   --u (one design pixel): 1376 x 628 in a film container of 1100 px and up, 340 x 996 below it.
+   Every length inside the stage is written as calc(var(--u) * N) with N in design pixels, and no
+   element inside the stage is a size container, so --u is computed once on .stage.
+   The base rules below are the FINISHED frame of chapter 6 (t = 20.5 s): sage band, no bar, dock
+   or ink brackets, the page landed in the player as state C, both files complete, the three
+   chips straight and the Enarro cursor resting beside the guide chip. Parts the final frame does
+   not show start hidden; the timeline starts them from their earlier states.
+   ========================================================================================== */
+
+@property --u {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 1px;
+}
+
+@property --play {
+  syntax: "<integer>";
+  inherits: false;
+  initial-value: 0;
+}
+
+.film-frame {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  overflow: clip;
+  border-radius: var(--radius-panel);
+  background: var(--area-stone);
+}
+
+/* Four layers shift the band's tint per chapter: sky, butter, rose, sage again. */
+.tints,
+.tints i {
+  position: absolute;
+  inset: 0;
+}
+
+.tints {
+  pointer-events: none;
+}
+
+.tint-stone {
+  background: var(--area-stone);
+}
+
+.stage {
+  /* Tall layout, below a 1100 px film container. */
+  --u: calc(min(100cqi, 440px) / 340);
+  /* Type in the drawn screens runs a little under the boxes' scale, so the cards have room to breathe. */
+  --ut: calc(var(--u) * 0.95);
+  --lift-y: -49.5;
+  --scroll-2: 106;
+  /* Fennel's own blue. The dark theme lifts it so the dark text on it keeps 4.5:1. */
+  --fennel: var(--dot-blue);
+  /* Anchors: a point inside the named target, in design px from the stage's top-left. Mostly its
+     centre. The tall Start sits up and right of its words (past the end of the longest label), so
+     the You label stays off the promise line below the button. The composer's anchor is the empty
+     corner of the field beside Send, below the end of the typed lines, so the pointer never sits on
+     the words it waits for. Friday is where the Enarro cursor
+     rests at the end of chapter 5: the green banner on the tall stage, the empty Friday column on
+     the wide one, so its label never covers a time. */
+  --ax-composer: 250;
+  --ay-composer: 924;
+  --ax-send: 294;
+  --ay-send: 898;
+  --ax-chip-tab: 80;
+  --ay-chip-tab: 719;
+  --ax-start: 226;
+  --ay-start: 748;
+  --ax-connect: 170;
+  --ay-connect: 210;
+  --ax-give: 112;
+  --ay-give: 522;
+  --ax-email: 170;
+  --ay-email: 206;
+  --ax-password: 170;
+  --ay-password: 274;
+  --ax-continue: 170;
+  --ay-continue: 326;
+  --ax-corner: 306;
+  --ay-corner: 112;
+  --ax-friday: 300;
+  --ay-friday: 150;
+  --ax-play: 170;
+  --ay-play: 169;
+  --ax-nudge: 234;
+  --ay-nudge: 578;
+  --ax-edge-br: 340;
+  --ay-edge-br: 996;
+  --ax-edge-bl: 0;
+  --ay-edge-bl: 996;
+  --ax-edge-r: 320;
+  --ay-edge-r: 100;
+  --card-shadow:
+    0 calc(var(--u) * 1) calc(var(--u) * 2) color-mix(in srgb, var(--shadow-color) 8%, transparent),
+    0 calc(var(--u) * 8) calc(var(--u) * 24) color-mix(in srgb, var(--shadow-color) 8%, transparent);
+  position: relative;
+  width: calc(var(--u) * 340);
+  height: calc(var(--u) * 996);
+  color: var(--ink);
+  font-size: calc(var(--ut) * 17);
+  line-height: 1.3;
+  user-select: none;
+}
+
+.is-film .stage {
+  cursor: pointer;
+}
+
+.stage > * {
+  position: absolute;
+}
+
+:where(.stage p, .stage ol, .stage ul, .stage dl, .stage dd, .stage b) {
+  margin: 0;
+}
+
+.stage b {
+  font-weight: 700;
+}
+
+.stage i {
+  font-style: normal;
+}
+
+.stage .mono {
+  font-family: var(--font-mono);
+}
+
+/* A box that cannot grow: its words end in an ellipsis instead. One line unless it says more. */
+/* .clip is the same box where the cut is the design (a request longer than its card). */
+.stage .fit,
+.stage .clip {
+  display: block;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.stage .fit-2,
+.stage .fit-3,
+.stage .fit-4,
+.stage .fit-5 {
+  display: -webkit-box;
+  /* The clamp box is a few pixels shorter than its lines, which clips the last line's descenders
+     (the cedilla in "começou"). The padding grows the clip box and the margin takes it back. */
+  margin-bottom: -0.25em;
+  padding-bottom: 0.25em;
+  white-space: normal;
+  text-overflow: clip;
+  -webkit-box-orient: vertical;
+}
+
+.stage .fit-2 {
+  -webkit-line-clamp: 2;
+  /* A step that needs two lines splits in the middle, not with one word alone on the second. */
+  text-wrap: balance;
+}
+
+.stage .fit-3 {
+  -webkit-line-clamp: 3;
+}
+
+.stage .fit-4 {
+  -webkit-line-clamp: 4;
+}
+
+.stage .fit-5 {
+  -webkit-line-clamp: 5;
+}
+
+/* Icons are written at their design size; the markup's width attribute says which. */
+.stage .icon {
+  flex: none;
+}
+
+.stage .icon[width="16"] {
+  width: calc(var(--u) * 16);
+  height: calc(var(--u) * 16);
+}
+
+.stage .icon[width="18"] {
+  width: calc(var(--u) * 18);
+  height: calc(var(--u) * 18);
+}
+
+.stage .icon[width="20"] {
+  width: calc(var(--u) * 20);
+  height: calc(var(--u) * 20);
+}
+
+.stage .icon[width="22"] {
+  width: calc(var(--u) * 22);
+  height: calc(var(--u) * 22);
+}
+
+.stage .icon[width="24"] {
+  width: calc(var(--u) * 24);
+  height: calc(var(--u) * 24);
+}
+
+.stage .icon[width="34"] {
+  width: calc(var(--u) * 34);
+  height: calc(var(--u) * 34);
+}
+
+.stage .dot {
+  flex: none;
+  width: calc(var(--u) * 36);
+  height: calc(var(--u) * 36);
+}
+
+.stage img {
+  display: block;
+}
+
+.stage .brackets {
+  inset: auto;
+}
+
+/* The round feature icons, buttons and chips the drawn panel and the files share. */
+.stage .btn {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: calc(var(--u) * 8);
+  min-width: 0;
+  height: calc(var(--u) * 40);
+  padding: 0 calc(var(--u) * 10);
+  border-radius: calc(var(--u) * 12);
+  font-size: calc(var(--ut) * 17);
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+/* Hover, pressed and selected tints are overlays whose opacity animates, so only opacity moves.
+   ::before is the hover layer and ::after the pressed (or filled) layer. */
+.stage .btn,
+.stage .chip {
+  position: relative;
+  isolation: isolate;
+}
+
+.stage .btn::before,
+.stage .btn::after,
+.stage .chip::before,
+.stage .chip::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  opacity: 0;
+}
+
+.stage .btn.primary {
+  background: var(--primary);
+  color: var(--primary-ink);
+}
+
+.stage .btn.primary::before {
+  background: var(--primary-hover);
+}
+
+.stage .btn.primary::after {
+  background: var(--primary-pressed);
+}
+
+.stage .btn.quiet::before {
+  background: var(--quiet-hover);
+}
+
+.stage .btn.quiet::after {
+  background: var(--quiet-pressed);
+}
+
+.stage .btn.record::before {
+  background: var(--record-hover);
+}
+
+.stage .btn.record::after {
+  background: var(--record-pressed);
+}
+
+.stage .btn.quiet {
+  background: var(--quiet);
+  color: var(--quiet-ink);
+}
+
+.stage .btn.record,
+.stage .btn.stop {
+  background: var(--record-fill);
+  color: var(--record-ink);
+}
+
+.stage .rec-mark {
+  flex: none;
+  width: calc(var(--u) * 12);
+  height: calc(var(--u) * 12);
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.chip-slot {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  min-width: 0;
+  max-width: 100%;
+}
+
+/* The dashed place a file's chip lands in. It shows between the sheets dealing in and the chip. */
+.chip-video {
+  min-width: calc(var(--u) * 156);
+}
+
+.chip-captions {
+  min-width: calc(var(--u) * 180);
+}
+
+.chip-guide {
+  min-width: calc(var(--u) * 216);
+}
+
+.chip-slot .file-chip {
+  flex: 1;
+}
+
+.chip-slot::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: calc(var(--u) * 2) dashed var(--line);
+  border-radius: 999px;
+  opacity: 0;
+}
+
+/* The file's name shows faintly inside its dashed place, so a sheet is never anonymous while it
+   waits for its chip. */
+.chip-slot::after {
+  content: attr(data-label);
+  position: absolute;
+  inset: 0;
+  padding: 0 calc(var(--u) * 14);
+  overflow: hidden;
+  color: var(--muted);
+  font-size: calc(var(--ut) * 17);
+  font-weight: 700;
+  line-height: calc(var(--u) * 36);
+  text-align: center;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  opacity: 0;
+}
+
+.file-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: calc(var(--u) * 8);
+  min-width: 0;
+  height: calc(var(--u) * 36);
+  padding: 0 calc(var(--u) * 14);
+  border-radius: 999px;
+  background: var(--primary);
+  color: var(--primary-ink);
+  font-size: calc(var(--ut) * 17);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* ---- Placement, tall layout (stage 340 x 996) ---- */
+
+.stage .bar {
+  left: calc(var(--u) * 10);
+  top: calc(var(--u) * 10);
+  width: calc(var(--u) * 320);
+  height: calc(var(--u) * 42);
+}
+
+.stage .player,
+.stage .player-over {
+  left: calc(var(--u) * 10);
+  top: calc(var(--u) * 10);
+  width: calc(var(--u) * 320);
+  height: calc(var(--u) * 366);
+}
+
+.stage .take {
+  left: calc(var(--u) * 10);
+  top: calc(var(--u) * 60);
+  width: calc(var(--u) * 320);
+  height: calc(var(--u) * 316);
+}
+
+.stage .dock {
+  left: calc(var(--u) * 10);
+  top: calc(var(--u) * 386);
+  width: calc(var(--u) * 320);
+  height: calc(var(--u) * 600);
+}
+
+.stage .sheets {
+  inset: 0;
+  pointer-events: none;
+}
+
+.sheet-captions {
+  left: calc(var(--u) * 10);
+  top: calc(var(--u) * 386);
+  width: calc(var(--u) * 320);
+  height: calc(var(--u) * 168);
+}
+
+.sheet-guide {
+  left: calc(var(--u) * 10);
+  top: calc(var(--u) * 566);
+  width: calc(var(--u) * 320);
+  height: calc(var(--u) * 420);
+}
+
+/* ---- Browser bar ---- */
+
+.bar {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--u) * 12);
+  padding: 0 calc(var(--u) * 6);
+  border-radius: calc(var(--u) * 18);
+  background: var(--surface);
+  box-shadow: var(--card-shadow);
+  opacity: 0;
+}
+
+.bar-dots,
+.bar-tab {
+  display: none;
+}
+
+.bar-dots i {
+  width: calc(var(--u) * 11);
+  height: calc(var(--u) * 11);
+  border-radius: 50%;
+  background: var(--line);
+}
+
+.bar-tab {
+  align-items: center;
+  gap: calc(var(--u) * 8);
+  min-width: 0;
+  height: calc(var(--u) * 34);
+  padding: 0 calc(var(--u) * 14);
+  border-radius: calc(var(--u) * 10);
+  background: var(--ground);
+  font-weight: 600;
+}
+
+.bar-fav {
+  flex: none;
+  width: calc(var(--u) * 14);
+  height: calc(var(--u) * 14);
+  border-radius: calc(var(--u) * 4);
+  background: var(--fennel);
+}
+
+.bar-address {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: calc(var(--u) * 8);
+  min-width: 0;
+  height: calc(var(--u) * 30);
+  padding: 0 calc(var(--u) * 14);
+  border-radius: 999px;
+  background: var(--ground);
+  color: var(--muted);
+}
+
+.url {
+  display: grid;
+  min-width: 0;
+}
+
+.url > span {
+  grid-area: 1 / 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.url-id {
+  opacity: 0;
+}
+
+/* ---- The player: dark matte, control bar and light brackets around the landed page ---- */
+
+.player {
+  overflow: hidden;
+  border-radius: calc(var(--u) * 18);
+  background: var(--media-matte);
+}
+
+.player > .brackets {
+  --b-size: calc(var(--u) * 22);
+  --b-width: calc(var(--u) * 4);
+  --b-color: var(--media-ink);
+  left: calc(var(--u) * 10);
+  top: calc(var(--u) * 11);
+  width: calc(var(--u) * 300);
+  height: calc(var(--u) * 296);
+}
+
+.player-bar {
+  position: absolute;
+  top: calc(var(--u) * 314);
+  left: 0;
+  display: flex;
+  align-items: center;
+  gap: calc(var(--u) * 8);
+  width: 100%;
+  height: calc(var(--u) * 44);
+  padding: 0 calc(var(--u) * 6) 0 calc(var(--u) * 10);
+  color: var(--media-ink);
+}
+
+.pp {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: calc(var(--u) * 36);
+  height: calc(var(--u) * 36);
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--media-ink) 16%, transparent);
+}
+
+.pp > * {
+  grid-area: 1 / 1;
+}
+
+.pp .icon:nth-child(2) {
+  opacity: 0;
+}
+
+.clock {
+  display: none;
+  flex: none;
+  width: calc(var(--u) * 104);
+  counter-reset: play var(--play);
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  white-space: nowrap;
+  --play: 41;
+}
+
+.clock::after {
+  content: "0:" counter(play, decimal-leading-zero) " / 0:41";
+}
+
+.seek {
+  flex: 1;
+  height: calc(var(--u) * 6);
+  overflow: hidden;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--media-ink) 24%, transparent);
+}
+
+.seek i {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--media-ink);
+  transform-origin: 0 50%;
+}
+
+.cc {
+  display: none;
+  flex: none;
+}
+
+/* The file chip on the matte keeps a thin light ring so the dark graphite chip still reads. */
+.player .file-chip {
+  box-shadow: 0 0 0 calc(var(--u) * 2) color-mix(in srgb, var(--media-ink) 40%, transparent);
+}
+
+.player .chip-slot::before {
+  border-color: color-mix(in srgb, var(--media-ink) 60%, transparent);
+}
+
+.player .chip-slot::after {
+  color: color-mix(in srgb, var(--media-ink) 60%, transparent);
+}
+
+.player-over {
+  pointer-events: none;
+}
+
+.caption {
+  position: absolute;
+  right: 0;
+  /* On the tall stage the pill sits at the top of the footage: the lower part holds the Tue row and
+     the Continue button, which the film presses while the caption is up. */
+  top: calc(var(--u) * 24);
+  left: 0;
+  display: grid;
+  width: max-content;
+  max-width: calc(var(--u) * 280);
+  margin-inline: auto;
+  padding: calc(var(--u) * 6) calc(var(--u) * 14);
+  border-radius: calc(var(--u) * 12);
+  background: var(--media-matte);
+  color: var(--media-ink);
+  font-size: calc(var(--ut) * 18);
+  font-weight: 600;
+  line-height: calc(var(--u) * 24);
+  text-align: center;
+  opacity: 0;
+}
+
+.caption > span {
+  grid-area: 1 / 1;
+  display: -webkit-box;
+  overflow: hidden;
+  opacity: 0;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.big-play {
+  position: absolute;
+  top: calc(var(--u) * 122);
+  left: calc(var(--u) * 124);
+  display: grid;
+  place-items: center;
+  width: calc(var(--u) * 72);
+  height: calc(var(--u) * 72);
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--media-matte) 72%, transparent);
+  box-shadow: 0 0 0 calc(var(--u) * 2) color-mix(in srgb, var(--media-ink) 70%, transparent);
+  color: var(--media-ink);
+  opacity: 0;
+}
+
+/* ---- The take: the page card and the viewfinder brackets. It is what lifts into the player. ---- */
+
+.take {
+  translate: 0 calc(var(--u) * var(--lift-y));
+  scale: 0.95;
+}
+
+.page {
+  position: absolute;
+  top: calc(var(--u) * 10);
+  left: calc(var(--u) * 10);
+  width: calc(var(--u) * 300);
+  height: calc(var(--u) * 296);
+  overflow: hidden;
+  border-radius: calc(var(--u) * 18);
+  background: var(--surface);
+}
+
+.take > .brackets {
+  --b-size: calc(var(--u) * 20);
+  --b-width: calc(var(--u) * 4);
+  top: calc(var(--u) * 2);
+  left: calc(var(--u) * 2);
+  width: calc(var(--u) * 316);
+  height: calc(var(--u) * 312);
+  opacity: 0;
+}
+
+/* ---- Fennel, the made-up planner ---- */
+
+.fennel,
+.idp {
+  position: absolute;
+  inset: 0;
+}
+
+.fennel {
+  background: var(--surface);
+  font-size: calc(var(--ut) * 17);
+}
+
+.f-side,
+.f-head {
+  display: none;
+}
+
+.f-logo {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: calc(var(--u) * 34);
+  height: calc(var(--u) * 34);
+  border-radius: calc(var(--u) * 10);
+  background: var(--fennel);
+  color: var(--dot-ink);
+  font-size: calc(var(--ut) * 20);
+  font-weight: 800;
+}
+
+.f-appbar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  gap: calc(var(--u) * 8);
+  width: 100%;
+  height: calc(var(--u) * 44);
+  padding: 0 calc(var(--u) * 12);
+  border-bottom: calc(var(--u) * 1) solid var(--soft-line);
+  font-size: calc(var(--ut) * 18);
+}
+
+.f-appbar .f-logo {
+  width: calc(var(--u) * 28);
+  height: calc(var(--u) * 28);
+  border-radius: calc(var(--u) * 8);
+  font-size: calc(var(--ut) * 17);
+}
+
+.f-appbar .f-stack {
+  margin-left: auto;
+}
+
+.f-stack {
+  display: flex;
+  flex: none;
+}
+
+.avatar-dot {
+  display: grid;
+  place-items: center;
+  width: calc(var(--u) * 36);
+  height: calc(var(--u) * 36);
+  border-radius: 50%;
+  box-shadow: 0 0 0 calc(var(--u) * 2) var(--surface);
+  font-size: calc(var(--ut) * 17);
+  font-weight: 700;
+  line-height: 1;
+}
+
+.avatar-dot + .avatar-dot {
+  margin-left: calc(var(--u) * -4);
+}
+
+/* The next circle covers the right edge of this one, so the initials sit in the part that shows. */
+.avatar-dot:not(:last-child) {
+  padding-right: calc(var(--u) * 4);
+}
+
+.tone-sage {
+  background: var(--tint-stone);
+}
+
+.tone-sky {
+  background: var(--tint-sky);
+}
+
+.tone-butter {
+  background: var(--tint-butter);
+}
+
+.tone-rose {
+  background: var(--tint-rose);
+}
+
+.f-main {
+  position: absolute;
+  inset: 0;
+}
+
+.f-banner {
+  position: absolute;
+  top: calc(var(--u) * 54);
+  left: calc(var(--u) * 8);
+  display: grid;
+  grid-template-rows: calc(var(--u) * 40) calc(var(--u) * 44);
+  grid-template-columns: calc(var(--u) * 40) minmax(0, 1fr);
+  gap: calc(var(--u) * 10) calc(var(--u) * 12);
+  width: calc(var(--u) * 284);
+  height: calc(var(--u) * 118);
+  padding: calc(var(--u) * 12);
+  border-radius: calc(var(--u) * 18);
+}
+
+.f-banner-a {
+  background: var(--tint-sky);
+  opacity: 0;
+}
+
+.f-banner-c {
+  background: var(--tint-stone);
+}
+
+.f-circle {
+  display: grid;
+  place-items: center;
+  width: calc(var(--u) * 40);
+  height: calc(var(--u) * 40);
+  border-radius: 50%;
+  color: var(--dot-ink);
+}
+
+.f-banner-text {
+  display: grid;
+  align-content: center;
+  min-width: 0;
+}
+
+.f-banner-text b {
+  font-size: calc(var(--ut) * 18);
+  line-height: calc(var(--u) * 26);
+}
+
+.stage .f-banner-text > span {
+  display: none;
+  color: var(--muted);
+  line-height: calc(var(--u) * 22);
+}
+
+.f-connect,
+.f-pill {
+  position: relative;
+  grid-column: 1 / -1;
+  display: grid;
+  place-items: center;
+  height: calc(var(--u) * 44);
+  border-radius: calc(var(--u) * 12);
+}
+
+/* The ring that breathes while the agent aims (::after), and the ring its click sends
+   out (::before). */
+.f-connect::before,
+.f-connect::after {
+  content: "";
+  position: absolute;
+  inset: calc(var(--u) * -5);
+  border: calc(var(--u) * 3) solid var(--fennel);
+  border-radius: calc(var(--u) * 17);
+  opacity: 0;
+}
+
+.f-connect {
+  background: var(--fennel);
+  color: var(--dot-ink);
+  font-size: calc(var(--ut) * 18);
+  font-weight: 700;
+}
+
+.f-connect .fit,
+.f-pill .fit {
+  padding-inline: calc(var(--u) * 12);
+}
+
+.f-pill {
+  background: var(--success-ground);
+  color: var(--success);
+  font-weight: 700;
+}
+
+.f-week {
+  position: absolute;
+  top: calc(var(--u) * 180);
+  left: calc(var(--u) * 8);
+  display: grid;
+  gap: calc(var(--u) * 6);
+  width: calc(var(--u) * 284);
+  height: calc(var(--u) * 116);
+}
+
+.f-day {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--u) * 4);
+  height: calc(var(--u) * 52);
+}
+
+.f-dayhead {
+  display: grid;
+  flex: none;
+  justify-items: center;
+  width: calc(var(--u) * 36);
+  color: var(--muted);
+  font-weight: 600;
+  line-height: calc(var(--u) * 20);
+}
+
+.f-date {
+  display: grid;
+  place-items: center;
+  width: calc(var(--u) * 28);
+  height: calc(var(--u) * 28);
+  border-radius: 50%;
+  color: var(--ink);
+  font-weight: 700;
+  line-height: 1;
+}
+
+.f-date.today {
+  background: var(--fennel);
+  color: var(--dot-ink);
+}
+
+.f-cards {
+  display: flex;
+  flex: 1;
+  gap: calc(var(--u) * 4);
+  min-width: 0;
+}
+
+.f-event {
+  position: relative;
+  display: grid;
+  flex: 1 1 0;
+  align-content: center;
+  min-width: 0;
+  height: calc(var(--u) * 52);
+  padding: 0 calc(var(--u) * 4) 0 calc(var(--u) * 10);
+  border-radius: calc(var(--u) * 12);
+  line-height: calc(var(--u) * 22);
+}
+
+.f-event::before {
+  content: "";
+  position: absolute;
+  top: calc(var(--u) * 8);
+  bottom: calc(var(--u) * 8);
+  left: 0;
+  width: calc(var(--u) * 4);
+  border-radius: calc(var(--u) * 2);
+  background: var(--dot-graphite);
+}
+
+.f-event.tone-sky::before {
+  background: var(--fennel);
+}
+
+.f-event.tone-butter::before {
+  background: var(--dot-gold);
+}
+
+.f-event.tone-rose::before {
+  background: var(--dot-rose);
+}
+
+.f-time {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--muted);
+}
+
+.f-time .icon {
+  color: var(--dot-gold);
+}
+
+/* ---- Fennel ID, the made-up sign-in page ---- */
+
+.idp {
+  background: var(--tint-stone);
+  opacity: 0;
+}
+
+.idp-card {
+  position: absolute;
+  top: calc(var(--u) * 6);
+  left: calc(var(--u) * 12);
+  display: flex;
+  flex-direction: column;
+  width: calc(var(--u) * 276);
+  height: calc(var(--u) * 284);
+  padding: calc(var(--u) * 14);
+  border-radius: calc(var(--u) * 18);
+  background: var(--surface);
+  box-shadow: var(--card-shadow);
+}
+
+.idp-brand {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--u) * 12);
+  height: calc(var(--u) * 32);
+  font-size: calc(var(--ut) * 18);
+}
+
+.idp-brand .dot {
+  width: calc(var(--u) * 32);
+  height: calc(var(--u) * 32);
+}
+
+.idp-title {
+  margin-top: calc(var(--u) * 4);
+  font-size: calc(var(--ut) * 26);
+  font-weight: 700;
+  line-height: calc(var(--u) * 30);
+}
+
+.stage .idp-sub {
+  display: none;
+  margin-top: calc(var(--u) * 4);
+  color: var(--muted);
+  line-height: calc(var(--u) * 24);
+}
+
+.idp-label {
+  margin-top: calc(var(--u) * 6);
+  font-weight: 600;
+  line-height: calc(var(--u) * 22);
+}
+
+.idp-field {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: calc(var(--u) * 40);
+  margin-top: calc(var(--u) * 2);
+  padding: 0 calc(var(--u) * 14);
+  overflow: hidden;
+  border-radius: calc(var(--u) * 12);
+  box-shadow: inset 0 0 0 calc(var(--u) * 1.5) var(--line);
+  font-size: calc(var(--ut) * 18);
+  white-space: nowrap;
+}
+
+/* The focus ring is an overlay whose opacity animates. */
+.idp-field::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 calc(var(--u) * 3) var(--focus);
+  opacity: 0;
+}
+
+/* As wide as its words, so a stepped reveal shows one character per step. */
+.idp-email,
+.idp-secret {
+  display: block;
+  width: max-content;
+}
+
+.idp-go {
+  display: grid;
+  place-items: center;
+  height: calc(var(--u) * 44);
+  margin-top: calc(var(--u) * 10);
+  border-radius: calc(var(--u) * 12);
+  background: var(--primary);
+  color: var(--primary-ink);
+  font-size: calc(var(--ut) * 18);
+  font-weight: 700;
+}
+
+/* ---- The Enarro panel (the dock) ---- */
+
+.dock {
+  overflow: hidden;
+  border-radius: calc(var(--u) * 18);
+  background: var(--ground);
+  box-shadow: var(--card-shadow);
+  opacity: 0;
+}
+
+.dock > * {
+  position: absolute;
+}
+
+.dock-head {
+  top: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  gap: calc(var(--u) * 10);
+  width: 100%;
+  height: calc(var(--u) * 48);
+  padding: 0 calc(var(--u) * 8) 0 calc(var(--u) * 14);
+  border-bottom: calc(var(--u) * 1) solid var(--soft-line);
+  font-size: calc(var(--ut) * 20);
+  letter-spacing: -0.025em;
+}
+
+.dock-head img {
+  width: calc(var(--u) * 24);
+  height: calc(var(--u) * 24);
+}
+
+.dock-icons {
+  display: flex;
+  gap: calc(var(--u) * 2);
+  margin-left: auto;
+  color: var(--muted);
+}
+
+.round {
+  display: grid;
+  place-items: center;
+  width: calc(var(--u) * 36);
+  height: calc(var(--u) * 36);
+  border-radius: 50%;
+}
+
+.thread {
+  top: calc(var(--u) * 48);
+  left: calc(var(--u) * 12);
+  width: calc(var(--u) * 296);
+  height: calc(var(--u) * 552);
+  clip-path: inset(0 calc(var(--u) * -16));
+}
+
+.frame {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--u) * 8);
+  width: 100%;
+  opacity: 0;
+}
+
+.f-run {
+  top: calc(var(--u) * 120);
+}
+
+.f-empty,
+.f-chat,
+.f-plan1,
+.f-reply,
+.f-plan2 {
+  top: calc(var(--u) * 6);
+}
+
+.f-done {
+  top: calc(var(--u) * 4);
+  opacity: 1;
+}
+
+/* Welcome: the heading in small brackets, the site chip, four cards and the second door. */
+.welcome {
+  position: relative;
+  display: grid;
+  flex: none;
+  place-items: center;
+  height: calc(var(--u) * 56);
+  padding: 0 calc(var(--u) * 24);
+  text-align: center;
+}
+
+.welcome .brackets {
+  --b-size: calc(var(--u) * 14);
+  --b-width: calc(var(--u) * 3);
+  inset: 0;
+}
+
+.welcome b {
+  font-size: calc(var(--ut) * 20);
+  line-height: calc(var(--u) * 24);
+}
+
+.site-chip {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  align-self: center;
+  gap: calc(var(--u) * 8);
+  height: calc(var(--u) * 32);
+  padding: 0 calc(var(--u) * 12);
+  border-radius: 999px;
+  background: var(--quiet);
+  color: var(--quiet-ink);
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: calc(var(--u) * 8);
+}
+
+.welcome-card {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--u) * 12);
+  height: calc(var(--u) * 60);
+  padding: 0 calc(var(--u) * 12);
+  border-radius: calc(var(--u) * 12);
+  background: var(--surface);
+  box-shadow: var(--card-shadow);
+}
+
+.card-text {
+  display: grid;
+  min-width: 0;
+}
+
+.card-text b {
+  font-size: calc(var(--ut) * 18);
+  line-height: calc(var(--u) * 22);
+}
+
+.card-text > span {
+  color: var(--muted);
+  line-height: calc(var(--u) * 22);
+}
+
+/* A request is longer than its card, by design. It fades out instead of ending in an ellipsis, so
+   the card reads as the start of a longer request. */
+.welcome-card .clip {
+  text-overflow: clip;
+  mask-image: linear-gradient(90deg, #000 calc(100% - var(--u) * 28), transparent);
+}
+
+.record-free {
+  align-self: stretch;
+  height: calc(var(--u) * 44);
+}
+
+/* Chat messages. */
+.stage .msg {
+  display: flex;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  background: none;
+  box-shadow: none;
+}
+
+.stage .msg.agent {
+  align-items: flex-start;
+  align-self: flex-start;
+  gap: calc(var(--u) * 8);
+  width: 96%;
+}
+
+.stage .msg.person {
+  align-self: flex-end;
+  justify-content: flex-end;
+  width: 100%;
+  border-radius: 0;
+}
+
+.stage .avatar {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: calc(var(--u) * 32);
+  height: calc(var(--u) * 32);
+  border-radius: 50%;
+  background: var(--surface);
+  box-shadow: var(--card-shadow);
+}
+
+.stage .avatar img {
+  width: calc(var(--u) * 20);
+  height: calc(var(--u) * 20);
+}
+
+.stage .bubble {
+  display: block;
+  min-width: 0;
+  padding: calc(var(--u) * 8) calc(var(--u) * 14);
+  border-radius: calc(var(--u) * 6) calc(var(--u) * 18) calc(var(--u) * 18) calc(var(--u) * 18);
+  background: var(--surface);
+  box-shadow: var(--card-shadow);
+  font-size: calc(var(--ut) * 18);
+  line-height: calc(var(--u) * 24);
+}
+
+.stage .msg.person .bubble {
+  max-width: 92%;
+  border-radius: calc(var(--u) * 18) calc(var(--u) * 18) calc(var(--u) * 6) calc(var(--u) * 18);
+  background: var(--tint-stone);
+}
+
+.stage .dots {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--u) * 5);
+  height: calc(var(--u) * 24);
+}
+
+.stage .dots i {
+  width: calc(var(--u) * 8);
+  height: calc(var(--u) * 8);
+  border-radius: 50%;
+  background: var(--muted);
+}
+
+/* Its messages sit at fixed places, so the frame itself is the thread's height, not zero. */
+.f-chat {
+  height: calc(var(--u) * 420);
+}
+
+.f-chat > * {
+  position: absolute;
+  left: 0;
+  width: 100%;
+}
+
+.m-prompt {
+  top: 0;
+}
+
+.m-ask {
+  top: calc(var(--u) * 98);
+}
+
+.m-answer-slot {
+  top: calc(var(--u) * 265);
+}
+
+.m-thinking {
+  top: calc(var(--u) * 317);
+}
+
+.stage .m-answer-slot {
+  align-items: start;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--u) * 8);
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--u) * 8);
+  height: calc(var(--u) * 40);
+  padding: 0 calc(var(--u) * 14);
+  border-radius: 999px;
+  background: var(--surface);
+  box-shadow: var(--card-shadow);
+  font-size: calc(var(--ut) * 18);
+  font-weight: 600;
+}
+
+.stage .chip::before {
+  background: var(--surface-hover);
+}
+
+.stage .chip::after {
+  background: var(--tint-stone);
+}
+
+.stage .hint {
+  margin-top: calc(var(--u) * 8);
+  color: var(--muted);
+}
+
+/* The plan, version 1 and version 2: two cards, the steps and then what to record. The wrapper
+   only carries the deal, fold and leave moves. */
+.stage .plan {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: calc(var(--u) * 6);
+  padding: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+
+.stage .plan-card,
+.stage .plan-start {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: calc(var(--u) * 4);
+  padding: calc(var(--u) * 8) calc(var(--u) * 12);
+  border-radius: calc(var(--u) * 18);
+  background: var(--surface);
+  box-shadow: var(--card-shadow);
+}
+
+.plan-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: calc(var(--u) * 2) calc(var(--u) * 10);
+  align-items: center;
+  min-width: 0;
+}
+
+.plan-head .dot {
+  display: none;
+}
+
+.plan-titles {
+  display: contents;
+}
+
+.plan-titles b {
+  font-size: calc(var(--ut) * 17);
+  line-height: calc(var(--u) * 24);
+}
+
+.plan-titles span {
+  color: var(--muted);
+  line-height: calc(var(--u) * 20);
+}
+
+.stage .plan-steps {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: calc(var(--u) * 2);
+}
+
+.stage .plan-steps li {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  gap: calc(var(--u) * 10);
+  min-height: calc(var(--u) * 26);
+  font-size: calc(var(--ut) * 18);
+  line-height: calc(var(--u) * 24);
+}
+
+.stage .plan-steps li::before {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: calc(var(--u) * 26);
+  height: calc(var(--u) * 26);
+  border-radius: 50%;
+  background: var(--tint-stone);
+  content: counter(step);
+  font-size: calc(var(--ut) * 17);
+  font-weight: 700;
+}
+
+/* The line the person changed: a butter wash fades over it when it lands. */
+.stage .plan-steps li.edited::after {
+  content: "";
+  position: absolute;
+  inset: calc(var(--u) * -2) calc(var(--u) * -6);
+  z-index: -1;
+  border-radius: calc(var(--u) * 8);
+  background: var(--tint-butter);
+  opacity: 0;
+}
+
+.plan-block {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: calc(var(--u) * 2);
+}
+
+.stage .label {
+  color: var(--muted);
+  font-weight: 600;
+  line-height: calc(var(--u) * 22);
+}
+
+.stage .plan-sites {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--u) * 6);
+}
+
+.site {
+  display: inline-flex;
+  align-items: center;
+  height: calc(var(--u) * 30);
+  padding: 0 calc(var(--u) * 8);
+  border-radius: 999px;
+  background: var(--tint-sky);
+  font-family: var(--font-mono);
+  letter-spacing: -0.03em;
+}
+
+.stage .segmented {
+  display: flex;
+  gap: calc(var(--u) * 2);
+  padding: calc(var(--u) * 3);
+  border-radius: calc(var(--u) * 12);
+  background: var(--band);
+}
+
+.stage .segmented > span {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  justify-content: center;
+  gap: calc(var(--u) * 8);
+  min-width: 0;
+  min-height: calc(var(--u) * 38);
+  padding: 0 calc(var(--u) * 8);
+  border-radius: calc(var(--u) * 9);
+  color: var(--muted);
+  font-weight: 600;
+  line-height: calc(var(--u) * 20);
+}
+
+.stage .segmented .on {
+  background: var(--surface);
+  box-shadow: var(--card-shadow);
+  color: var(--ink);
+}
+
+.stage .segmented .icon[width] {
+  display: none;
+  width: calc(var(--u) * 18);
+  height: calc(var(--u) * 18);
+}
+
+.stage .segmented > span:first-child {
+  flex: none;
+}
+
+.plan-actions {
+  display: flex;
+  gap: calc(var(--u) * 6);
+}
+
+.plan .btn.record {
+  flex: 1 1 auto;
+  height: calc(var(--u) * 46);
+  font-size: calc(var(--ut) * 18);
+  line-height: 1.1;
+  text-align: center;
+}
+
+.plan .btn.edit {
+  width: calc(var(--u) * 46);
+  height: calc(var(--u) * 46);
+  padding: 0;
+}
+
+.stage .plan-promise {
+  color: var(--muted);
+  line-height: calc(var(--u) * 22);
+}
+
+.folded,
+.stage .summary {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: calc(var(--u) * 8);
+  height: calc(var(--u) * 44);
+  padding: 0 calc(var(--u) * 12);
+  border-radius: calc(var(--u) * 12);
+  background: var(--band);
+  font-weight: 600;
+  line-height: calc(var(--u) * 22);
+}
+
+.stage .m-reply .bubble {
+  min-height: calc(var(--u) * 46);
+}
+
+.f-plan2 {
+  translate: 0 calc(var(--u) * var(--scroll-2) * -1);
+}
+
+/* The run trail: the plan folded to one line, logged steps, what the agent does now, and the
+   butter cards that wait for the person. */
+.run-plan {
+  display: flex;
+  flex: none;
+  gap: calc(var(--u) * 8);
+  height: calc(var(--u) * 104);
+  padding: calc(var(--u) * 8) calc(var(--u) * 12);
+  border-radius: calc(var(--u) * 12);
+  background: var(--band);
+  font-weight: 600;
+  line-height: calc(var(--u) * 22);
+}
+
+.run-plan .icon {
+  margin-top: calc(var(--u) * 2);
+}
+
+.run-lines {
+  display: grid;
+  flex: 1;
+  align-content: start;
+  min-width: 0;
+}
+
+.run-hint {
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.f-done .run-plan {
+  align-items: center;
+  height: calc(var(--u) * 44);
+  padding-block: 0;
+}
+
+.f-done .run-plan .icon {
+  margin-top: 0;
+}
+
+.stage .journal {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.stage .journal li {
+  display: grid;
+  grid-template-columns: calc(var(--u) * 44) minmax(0, 1fr);
+  gap: calc(var(--u) * 10);
+  align-items: center;
+  min-height: calc(var(--u) * 44);
+  padding: calc(var(--u) * 8) calc(var(--u) * 4);
+  border-top: calc(var(--u) * 1) solid var(--soft-line);
+}
+
+.stage .journal li:last-child {
+  border-bottom: calc(var(--u) * 1) solid var(--soft-line);
+}
+
+.j-time {
+  color: var(--muted);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.j-step {
+  display: grid;
+  min-width: 0;
+  font-weight: 600;
+}
+
+.j-step small {
+  color: var(--muted);
+  font-size: calc(var(--ut) * 17);
+  font-weight: 400;
+  line-height: calc(var(--u) * 22);
+}
+
+.stage .journal .choosing .j-step,
+.step-live {
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.step-live {
+  opacity: 0;
+}
+
+.takeover {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: calc(var(--u) * 12);
+  padding: calc(var(--u) * 16);
+  border-radius: calc(var(--u) * 18);
+  background: var(--tint-butter);
+}
+
+.card-head {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--u) * 12);
+  min-width: 0;
+}
+
+.card-head .dot {
+  width: calc(var(--u) * 40);
+  height: calc(var(--u) * 40);
+}
+
+.card-head b {
+  font-size: calc(var(--ut) * 20);
+  line-height: calc(var(--u) * 24);
+}
+
+.text-link {
+  justify-self: start;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+.stage .help {
+  color: var(--muted);
+  line-height: calc(var(--u) * 22);
+}
+
+.stage .quote {
+  padding: calc(var(--u) * 8) calc(var(--u) * 12);
+  border-radius: calc(var(--u) * 8);
+  background: var(--surface);
+  line-height: calc(var(--u) * 22);
+}
+
+.report {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: calc(var(--u) * 6);
+}
+
+.report-help {
+  color: var(--muted);
+  line-height: calc(var(--u) * 22);
+}
+
+/* The live bar: it sits under the panel header while anything records, as in the extension. */
+.live {
+  top: calc(var(--u) * 48);
+  left: 0;
+  display: grid;
+  grid-template-rows: calc(var(--u) * 28) calc(var(--u) * 24) calc(var(--u) * 40);
+  gap: calc(var(--u) * 4);
+  width: 100%;
+  height: calc(var(--u) * 116);
+  /* Nothing sits at the right edge, so the step line takes the 8 u the padding would give it:
+     "Passo 2 de 2: Você entra no Fennel ID" is 297 u long and the box is 296 u wide inside 12. */
+  padding: calc(var(--u) * 8) calc(var(--u) * 4) calc(var(--u) * 8) calc(var(--u) * 12);
+  border-bottom: calc(var(--u) * 1) solid var(--soft-line);
+  background: var(--surface);
+  opacity: 0;
+}
+
+.live-top {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--u) * 12);
+}
+
+.rec {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--u) * 8);
+  color: var(--record);
+  font-size: calc(var(--ut) * 18);
+}
+
+.rec-dot {
+  width: calc(var(--u) * 12);
+  height: calc(var(--u) * 12);
+  border-radius: 50%;
+  background: var(--record-fill);
+}
+
+.timer {
+  counter-reset: rec var(--rec);
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  --rec: 41;
+}
+
+.timer::after {
+  content: "00:" counter(rec, decimal-leading-zero);
+}
+
+.live-step {
+  display: grid;
+  color: var(--muted);
+}
+
+.live-step > span {
+  grid-area: 1 / 1;
+}
+
+.live-step .hint-s1,
+.live-step .hint-control {
+  opacity: 0;
+}
+
+.live-actions {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--u) * 8);
+}
+
+.live-actions .btn {
+  padding: 0 calc(var(--u) * 8);
+}
+
+.live-actions .icon[width="18"] {
+  display: none;
+}
+
+/* A slot holds alternatives in one place: the animations show one at a time. */
+.stage .slot {
+  display: grid;
+  min-width: 0;
+}
+
+.stage .slot > * {
+  grid-area: 1 / 1;
+}
+
+.live-actions .give {
+  opacity: 0;
+}
+
+/* The composer: the field, then the model chip and, after the first message, New recording. */
+.composer {
+  top: calc(var(--u) * 484);
+  left: 0;
+  width: 100%;
+  height: calc(var(--u) * 116);
+  background: var(--ground);
+}
+
+.field {
+  position: absolute;
+  top: calc(var(--u) * 4);
+  right: calc(var(--u) * 12);
+  left: calc(var(--u) * 12);
+  display: flex;
+  align-items: center;
+  gap: calc(var(--u) * 8);
+  height: calc(var(--u) * 64);
+  padding: calc(var(--u) * 4) calc(var(--u) * 8) calc(var(--u) * 4) calc(var(--u) * 14);
+  border-radius: calc(var(--u) * 18);
+  background: var(--surface);
+  box-shadow: var(--card-shadow);
+}
+
+.field::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: 0 0 0 calc(var(--u) * 3) var(--focus);
+  opacity: 0;
+}
+
+.field-text {
+  display: grid;
+  flex: 1;
+  align-content: center;
+  min-width: 0;
+  line-height: calc(var(--u) * 19);
+}
+
+.field-text > * {
+  grid-area: 1 / 1;
+}
+
+/* Each of these shows only inside its own window (an `on` animation), so the base is hidden. */
+.placeholder {
+  color: var(--muted);
+  opacity: 0;
+}
+
+.typed {
+  opacity: 0;
+}
+
+/* Words are inline-block so each can move on its own; the spaces between them still wrap. */
+.typed span {
+  display: inline-block;
+  --i: 0;
+}
+
+.send {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: calc(var(--u) * 44);
+  height: calc(var(--u) * 44);
+  border-radius: 50%;
+  background: var(--quiet);
+  color: var(--quiet-ink);
+}
+
+.send {
+  position: relative;
+}
+
+/* Armed: the primary button fades in over the quiet one when the field has words. */
+.send-armed {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--primary);
+  color: var(--primary-ink);
+  opacity: 0;
+}
+
+.tools {
+  position: absolute;
+  top: calc(var(--u) * 72);
+  right: calc(var(--u) * 12);
+  left: calc(var(--u) * 12);
+  display: flex;
+  align-items: center;
+  gap: calc(var(--u) * 8);
+  height: calc(var(--u) * 44);
+}
+
+.model,
+.new-recording {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--u) * 6);
+  min-width: 0;
+  height: calc(var(--u) * 40);
+  padding: 0 calc(var(--u) * 8) 0 calc(var(--u) * 12);
+  border-radius: 999px;
+  background: var(--quiet);
+  color: var(--quiet-ink);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.new-recording {
+  flex: none;
+  justify-content: center;
+  width: calc(var(--u) * 44);
+  height: calc(var(--u) * 44);
+  padding: 0;
+  opacity: 0;
+}
+
+.new-recording .fit {
+  display: none;
+}
+
+/* ---- The two files the page becomes ---- */
+
+.sheet {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  padding: calc(var(--u) * 18) calc(var(--u) * 14) calc(var(--u) * 12);
+  border-radius: calc(var(--u) * 18);
+  background: var(--surface);
+  box-shadow: var(--card-shadow);
+}
+
+.sheet > .chip-slot {
+  align-self: flex-start;
+}
+
+.cue-rows,
+.guide-rows {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: calc(var(--u) * 6);
+}
+
+.cue-rows {
+  margin-top: calc(var(--u) * 8);
+}
+
+.cue-row,
+.guide-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: calc(var(--u) * 8);
+  height: calc(var(--u) * 44);
+  padding: 0 calc(var(--u) * 8);
+  border-radius: calc(var(--u) * 12);
+  box-shadow: inset 0 0 0 calc(var(--u) * 1) var(--soft-line);
+  isolation: isolate;
+}
+
+/* The guide's step wraps to two lines on the tall stage (pt-BR and es), so its row is a little
+   taller and its lines a little closer than the caption row's. */
+.guide-row {
+  height: calc(var(--u) * 48);
+}
+
+/* The wash and the ring are overlays whose opacity animates. */
+.cue-row::before,
+.guide-row::before,
+.cue-row::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+}
+
+.cue-row::before,
+.guide-row::before {
+  background: var(--tint-stone);
+}
+
+.cue-1::before {
+  opacity: 0.5;
+}
+
+.cue-row::after {
+  box-shadow: inset 0 0 0 calc(var(--u) * 2) var(--primary);
+  opacity: 0;
+}
+
+.cue-2::after {
+  opacity: 1;
+}
+
+.cue-at,
+.guide-at {
+  flex: none;
+  color: var(--muted);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.cue-row .fit,
+.guide-row .fit {
+  font-size: calc(var(--ut) * 18);
+  line-height: calc(var(--u) * 22);
+}
+
+.guide-row .fit {
+  line-height: calc(var(--u) * 20);
+}
+
+.guide-title {
+  margin-top: calc(var(--u) * 12);
+  font-size: calc(var(--ut) * 20);
+  font-weight: 700;
+  line-height: calc(var(--u) * 26);
+}
+
+.guide-plan {
+  margin-top: calc(var(--u) * 8);
+  color: var(--muted);
+  font-weight: 700;
+  line-height: calc(var(--u) * 22);
+}
+
+.guide-note,
+.guide-footer {
+  color: var(--muted);
+  line-height: calc(var(--u) * 22);
+}
+
+.guide-note {
+  margin-top: calc(var(--u) * 2);
+}
+
+.guide-rows {
+  margin-top: calc(var(--u) * 10);
+}
+
+.guide-n {
+  display: grid;
+  flex: none;
+  width: calc(var(--u) * 26);
+  height: calc(var(--u) * 26);
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 calc(var(--u) * 2) var(--line);
+}
+
+.guide-n b {
+  display: grid;
+  grid-area: 1 / 1;
+  place-items: center;
+  border-radius: 50%;
+  font-size: calc(var(--ut) * 17);
+  line-height: 1;
+}
+
+.guide-n .on {
+  background: var(--primary);
+  color: var(--primary-ink);
+}
+
+.guide-footer {
+  margin-top: auto;
+  padding-top: calc(var(--u) * 12);
+}
+
+/* ---- The two cursors. A move is two animations on nested elements: x on .cursor (settle) and y on
+   .cursor-body (layer), so the path arcs. The arrow's tip is the element's origin. ---- */
+
+.stage .cursor {
+  top: 0;
+  left: 0;
+  z-index: 5;
+  translate: calc(var(--u) * var(--ax-nudge)) 0;
+  pointer-events: none;
+}
+
+.cursor-body {
+  position: relative;
+  display: block;
+  width: 0;
+  height: 0;
+  translate: 0 calc(var(--u) * var(--ay-nudge));
+}
+
+.cursor-body > svg {
+  position: absolute;
+  max-width: none;
+  top: calc(var(--u) * -4.4);
+  left: calc(var(--u) * -4.4);
+  width: calc(var(--u) * 26);
+  height: calc(var(--u) * 26);
+  fill: var(--ink);
+  stroke: var(--surface);
+  stroke-width: 1.5;
+}
+
+.cursor-label {
+  position: absolute;
+  top: calc(var(--u) * 18);
+  left: calc(var(--u) * 14);
+  padding: calc(var(--u) * 2) calc(var(--u) * 10);
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--surface);
+  font-size: calc(var(--ut) * 17);
+  line-height: calc(var(--u) * 22);
+  white-space: nowrap;
+}
+
+.cursor-agent .cursor-body > svg {
+  fill: var(--primary);
+}
+
+.cursor-agent .cursor-label {
+  background: var(--primary);
+  color: var(--primary-ink);
+}
+
+.cursor-you {
+  opacity: 0;
+}
+
+/* The ring a press leaves, centred on the tip. It only shows while its animation runs. */
+.cursor-you .cursor-body::before {
+  content: "";
+  position: absolute;
+  top: calc(var(--u) * -22);
+  left: calc(var(--u) * -22);
+  box-sizing: border-box;
+  width: calc(var(--u) * 44);
+  height: calc(var(--u) * 44);
+  border: calc(var(--u) * 2) solid var(--ink);
+  border-radius: 50%;
+  opacity: 0;
+}
+
+/* A tablet is wide enough for a bigger tall stage but not tall enough for 440 px of width: the
+   canvas shrinks until it and the Pause row fit one screen, and never below 0.85 (13.7 px text). */
+@container film (min-width: 40rem) and (max-width: 1099px) {
+  .stage {
+    --u: calc(min(100cqi, 440px, max(289px, (100svh - 8rem) * 340 / 996)) / 340);
+  }
+
+  /* The band hugs the stage with 16 px around it, like a phone, instead of tinting a wide strip
+     with a narrow column in the middle. */
+  .film-frame {
+    width: calc(min(100cqi, 440px, max(289px, (100svh - 8rem) * 340 / 996)) + 2rem);
+    max-width: 100%;
+    margin-inline: auto;
+  }
+}
+
+/* ---- Placement, wide layout (a film container of 1100 px and up; stage 1376 x 628) ---- */
+
+@container film (min-width: 1100px) {
+  .stage {
+    --u: calc(min(100cqi, 1376px) / 1376);
+    --ut: calc(var(--u) * 0.88);
+    --lift-y: -65;
+    --ax-composer: 1250;
+    --ay-composer: 550;
+    --ax-send: 1322;
+    --ay-send: 526;
+    --ax-chip-tab: 994;
+    --ay-chip-tab: 293;
+    --ax-start: 1258;
+    --ay-start: 362;
+    --ax-connect: 761;
+    --ay-connect: 226;
+    --ax-give: 1026;
+    --ay-give: 148;
+    --ax-email: 460;
+    --ay-email: 345;
+    --ax-password: 460;
+    --ay-password: 429;
+    --ax-continue: 460;
+    --ay-continue: 497;
+    --ax-corner: 866;
+    --ay-corner: 566;
+    --ax-friday: 785;
+    --ay-friday: 428;
+    --ax-play: 460;
+    --ay-play: 279;
+    --ax-nudge: 1152;
+    --ay-nudge: 212;
+    --ax-edge-br: 1376;
+    --ay-edge-br: 628;
+    --ax-edge-bl: 0;
+    --ay-edge-bl: 628;
+    --ax-edge-r: 900;
+    --ay-edge-r: 120;
+    width: calc(var(--u) * 1376);
+    height: calc(var(--u) * 628);
+  }
+
+  .stage .bar {
+    left: calc(var(--u) * 12);
+    top: calc(var(--u) * 12);
+    width: calc(var(--u) * 896);
+    height: calc(var(--u) * 48);
+  }
+
+  .stage .player,
+  .stage .player-over {
+    left: calc(var(--u) * 12);
+    top: calc(var(--u) * 12);
+    width: calc(var(--u) * 896);
+    height: calc(var(--u) * 604);
+  }
+
+  .stage .take {
+    left: calc(var(--u) * 12);
+    top: calc(var(--u) * 72);
+    width: calc(var(--u) * 896);
+    height: calc(var(--u) * 544);
+  }
+
+  .stage .dock {
+    left: calc(var(--u) * 924);
+    top: calc(var(--u) * 12);
+    width: calc(var(--u) * 440);
+    height: calc(var(--u) * 604);
+  }
+
+  .sheet-captions {
+    left: calc(var(--u) * 924);
+    top: calc(var(--u) * 12);
+    width: calc(var(--u) * 440);
+    height: calc(var(--u) * 176);
+  }
+
+  .sheet-guide {
+    left: calc(var(--u) * 924);
+    top: calc(var(--u) * 200);
+    width: calc(var(--u) * 440);
+    height: calc(var(--u) * 416);
+  }
+
+  /* Bar */
+  .bar {
+    gap: calc(var(--u) * 14);
+    padding: 0 calc(var(--u) * 7) 0 calc(var(--u) * 18);
+  }
+
+  .bar-dots {
+    display: flex;
+    gap: calc(var(--u) * 7);
+  }
+
+  .bar-tab {
+    display: flex;
+  }
+
+  .bar-address {
+    height: calc(var(--u) * 34);
+  }
+
+  /* Player */
+  .player > .brackets {
+    --b-size: calc(var(--u) * 24);
+    left: calc(var(--u) * 28);
+    top: calc(var(--u) * 14);
+    width: calc(var(--u) * 840);
+    height: calc(var(--u) * 506);
+  }
+
+  .player-bar {
+    top: calc(var(--u) * 544);
+    gap: calc(var(--u) * 12);
+    height: calc(var(--u) * 48);
+    padding: 0 calc(var(--u) * 22) 0 calc(var(--u) * 16);
+  }
+
+  .clock {
+    display: block;
+  }
+
+  .cc {
+    display: grid;
+  }
+
+  .caption {
+    top: auto;
+    bottom: calc(var(--u) * 106);
+    max-width: calc(var(--u) * 760);
+    padding: calc(var(--u) * 8) calc(var(--u) * 18);
+    font-size: calc(var(--ut) * 22);
+    line-height: calc(var(--u) * 28);
+  }
+
+  .big-play {
+    top: calc(var(--u) * 231);
+    left: calc(var(--u) * 412);
+  }
+
+  /* Take */
+  .page {
+    top: calc(var(--u) * 14);
+    left: calc(var(--u) * 14);
+    width: calc(var(--u) * 868);
+    height: calc(var(--u) * 516);
+  }
+
+  .take > .brackets {
+    --b-size: calc(var(--u) * 24);
+    top: calc(var(--u) * 6);
+    left: calc(var(--u) * 6);
+    width: calc(var(--u) * 884);
+    height: calc(var(--u) * 532);
+  }
+
+  /* Fennel */
+  .fennel {
+    font-size: calc(var(--ut) * 17);
+  }
+
+  .f-appbar {
+    display: none;
+  }
+
+  .f-side {
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: block;
+    width: calc(var(--u) * 160);
+    height: 100%;
+    padding: calc(var(--u) * 20) calc(var(--u) * 10);
+    background: var(--ground);
+  }
+
+  .f-brand {
+    display: flex;
+    align-items: center;
+    gap: calc(var(--u) * 10);
+    height: calc(var(--u) * 34);
+    margin: 0 0 calc(var(--u) * 30) calc(var(--u) * 4);
+    font-size: calc(var(--ut) * 20);
+  }
+
+  .f-nav li {
+    display: flex;
+    align-items: center;
+    gap: calc(var(--u) * 8);
+    height: calc(var(--u) * 44);
+    padding: 0 calc(var(--u) * 10);
+    border-radius: calc(var(--u) * 12);
+    color: var(--muted);
+    font-size: calc(var(--ut) * 18);
+    font-weight: 600;
+  }
+
+  .f-nav li.on {
+    background: var(--tint-sky);
+    color: var(--ink);
+  }
+
+  .f-user {
+    position: absolute;
+    right: calc(var(--u) * 10);
+    bottom: calc(var(--u) * 20);
+    left: calc(var(--u) * 10);
+    display: flex;
+    align-items: center;
+    gap: calc(var(--u) * 10);
+    height: calc(var(--u) * 40);
+    padding: 0 calc(var(--u) * 6);
+    font-size: calc(var(--ut) * 18);
+    font-weight: 600;
+  }
+
+  .f-user .avatar-dot {
+    width: calc(var(--u) * 32);
+    height: calc(var(--u) * 32);
+  }
+
+  .f-main {
+    left: calc(var(--u) * 180);
+    width: calc(var(--u) * 668);
+  }
+
+  .f-head {
+    position: absolute;
+    top: calc(var(--u) * 20);
+    left: 0;
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    height: calc(var(--u) * 58);
+  }
+
+  .f-head p {
+    display: grid;
+    align-content: start;
+    min-width: 0;
+  }
+
+  .f-title {
+    font-size: calc(var(--ut) * 26);
+    line-height: calc(var(--u) * 32);
+  }
+
+  .f-sub {
+    color: var(--muted);
+    line-height: calc(var(--u) * 22);
+  }
+
+  .f-head .avatar-dot {
+    width: calc(var(--u) * 40);
+    height: calc(var(--u) * 40);
+  }
+
+  .f-banner {
+    top: calc(var(--u) * 92);
+    left: 0;
+    display: flex;
+    align-items: center;
+    gap: calc(var(--u) * 16);
+    width: calc(var(--u) * 668);
+    height: calc(var(--u) * 96);
+    padding: 0 calc(var(--u) * 18) 0 calc(var(--u) * 24);
+  }
+
+  .f-circle {
+    flex: none;
+    width: calc(var(--u) * 48);
+    height: calc(var(--u) * 48);
+  }
+
+  .f-banner-text {
+    flex: 1;
+  }
+
+  .f-banner-text b {
+    font-size: calc(var(--ut) * 20);
+  }
+
+  .stage .f-banner-text > span {
+    display: -webkit-box;
+  }
+
+  .f-connect,
+  .f-pill {
+    flex: none;
+    height: calc(var(--u) * 48);
+  }
+
+  .f-connect {
+    width: calc(var(--u) * 190);
+  }
+
+  .f-pill {
+    width: auto;
+    max-width: calc(var(--u) * 150);
+    height: calc(var(--u) * 36);
+    padding: 0 calc(var(--u) * 16);
+    border-radius: 999px;
+  }
+
+  .f-week {
+    top: calc(var(--u) * 204);
+    grid-template-columns: repeat(5, calc(var(--u) * 127));
+    gap: calc(var(--u) * 8);
+    width: calc(var(--u) * 667);
+    height: calc(var(--u) * 312);
+  }
+
+  .f-day {
+    display: block;
+    height: auto;
+    border-radius: calc(var(--u) * 12) calc(var(--u) * 12) 0 0;
+    background: var(--ground);
+  }
+
+  .f-dayhead {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: calc(var(--u) * 8);
+    width: auto;
+    height: calc(var(--u) * 42);
+  }
+
+  .f-date {
+    width: calc(var(--u) * 30);
+    height: calc(var(--u) * 30);
+  }
+
+  .f-cards {
+    display: grid;
+    align-content: start;
+    gap: calc(var(--u) * 8);
+    padding: calc(var(--u) * 8) 0 0;
+  }
+
+  .f-event {
+    height: calc(var(--u) * 68);
+    padding: 0 calc(var(--u) * 10) 0 calc(var(--u) * 14);
+  }
+
+  /* Fennel ID */
+  .idp-card {
+    top: calc(var(--u) * 53);
+    left: calc(var(--u) * 254);
+    width: calc(var(--u) * 360);
+    height: calc(var(--u) * 410);
+    padding: calc(var(--u) * 20);
+  }
+
+  .idp-brand {
+    height: calc(var(--u) * 40);
+  }
+
+  .idp-brand .dot {
+    width: calc(var(--u) * 40);
+    height: calc(var(--u) * 40);
+  }
+
+  .idp-title {
+    margin-top: calc(var(--u) * 8);
+    line-height: calc(var(--u) * 32);
+  }
+
+  .stage .idp-sub {
+    display: block;
+  }
+
+  .idp-label {
+    margin-top: calc(var(--u) * 8);
+    line-height: calc(var(--u) * 24);
+  }
+
+  .idp-sub + .idp-label {
+    margin-top: calc(var(--u) * 26);
+  }
+
+  .idp-field {
+    height: calc(var(--u) * 48);
+    margin-top: calc(var(--u) * 4);
+  }
+
+  .idp-go {
+    height: calc(var(--u) * 48);
+    margin-top: calc(var(--u) * 20);
+  }
+
+  /* Dock */
+  .thread {
+    width: calc(var(--u) * 416);
+  }
+
+  .composer {
+    height: calc(var(--u) * 120);
+  }
+
+  .field {
+    top: calc(var(--u) * 10);
+    height: calc(var(--u) * 60);
+    padding: calc(var(--u) * 6) calc(var(--u) * 8) calc(var(--u) * 6) calc(var(--u) * 14);
+  }
+
+  .field-text {
+    line-height: calc(var(--u) * 24);
+  }
+
+  .tools {
+    top: calc(var(--u) * 74);
+    height: calc(var(--u) * 40);
+  }
+
+  .new-recording {
+    width: auto;
+    height: calc(var(--u) * 40);
+    padding: 0 calc(var(--u) * 12) 0 calc(var(--u) * 10);
+    border-radius: 999px;
+  }
+
+  .new-recording .fit {
+    display: block;
+  }
+
+  .m-ask {
+    top: calc(var(--u) * 76);
+  }
+
+  .m-answer-slot {
+    top: calc(var(--u) * 213);
+  }
+
+  .m-thinking {
+    top: calc(var(--u) * 265);
+  }
+
+  .live-actions .icon[width="18"],
+  .stage .segmented .icon[width] {
+    display: block;
+  }
+
+  .stage .segmented > span:first-child {
+    flex: 1 1 auto;
+  }
+
+  .stage .plan {
+    gap: calc(var(--u) * 8);
+  }
+
+  .stage .plan-card,
+  .stage .plan-start {
+    gap: calc(var(--u) * 8);
+    padding: calc(var(--u) * 10) calc(var(--u) * 14);
+  }
+
+  .stage .plan-steps {
+    gap: calc(var(--u) * 4);
+  }
+
+  .stage .plan-steps li {
+    min-height: calc(var(--u) * 28);
+  }
+
+  .plan .btn.record,
+  .plan .btn.edit {
+    height: calc(var(--u) * 50);
+  }
+
+  .plan .btn.edit {
+    width: calc(var(--u) * 50);
+  }
+
+  .run-plan {
+    height: calc(var(--u) * 60);
+  }
+
+  .plan-head {
+    grid-template-columns: calc(var(--u) * 36) minmax(0, 1fr);
+  }
+
+  .plan-head .dot {
+    display: grid;
+    grid-row: 1 / span 2;
+  }
+
+  .plan-titles b {
+    grid-column: 2;
+    font-size: calc(var(--ut) * 20);
+  }
+
+  .plan-titles span {
+    grid-column: 2;
+  }
+
+  /* Sheets */
+  .cue-row,
+  .guide-row {
+    height: calc(var(--u) * 48);
+  }
+}
+
+/* Tints sit close to the surface in the dark theme, so cards lift a step there. The sign-in card,
+   the file rows, the plan's step numbers and the dashed chip places are the same tone as what they
+   sit on, so each gets an edge or a lighter fill. Written twice, like the tokens: for the person's
+   choice, and for a page the theme script has not reached (scripts off), which follows the system.
+   Screen only: paper stays light. :where() keeps each rule at the specificity it had as a bare
+   selector. */
+@media screen {
+  :where(:root[data-theme="dark"]) .stage {
+    --fennel: color-mix(in srgb, var(--dot-blue) 85%, white);
+  }
+
+  :where(:root[data-theme="dark"]) .f-event {
+    background: var(--surface-hover);
+  }
+
+  :where(:root[data-theme="dark"]) .f-banner {
+    background: var(--surface-hover);
+  }
+
+  :where(:root[data-theme="dark"]) .sheet,
+  :where(:root[data-theme="dark"]) .bar {
+    background: var(--surface-pressed);
+  }
+
+  :where(:root[data-theme="dark"]) .idp-card {
+    background: var(--surface-hover);
+    box-shadow:
+      0 0 0 calc(var(--u) * 1) var(--line),
+      var(--card-shadow);
+  }
+
+  :where(:root[data-theme="dark"]) .cue-row,
+  :where(:root[data-theme="dark"]) .guide-row {
+    box-shadow: inset 0 0 0 calc(var(--u) * 1) var(--line);
+  }
+
+  :where(:root[data-theme="dark"]) .stage .plan-steps li::before {
+    background: var(--surface-pressed);
+  }
+
+  :where(:root[data-theme="dark"]) .sheet .chip-slot::before {
+    border-color: var(--muted);
+  }
+
+  /* Its fill sat 0.4 L* from the banner it is on; the band is a step darker, and the text still
+     reads on it. */
+  :where(:root[data-theme="dark"]) .f-pill {
+    background: var(--band);
+  }
+
+  /* The edge is already the first ring of --shadow-rest, so the pill needs no second one. */
+  :where(:root[data-theme="dark"]) .chapter-button[aria-current="step"] {
+    box-shadow: var(--shadow-rest);
+  }
+}
+
+@media screen and (prefers-color-scheme: dark) {
+  :where(:root:not([data-theme])) .stage {
+    --fennel: color-mix(in srgb, var(--dot-blue) 85%, white);
+  }
+
+  :where(:root:not([data-theme])) .f-event {
+    background: var(--surface-hover);
+  }
+
+  :where(:root:not([data-theme])) .f-banner {
+    background: var(--surface-hover);
+  }
+
+  :where(:root:not([data-theme])) .sheet,
+  :where(:root:not([data-theme])) .bar {
+    background: var(--surface-pressed);
+  }
+
+  :where(:root:not([data-theme])) .idp-card {
+    background: var(--surface-hover);
+    box-shadow:
+      0 0 0 calc(var(--u) * 1) var(--line),
+      var(--card-shadow);
+  }
+
+  :where(:root:not([data-theme])) .cue-row,
+  :where(:root:not([data-theme])) .guide-row {
+    box-shadow: inset 0 0 0 calc(var(--u) * 1) var(--line);
+  }
+
+  :where(:root:not([data-theme])) .stage .plan-steps li::before {
+    background: var(--surface-pressed);
+  }
+
+  :where(:root:not([data-theme])) .sheet .chip-slot::before {
+    border-color: var(--muted);
+  }
+
+  :where(:root:not([data-theme])) .f-pill {
+    background: var(--band);
+  }
+
+  :where(:root:not([data-theme])) .chapter-button[aria-current="step"] {
+    box-shadow: var(--shadow-rest);
+  }
+}
+
+/* Forced colors drop every fill, so each drawn card, chip and screen keeps a CanvasText edge. An
+   outline, not a border, so no box changes size. */
+@media (forced-colors: active) {
+  .film-frame,
+  .stage .plan-card,
+  .stage .plan-start,
+  .takeover,
+  .run-plan,
+  .folded,
+  .stage .summary,
+  .sheet,
+  .dock,
+  .bar,
+  .player,
+  .page,
+  .welcome-card,
+  .f-banner,
+  .f-event,
+  .f-connect,
+  .f-pill,
+  .idp-card,
+  .idp-field,
+  .idp-go,
+  .file-chip,
+  .stage .chip,
+  .stage .btn,
+  .model,
+  .new-recording,
+  .send,
+  .site,
+  .cue-row,
+  .guide-row,
+  .cursor-label,
+  .field,
+  .stage .bubble {
+    outline: 1px solid CanvasText;
+    outline-offset: -1px;
+  }
+}
+
+/* The real sample. */
+.sample-grid {
+  grid-template-areas: "head" "media" "files";
+}
+
+.sample-head {
+  grid-area: head;
+}
+
+.sample-files {
+  grid-area: files;
+  min-width: 0;
+}
+
+.sample-media {
+  display: grid;
+  grid-area: media;
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+@media (min-width: 62rem) {
+  .sample-grid {
+    grid-template-areas: "head media" "files media";
+    grid-template-rows: auto 1fr;
+  }
+}
+
+.sample-player {
+  position: relative;
+  padding: 14px;
+  border-radius: var(--radius-panel);
+  background: var(--band);
+}
+
+.sample-player .brackets {
+  --b-size: 2.25rem;
+  --b-width: 4px;
+}
+
+.sample-player video {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-card);
+  background: var(--media-matte);
+}
+
+.facts {
+  color: var(--ink);
+  font-weight: 650;
+}
+
+.note {
+  color: var(--muted);
+  font-size: var(--text-secondary);
+  line-height: var(--leading-secondary);
+}
+
+.files {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+  gap: var(--space-2);
+}
+
+.files a {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  min-height: 3.25rem;
+  padding: 0 var(--space-4);
+  border-radius: var(--radius-control);
+  background: var(--surface);
+  box-shadow: var(--shadow-rest);
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: none;
+  transition: transform var(--duration-press) var(--ease-settle);
+}
+
+.files a:active {
+  transform: scale(var(--press-scale));
+}
+
+.files .extension {
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.files a .icon:last-child {
+  margin-left: auto;
+  color: var(--muted);
+}
+
+.cues {
+  margin-top: var(--space-4);
+  padding: var(--space-4) var(--space-5);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+  box-shadow: var(--shadow-rest);
+}
+
+.cues figcaption {
+  margin-bottom: var(--space-2);
+  color: var(--muted);
+  font-size: var(--text-secondary);
+}
+
+.cues li {
+  display: flex;
+  gap: var(--space-4);
+  padding-block: 0.375rem;
+  border-top: 1px solid var(--soft-line);
+}
+
+.cue-time {
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Who it's for. */
+.job-list {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.job {
+  display: grid;
+  gap: var(--space-8) var(--space-12);
+  padding: clamp(1.5rem, 3.2vw, 3rem);
+  border-radius: var(--radius-panel);
+}
+
+.tint-butter {
+  background: var(--area-butter);
+}
+
+.tint-sky {
+  background: var(--area-sky);
+}
+
+.tint-rose {
+  background: var(--area-rose);
+}
+
+.tint-band {
+  background: var(--band);
+}
+
+.job-copy {
+  display: grid;
+  gap: var(--space-3);
+  align-content: start;
+  justify-items: start;
+}
+
+.job-copy h3 {
+  margin-top: var(--space-2);
+  font-size: clamp(1.5rem, 1vw + 1.1rem, 2rem);
+  line-height: 1.15;
+}
+
+.job-copy p {
+  max-width: 34rem;
+  color: var(--muted);
+  font-size: 1.0625rem;
+  line-height: 1.55;
+}
+
+.job-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-5);
+}
+
+.job-links-label {
+  font-weight: 600;
+}
+
+.job-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--target-min);
+  font-weight: 600;
+}
+
+.job-art {
+  display: grid;
+  gap: var(--space-3);
+  width: 100%;
+  max-width: 28rem;
+  min-width: 0;
+  font-size: var(--text-secondary);
+  line-height: var(--leading-secondary);
+}
+
+.job-fragment {
+  display: grid;
+}
+
+.example {
+  display: grid;
+  justify-items: end;
+  gap: 0.375rem;
+}
+
+.example-label {
+  color: var(--muted);
+  font-size: 0.75rem;
+  font-weight: 650;
+}
+
+.file-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.file-row li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 0.5rem 0.75rem;
+  border-radius: var(--radius-control);
+  background: var(--surface);
+  box-shadow: var(--shadow-rest);
+  font-weight: 600;
+}
+
+.review-fragment {
+  display: grid;
+  gap: var(--space-3);
+  justify-items: start;
+  padding: 0.875rem;
+  border-radius: var(--radius-card);
+  background: var(--surface);
+  box-shadow: var(--shadow-rest);
+}
+
+@media (min-width: 62rem) {
+  .job {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 5fr);
+    align-items: center;
+  }
+
+  .job-art {
+    justify-self: end;
+  }
+}
+
+/* AI choice and the manual door. */
+.ai-options {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.ai-stack {
+  display: grid;
+  gap: var(--space-4);
+  align-content: start;
+}
+
+@media (min-width: 52rem) {
+  .ai-options {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.ai-option {
+  display: grid;
+  gap: var(--space-3);
+  align-content: start;
+  justify-items: start;
+  padding: clamp(1.5rem, 3vw, 2.5rem);
+  border-radius: var(--radius-panel);
+  background: var(--surface);
+  box-shadow: var(--shadow-rest);
+}
+
+.ai-option h3 {
+  margin-top: var(--space-2);
+  font-size: 1.5rem;
+  line-height: 1.2;
+}
+
+.ai-option p {
+  color: var(--muted);
+}
+
+.ai-option .providers-label {
+  margin-top: var(--space-3);
+  color: var(--ink);
+  font-size: var(--text-secondary);
+  font-weight: 650;
+}
+
+.providers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+}
+
+.providers li {
+  padding: 0.25rem 0.75rem;
+  border-radius: var(--radius-pill);
+  background: var(--band);
+  font-size: var(--text-secondary);
+  line-height: var(--leading-secondary);
+}
+
+.manual {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-5);
+  padding: var(--space-6) clamp(1.5rem, 3vw, 2.5rem);
+  border-radius: var(--radius-panel);
+  background: var(--band);
+}
+
+.manual .dot {
+  flex: none;
+}
+
+.manual h3 {
+  font-size: 1.25rem;
+}
+
+.manual p {
+  margin-top: var(--space-1);
+  color: var(--muted);
+}
+
+/* After the take. */
+.rows li {
+  display: flex;
+  gap: var(--space-4);
+  padding-block: var(--space-5);
+  border-top: 1px solid var(--soft-line);
+}
+
+.rows li:last-child {
+  border-bottom: 1px solid var(--soft-line);
+}
+
+.rows .dot {
+  flex: none;
+  width: 2.75rem;
+  height: 2.75rem;
+}
+
+.rows h3 {
+  font-size: 1.125rem;
+}
+
+.rows p {
+  margin-top: var(--space-1);
+  color: var(--muted);
+}
+
+.coding {
+  padding-top: 0;
+}
+
+.coding .split-head .dot {
+  margin-bottom: var(--space-2);
+}
+
+.coding .split p {
+  max-width: 40rem;
+  font-size: 1.125rem;
+  line-height: 1.6;
+}
+
+@media (min-width: 62rem) {
+  .coding .split > div:last-child {
+    padding-top: 4.25rem;
+  }
+}
+
+/* Questions. */
+.faq {
+  padding-block: var(--section-space);
+  background: var(--band);
+}
+
+.faq-inner {
+  display: grid;
+  gap: var(--space-8);
+  width: min(100% - 2 * var(--gutter), 56rem);
+  margin-inline: auto;
+}
+
+.faq h2 {
+  text-align: center;
+}
+
+.faq-list {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.faq details {
+  border-radius: var(--radius-card);
+  background: var(--surface);
+}
+
+.faq summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  min-height: 3.75rem;
+  padding: var(--space-3) var(--space-5);
+  border-radius: var(--radius-card);
+  font-size: 1.0625rem;
+  font-weight: 600;
+  list-style: none;
+  cursor: pointer;
+}
+
+.faq summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq summary .icon {
+  width: 2rem;
+  height: 2rem;
+  padding: 0.4375rem;
+  border-radius: var(--radius-pill);
+  background: var(--quiet);
+  transition: rotate var(--duration-settle) var(--ease-settle);
+}
+
+.faq details[open] summary .icon {
+  rotate: 45deg;
+}
+
+.faq details p {
+  max-width: 68ch;
+  padding: 0 var(--space-5) var(--space-5);
+  color: var(--muted);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .faq summary:hover {
+    background: var(--surface-hover);
+  }
+
+  .files a:hover {
+    background: var(--surface-hover);
+  }
+}
+
+/* Closing panel and footer. */
+.closing {
+  padding: 0 var(--gutter) var(--section-space);
+  background: var(--band);
+}
+
+.closing-panel {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: var(--space-5);
+  width: min(100%, var(--content));
+  margin-inline: auto;
+  padding: clamp(3.5rem, 7vw, 6.5rem) clamp(1.5rem, 5vw, 4rem);
+  border-radius: var(--radius-panel);
+  background: var(--deep);
+  color: var(--deep-ink);
+  text-align: center;
+}
+
+.closing-panel .brackets {
+  --b-size: clamp(2rem, 4vw, 3.5rem);
+  --b-width: 4px;
+  --b-color: var(--deep-ink);
+  inset: clamp(1rem, 2vw, 1.75rem);
+}
+
+.closing-panel p {
+  max-width: 40rem;
+  color: var(--deep-muted);
+  font-size: 1.125rem;
+  line-height: 1.6;
+}
+
+.closing-panel .actions {
+  justify-content: center;
+  margin-top: var(--space-3);
+}
+
+.closing-panel :focus-visible,
+.footer :focus-visible {
+  outline-color: var(--deep-ink);
+}
+
+.footer {
+  background: var(--deep);
+  color: var(--deep-ink);
+}
+
+.footer-inner {
+  display: grid;
+  gap: var(--space-12);
+  width: min(100% - 2 * var(--gutter), var(--content));
+  margin-inline: auto;
+  padding-block: var(--space-16) var(--space-8);
+}
+
+@media (min-width: 52rem) {
+  .footer-inner {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+}
+
+.footer .brand {
+  color: var(--deep-ink);
+  font-size: 1.75rem;
+}
+
+.footer-brand p {
+  max-width: 22rem;
+  margin-top: var(--space-3);
+  color: var(--deep-muted);
+}
+
+.footer-links {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-6);
+}
+
+@media (min-width: 30rem) {
+  .footer-links {
+    grid-template-columns: repeat(3, auto);
+    column-gap: var(--space-12);
+  }
+}
+
+.footer-title {
+  margin-bottom: var(--space-1);
+  color: var(--deep-muted);
+  font-size: var(--text-secondary);
+  font-weight: 650;
+  letter-spacing: 0;
+}
+
+.footer-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--target-min);
+  padding-block: 0.5rem;
+  color: var(--deep-ink);
+  text-decoration: none;
+}
+
+/* The theme choice for phones, where the nav has no room for it. The footer is a dark ground in
+   both themes, so its native radios draw in the dark scheme: unchecked ones are dark discs and
+   cannot pass for the selected one. */
+.footer-theme {
+  display: none;
+  color-scheme: dark;
+}
+
+.footer-theme .theme-choice legend {
+  padding: 0;
+  margin-bottom: var(--space-1);
+  color: var(--deep-muted);
+  font-weight: 650;
+}
+
+.footer-theme .theme-option {
+  padding-inline: 0;
+}
+
+.footer-theme .theme-option input {
+  accent-color: var(--deep-ink);
+}
+
+.footer-theme .theme-option:has(input:checked) {
+  background: none;
+}
+
+.footer-theme .theme-option:has(input:focus-visible) {
+  outline-color: var(--deep-ink);
+}
+
+.footer-operator {
+  grid-column: 1 / -1;
+  padding-top: var(--space-6);
+  border-top: 1px solid color-mix(in srgb, var(--deep-ink) 22%, transparent);
+  color: var(--deep-muted);
+  font-size: var(--text-secondary);
+}
+
+.footer-operator a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--target-min);
+  color: var(--deep-ink);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .footer-links a:hover {
+    text-decoration: underline;
+  }
+}
+
+/* Legal pages: read mode. */
+.reading {
+  width: min(100% - 2 * var(--gutter), var(--reading-width));
+  margin: var(--space-8) auto var(--space-24);
+}
+
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--target-min);
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.reading h1 {
+  margin-top: var(--space-4);
+  font-size: clamp(2.25rem, 2vw + 1.5rem, 3rem);
+  font-weight: 520;
+  line-height: 1.08;
+  letter-spacing: var(--tracking-display);
+}
+
+.reading .lede {
+  margin-top: var(--space-4);
+}
+
+.legal-notice {
+  margin-top: var(--space-3);
+  color: var(--muted);
+  font-size: var(--text-secondary);
+}
+
+.contents {
+  margin-top: var(--space-8);
+  padding: var(--space-5) var(--space-6);
+  border-radius: var(--radius-card);
+  background: var(--band);
+}
+
+.contents p {
+  margin-bottom: var(--space-2);
+  font-weight: 650;
+}
+
+.contents ol {
+  padding-left: 1.25rem;
+  list-style: decimal;
+  columns: 2 16rem;
+  column-gap: var(--space-8);
+}
+
+.contents li {
+  break-inside: avoid;
+}
+
+.contents a {
+  display: inline-block;
+  padding-block: 0.25rem;
+  color: var(--ink);
+}
+
+.legal-section {
+  margin-top: var(--space-12);
+}
+
+.legal-section h2 {
+  font-size: 1.5rem;
+  line-height: 1.25;
+}
+
+.legal-section p {
+  margin-top: var(--space-4);
+  line-height: 1.65;
+}
+
+/* What one review asks to see: the shot list between brackets, then what to do about it. */
+.video-page {
+  display: grid;
+  gap: clamp(2.5rem, 5vw, 4.5rem);
+  width: min(100% - 2 * var(--gutter), 64rem);
+  margin: var(--space-8) auto var(--space-24);
+}
+
+.video-page .back {
+  margin-bottom: var(--space-4);
+}
+
+.video-head {
+  display: grid;
+  gap: var(--space-4);
+  justify-items: start;
+}
+
+.video-head h1 {
+  max-width: 22ch;
+  font-size: clamp(2.25rem, 3vw + 1.25rem, 3.5rem);
+  font-weight: 520;
+  line-height: 1.06;
+  letter-spacing: var(--tracking-display);
+  text-wrap: balance;
+}
+
+.video-head .lede {
+  max-width: 44rem;
+  margin-top: 0;
+}
+
+.video-page h2 {
+  font-size: 1.5rem;
+  line-height: 1.25;
+}
+
+.shots {
+  position: relative;
+  display: grid;
+  gap: var(--space-6);
+  padding: clamp(2rem, 5vw, 3.5rem);
+}
+
+.shots .brackets {
+  --b-size: clamp(2rem, 4vw, 3rem);
+  --b-width: 4px;
+}
+
+.shots ol {
+  display: grid;
+  gap: var(--space-5);
+  counter-reset: shot;
+}
+
+.shots li {
+  display: grid;
+  grid-template-columns: 2.5rem minmax(0, 1fr);
+  align-items: baseline;
+  max-width: 48rem;
+  font-size: 1.1875rem;
+  line-height: 1.45;
+  counter-increment: shot;
+}
+
+.shots li::before {
+  content: counter(shot);
+  color: var(--muted);
+  font-size: 1.5rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 520;
+}
+
+.shots .note a {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.shots .note .icon {
+  margin-inline: 0.25rem;
+  vertical-align: -0.125em;
+}
+
+.video-checks {
+  display: grid;
+  gap: var(--space-8) var(--space-12);
+}
+
+.checks {
+  display: grid;
+  gap: var(--space-3);
+  margin-top: var(--space-4);
+}
+
+.checks li {
+  display: grid;
+  grid-template-columns: 1.125rem minmax(0, 1fr);
+  gap: var(--space-3);
+  line-height: 1.5;
+}
+
+.checks .icon {
+  margin-top: 0.1875rem;
+  color: var(--muted);
+}
+
+.video-record {
+  display: grid;
+  gap: var(--space-8) var(--space-12);
+  align-items: center;
+  padding: clamp(1.5rem, 4vw, 3rem);
+  border-radius: var(--radius-panel);
+  background: var(--band);
+}
+
+.record-steps {
+  display: grid;
+  gap: var(--space-3);
+  margin-top: var(--space-4);
+  padding-left: 1.75rem;
+  line-height: 1.5;
+  list-style: decimal;
+}
+
+.video-start {
+  display: grid;
+  gap: var(--space-5);
+  justify-items: end;
+}
+
+@media (min-width: 52rem) {
+  .video-checks,
+  .video-record {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* 404: the empty state, brackets around what is missing. */
+.lost {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-5);
+  width: min(100% - 2 * var(--gutter), 40rem);
+  margin: clamp(3rem, 12vh, 8rem) auto var(--space-24);
+  text-align: center;
+}
+
+.lost-frame {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 11rem;
+  aspect-ratio: 16 / 10;
+}
+
+.lost-frame .brackets {
+  --b-size: 2.5rem;
+  --b-width: 5px;
+}
+
+.lost-code {
+  font-size: 2.75rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+.lost h1 {
+  font-size: clamp(2.125rem, 2vw + 1.25rem, 2.75rem);
+  font-weight: 520;
+  line-height: 1.08;
+  letter-spacing: var(--tracking-display);
+}
+
+.lost .lede {
+  margin-top: 0;
+}
+
+.lost .actions {
+  justify-content: center;
+  margin-top: var(--space-3);
+}
+
+/* ------------------------------------------------------------------------------------------
+   The film timeline. Every animation inside the frame is paused; film.ts seeks them all to one
+   playhead. Chapters: describe 0 s, answer 2.4 s, plan 4.3 s, watch 7.6 s, take over 10.5 s,
+   video 13.4 s, end 20.5 s. Times are in ms, from the start of the film.
+   - The base rules above are the finished frame (t = 20.5 s). A part that sits elsewhere earlier
+     starts from that place: an arrival has `both` fill, so it is hidden before it and rests on
+     its base after it.
+   - A part that shows for a while has base opacity 0 and an `on` window (no fill).
+   - Presses, leaves and moves use `forwards` and are listed in time order, so the latest wins.
+   - Only transform (translate, scale), opacity and clip-path move. A hover or a press is an
+     overlay whose opacity moves. A cursor move is two animations: x on .cursor (settle), y on
+     .cursor-body (layer), so the path arcs.
+   ------------------------------------------------------------------------------------------ */
+
+@keyframes on {
+  from,
+  to {
+    opacity: 1;
+  }
+}
+
+/* A part that is not there yet: hidden until the window ends, then its own base shows. */
+@keyframes off {
+  from,
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes show {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes hide {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes arrive {
+  from {
+    opacity: 0;
+    translate: 0 calc(var(--u) * 8);
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@keyframes deal {
+  from {
+    opacity: 0;
+    translate: 0 calc(var(--u) * 12);
+    scale: 0.94;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+    scale: 1;
+  }
+}
+
+@keyframes leave {
+  from {
+    opacity: 1;
+    translate: 0 0;
+  }
+  to {
+    opacity: 0;
+    translate: 0 calc(var(--u) * -16);
+  }
+}
+
+@keyframes drop {
+  from {
+    opacity: 0;
+    translate: 0 -100%;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@keyframes lift {
+  from {
+    opacity: 1;
+    translate: 0 0;
+  }
+  to {
+    opacity: 0;
+    translate: 0 -100%;
+  }
+}
+
+/* The last card waits under the live bar, then moves up when the bar goes. */
+@keyframes settle-up {
+  from {
+    translate: 0 calc(var(--u) * 116);
+  }
+  to {
+    translate: 0 0;
+  }
+}
+
+/* A press dips to --press (a button sets it) and comes back. */
+@keyframes press {
+  45% {
+    scale: var(--press, 0.92);
+  }
+}
+
+@keyframes type {
+  from {
+    opacity: 1;
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    opacity: 1;
+    clip-path: inset(0);
+  }
+}
+
+/* The brackets are idle at .35 and 1.02 until recording starts, then snap shut. */
+@keyframes snap {
+  from {
+    opacity: 0.35;
+    scale: 1.02;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+  }
+}
+
+/* The brackets blink once when the recording stops. */
+@keyframes shutter {
+  50% {
+    opacity: 0.55;
+  }
+}
+
+@keyframes wave {
+  0%,
+  60%,
+  100% {
+    opacity: 0.35;
+    translate: 0 0;
+  }
+  30% {
+    opacity: 1;
+    translate: 0 calc(var(--u) * -3);
+  }
+}
+
+@keyframes clock {
+  from {
+    --rec: 0;
+  }
+  to {
+    --rec: 41;
+  }
+}
+
+/* A typed word lands. */
+@keyframes word {
+  from {
+    opacity: 0;
+    translate: 0 calc(var(--u) * 3);
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+/* A small overshoot on the part that matters. A row that was already there starts closer to 1. */
+@keyframes pop {
+  0% {
+    scale: var(--pop-from, 0.8);
+  }
+  60% {
+    scale: 1.06;
+  }
+  100% {
+    scale: 1;
+  }
+}
+
+/* The plan folds into its one-line row: it shrinks toward its top edge and fades. */
+@keyframes fold {
+  from {
+    opacity: 1;
+    scale: 1 1;
+  }
+  to {
+    opacity: 0;
+    scale: 1 0.12;
+  }
+}
+
+/* A hovered chip lifts 2 u. */
+@keyframes rise {
+  from {
+    translate: 0 0;
+  }
+  to {
+    translate: 0 calc(var(--u) * -2);
+  }
+}
+
+/* The ring a press leaves under the You cursor's tip. */
+@keyframes ripple {
+  from {
+    opacity: 0.5;
+    scale: 0.32;
+  }
+  to {
+    opacity: 0;
+    scale: 1;
+  }
+}
+
+/* The changed plan line: a butter wash comes in fast, stays, and fades. */
+@keyframes wash {
+  0% {
+    opacity: 0;
+  }
+  12%,
+  82% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* The chat thread scrolls up and out. */
+@keyframes slide-up {
+  from {
+    opacity: 1;
+    translate: 0 0;
+  }
+  to {
+    opacity: 0;
+    translate: 0 calc(var(--u) * -280);
+  }
+}
+
+/* The thread moves up by the folded row and the reply, so the new plan takes the top. */
+@keyframes scroll {
+  from {
+    translate: 0 0;
+  }
+  to {
+    translate: 0 calc(var(--u) * var(--scroll-2) * -1);
+  }
+}
+
+/* The page peels up out of the browser and lands where the video plays. */
+@keyframes peel {
+  0% {
+    translate: 0 0;
+    scale: 1;
+  }
+  45% {
+    translate: 0 calc(var(--u) * (var(--lift-y) - 10));
+    scale: 1.02;
+  }
+  100% {
+    translate: 0 calc(var(--u) * var(--lift-y));
+    scale: 0.95;
+  }
+}
+
+/* The Watch again button, once, when the film ends. */
+@keyframes pulse {
+  50% {
+    scale: 1.06;
+  }
+}
+
+/* The cursor's label hops to the left of the arrow where the stage's right edge would cut it. */
+@keyframes label-left {
+  from {
+    translate: 0 0;
+  }
+  to {
+    translate: calc(-100% - var(--u) * 22) calc(var(--u) * -4);
+  }
+}
+
+@keyframes label-right {
+  from {
+    translate: calc(-100% - var(--u) * 22) calc(var(--u) * -4);
+  }
+  to {
+    translate: 0 0;
+  }
+}
+
+/* Cursor moves: x, then y. The tip is the cursor's origin and each end is an anchor, the centre
+   of the control it aims at (the --ax and --ay variables, set per layout on .stage). */
+@keyframes br-composer-x {
+  from {
+    translate: calc(var(--u) * var(--ax-edge-br)) 0;
+  }
+  to {
+    translate: calc(var(--u) * var(--ax-composer)) 0;
+  }
+}
+
+@keyframes br-composer-y {
+  from {
+    translate: 0 calc(var(--u) * var(--ay-edge-br));
+  }
+  to {
+    translate: 0 calc(var(--u) * var(--ay-composer));
+  }
+}
+
+@keyframes composer-send-x {
+  from {
+    translate: calc(var(--u) * var(--ax-composer)) 0;
+  }
+  to {
+    translate: calc(var(--u) * var(--ax-send)) 0;
+  }
+}
+
+@keyframes composer-send-y {
+  from {
+    translate: 0 calc(var(--u) * var(--ay-composer));
+  }
+  to {
+    translate: 0 calc(var(--u) * var(--ay-send));
+  }
+}
+
+@keyframes send-tab-x {
+  from {
+    translate: calc(var(--u) * var(--ax-send)) 0;
+  }
+  to {
+    translate: calc(var(--u) * var(--ax-chip-tab)) 0;
+  }
+}
+
+@keyframes send-tab-y {
+  from {
+    translate: 0 calc(var(--u) * var(--ay-send));
+  }
+  to {
+    translate: 0 calc(var(--u) * var(--ay-chip-tab));
+  }
+}
+
+@keyframes tab-composer-x {
+  from {
+    translate: calc(var(--u) * var(--ax-chip-tab)) 0;
+  }
+  to {
+    translate: calc(var(--u) * var(--ax-composer)) 0;
+  }
+}
+
+@keyframes tab-composer-y {
+  from {
+    translate: 0 calc(var(--u) * var(--ay-chip-tab));
+  }
+  to {
+    translate: 0 calc(var(--u) * var(--ay-composer));
+  }
+}
+
+@keyframes send-start-x {
+  from {
+    translate: calc(var(--u) * var(--ax-send)) 0;
+  }
+  to {
+    translate: calc(var(--u) * var(--ax-start)) 0;
+  }
+}
+
+@keyframes send-start-y {
+  from {
+    translate: 0 calc(var(--u) * var(--ay-send));
+  }
+  to {
+    translate: 0 calc(var(--u) * var(--ay-start));
+  }
+}
+
+/* The page a person leaves slides out to the left and the next one settles in from the right. */
+@keyframes leave-left {
+  from {
+    opacity: 1;
+    translate: 0 0;
+  }
+  to {
+    opacity: 0;
+    translate: calc(var(--u) * -24) 0;
+  }
+}
+
+@keyframes settle-in {
+  from {
+    opacity: 0;
+    translate: calc(var(--u) * 24) 0;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+/* The panel slides away to the right when the page lifts out of the browser. */
+@keyframes slide-away {
+  from {
+    opacity: 1;
+    translate: 0 0;
+  }
+  to {
+    opacity: 0;
+    translate: calc(var(--u) * 28) 0;
+  }
+}
+
+/* The control bar rises into the player. */
+@keyframes bar-in {
+  from {
+    opacity: 0;
+    translate: 0 calc(var(--u) * 12);
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+/* The recording dot pops once and never moves again. */
+@keyframes dot-pop {
+  0% {
+    scale: 0;
+  }
+  60% {
+    scale: 1.25;
+  }
+  100% {
+    scale: 1;
+  }
+}
+
+/* The ring around the button the agent waits at: in, then out. */
+@keyframes ring {
+  0%,
+  100% {
+    opacity: 0;
+    scale: 1;
+  }
+  50% {
+    opacity: 1;
+    scale: 1.05;
+  }
+}
+
+/* The ring a click sends out from the button. */
+@keyframes ring-out {
+  from {
+    opacity: 0.6;
+    scale: 1;
+  }
+  to {
+    opacity: 0;
+    scale: 1.2;
+  }
+}
+
+/* The waiting agent cursor leans in once. */
+@keyframes breathe {
+  50% {
+    scale: 1.08;
+  }
+}
+
+/* The agent's click: it squashes, then springs back. */
+@keyframes squash {
+  30% {
+    scale: 0.85;
+  }
+  65% {
+    scale: 1.08;
+  }
+  100% {
+    scale: 1;
+  }
+}
+
+/* The agent steps aside while the person is in control: smaller and fainter. */
+@keyframes shy {
+  from {
+    opacity: 1;
+    scale: 1;
+  }
+  to {
+    opacity: 0.75;
+    scale: 0.85;
+  }
+}
+
+@keyframes unshy {
+  from {
+    opacity: 0.75;
+    scale: 0.85;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+  }
+}
+
+/* The big Play button swells and fades when it is pressed. */
+@keyframes swell {
+  from {
+    opacity: 1;
+    scale: 1;
+  }
+  to {
+    opacity: 0;
+    scale: 1.25;
+  }
+}
+
+/* A file chip lands in its place. The guide's chip lands crooked (--land). */
+@keyframes chip-drop {
+  0% {
+    opacity: 0;
+    translate: 0 calc(var(--u) * -28);
+    rotate: 3deg;
+    scale: 0.9;
+  }
+  35% {
+    opacity: 1;
+  }
+  65% {
+    scale: 1.04;
+  }
+  100% {
+    opacity: 1;
+    translate: 0 0;
+    rotate: var(--land, 0deg);
+    scale: 1;
+  }
+}
+
+/* The agent taps the crooked chip and it swings straight. */
+@keyframes chip-straighten {
+  0% {
+    rotate: -7deg;
+  }
+  55% {
+    rotate: 3deg;
+  }
+  100% {
+    rotate: 0deg;
+  }
+}
+
+/* The tap: the cursor dips 10 u and squashes to .85 over its anchor, then comes back. */
+@keyframes nudge {
+  0%,
+  100% {
+    translate: 0 calc(var(--u) * var(--ay-nudge));
+    scale: 1;
+  }
+  50% {
+    translate: 0 calc(var(--u) * (var(--ay-nudge) + 10));
+    scale: 0.85;
+  }
+}
+
+/* A source gives one soft pulse as its chip lands. */
+@keyframes source-bump {
+  50% {
+    scale: 1.008;
+  }
+}
+
+@keyframes source-lift {
+  50% {
+    translate: 0 calc(var(--u) * -2);
+  }
+}
+
+/* The Friday demo card is the last to pop and pops hardest. */
+@keyframes pop-hard {
+  0% {
+    scale: 0.85;
+  }
+  60% {
+    scale: 1.12;
+  }
+  100% {
+    scale: 1;
+  }
+}
+
+/* A lit row settles to a quiet wash. */
+@keyframes quiet {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0.5;
+  }
+}
+
+/* Typed text is cleared again for the replay. */
+@keyframes clear {
+  from,
+  to {
+    opacity: 1;
+    clip-path: inset(0 100% 0 0);
+  }
+}
+
+/* The player clock jumps to the cue times and never races. Each step holds its value. */
+@keyframes play-clock {
+  0% {
+    --play: 5;
+  }
+  30% {
+    --play: 19;
+  }
+  66% {
+    --play: 35;
+  }
+  100% {
+    --play: 41;
+  }
+}
+
+@keyframes play-zero {
+  from,
+  to {
+    --play: 0;
+  }
+}
+
+/* The progress line jumps to each cue's place, then runs on to the next. */
+@keyframes play-bar {
+  0% {
+    scale: 0.12 1;
+  }
+  29.99% {
+    scale: 0.32 1;
+  }
+  30% {
+    scale: 0.46 1;
+  }
+  66% {
+    scale: 0.85 1;
+  }
+  100% {
+    scale: 1 1;
+  }
+}
+
+@keyframes bar-zero {
+  from,
+  to {
+    scale: 0 1;
+  }
+}
+
+@keyframes start-email-x {
+  from {
+    translate: calc(var(--u) * var(--ax-start)) 0;
+  }
+  to {
+    translate: calc(var(--u) * var(--ax-email)) 0;
+  }
+}
+
+@keyframes start-email-y {
+  from {
+    translate: 0 calc(var(--u) * var(--ay-start));
+  }
+  to {
+    translate: 0 calc(var(--u) * var(--ay-email));
+  }
+}
+
+@keyframes email-password-x {
+  from {
+    translate: calc(var(--u) * var(--ax-email)) 0;
+  }
+  to {
+    translate: calc(var(--u) * var(--ax-password)) 0;
+  }
+}
+
+@keyframes email-password-y {
+  from {
+    translate: 0 calc(var(--u) * var(--ay-email));
+  }
+  to {
+    translate: 0 calc(var(--u) * var(--ay-password));
+  }
+}
+
+@keyframes password-continue-x {
+  from {
+    translate: calc(var(--u) * var(--ax-password)) 0;
+  }
+  to {
+    translate: calc(var(--u) * var(--ax-continue)) 0;
+  }
+}
+
+@keyframes password-continue-y {
+  from {
+    translate: 0 calc(var(--u) * var(--ay-password));
+  }
+  to {
+    translate: 0 calc(var(--u) * var(--ay-continue));
+  }
+}
+
+@keyframes continue-give-x {
+  from {
+    translate: calc(var(--u) * var(--ax-continue)) 0;
+  }
+  to {
+    translate: calc(var(--u) * var(--ax-give)) 0;
+  }
+}
+
+@keyframes continue-give-y {
+  from {
+    translate: 0 calc(var(--u) * var(--ay-continue));
+  }
+  to {
+    translate: 0 calc(var(--u) * var(--ay-give));
+  }
+}
+
+@keyframes bl-play-x {
+  from {
+    translate: calc(var(--u) * var(--ax-edge-bl)) 0;
+  }
+  to {
+    translate: calc(var(--u) * var(--ax-play)) 0;
+  }
+}
+
+@keyframes bl-play-y {
+  from {
+    translate: 0 calc(var(--u) * var(--ay-edge-bl));
+  }
+  to {
+    translate: 0 calc(var(--u) * var(--ay-play));
+  }
+}
+
+@keyframes edge-r-connect-x {
+  from {
+    translate: calc(var(--u) * var(--ax-edge-r)) 0;
+  }
+  to {
+    translate: calc(var(--u) * var(--ax-connect)) 0;
+  }
+}
+
+@keyframes edge-r-connect-y {
+  from {
+    translate: 0 calc(var(--u) * var(--ay-edge-r));
+  }
+  to {
+    translate: 0 calc(var(--u) * var(--ay-connect));
+  }
+}
+
+@keyframes connect-corner-x {
+  from {
+    translate: calc(var(--u) * var(--ax-connect)) 0;
+  }
+  to {
+    translate: calc(var(--u) * var(--ax-corner)) 0;
+  }
+}
+
+@keyframes connect-corner-y {
+  from {
+    translate: 0 calc(var(--u) * var(--ay-connect));
+  }
+  to {
+    translate: 0 calc(var(--u) * var(--ay-corner));
+  }
+}
+
+@keyframes corner-friday-x {
+  from {
+    translate: calc(var(--u) * var(--ax-corner)) 0;
+  }
+  to {
+    translate: calc(var(--u) * var(--ax-friday)) 0;
+  }
+}
+
+@keyframes corner-friday-y {
+  from {
+    translate: 0 calc(var(--u) * var(--ay-corner));
+  }
+  to {
+    translate: 0 calc(var(--u) * var(--ay-friday));
+  }
+}
+
+@keyframes br-nudge-x {
+  from {
+    translate: calc(var(--u) * var(--ax-edge-br)) 0;
+  }
+  to {
+    translate: calc(var(--u) * var(--ax-nudge)) 0;
+  }
+}
+
+@keyframes br-nudge-y {
+  from {
+    translate: 0 calc(var(--u) * var(--ay-edge-br));
+  }
+  to {
+    translate: 0 calc(var(--u) * var(--ay-nudge));
+  }
+}
+
+/* ---- The band: four tint layers over the frame's sage, one per chapter. Each fades in over 200 ms:
+   half way, two tints mixed look muddy (rose over sage goes grey), so the mix is short. ---- */
+
+.tints .tint-sky {
+  animation: show 200ms linear 2400ms both;
+}
+
+.tints .tint-butter {
+  animation: show 200ms linear 4300ms both;
+}
+
+.tints .tint-rose {
+  animation: show 200ms linear 7600ms both;
+}
+
+.tints .tint-stone {
+  animation: show 200ms linear 10500ms both;
+}
+
+/* ---- Chapter 1, Describe: 0 to 2400 ---- */
+
+/* The welcome cards deal in one after another. The heading and the site chip are the poster. */
+.welcome-card {
+  --n: 0;
+  animation: deal 300ms var(--ease-settle) calc(100ms + 60ms * var(--n)) both;
+}
+
+.welcome-card:nth-child(2) {
+  --n: 1;
+}
+
+.welcome-card:nth-child(3) {
+  --n: 2;
+}
+
+.welcome-card:nth-child(4) {
+  --n: 3;
+}
+
+.record-free {
+  animation: deal 300ms var(--ease-settle) 340ms both;
+}
+
+.f-empty {
+  animation:
+    on 1900ms linear,
+    leave 220ms var(--ease-layer) 1900ms forwards;
+}
+
+/* The You cursor: it comes in from the bottom right, clicks the field, sends, answers the chip,
+   clicks the field again, sends, presses Start and steps out while Enarro works. It comes back to
+   sign in and give control back, then leaves. After the lift it comes in at the bottom left to press Play. Each press leaves a ripple
+   under its tip. Every move is listed in time order, and only the last ones keep their fill. */
+.cursor-you {
+  animation:
+    show 100ms linear 150ms forwards,
+    br-composer-x 650ms var(--ease-settle) 150ms both,
+    composer-send-x 140ms var(--ease-settle) 1620ms forwards,
+    send-tab-x 550ms var(--ease-settle) 3000ms forwards,
+    tab-composer-x 400ms var(--ease-settle) 4900ms forwards,
+    composer-send-x 140ms var(--ease-settle) 5620ms forwards,
+    send-start-x 400ms var(--ease-settle) 7000ms forwards,
+    hide 200ms linear 7700ms forwards,
+    show 100ms linear 10750ms forwards,
+    start-email-x 450ms var(--ease-settle) 10750ms forwards,
+    email-password-x 100ms var(--ease-settle) 11650ms forwards,
+    password-continue-x 100ms var(--ease-settle) 12220ms forwards,
+    continue-give-x 400ms var(--ease-settle) 12600ms forwards,
+    hide 200ms linear 13200ms forwards,
+    show 100ms linear 15750ms forwards,
+    bl-play-x 450ms var(--ease-settle) 15750ms forwards,
+    hide 200ms linear 16400ms forwards;
+}
+
+.cursor-you .cursor-body {
+  animation:
+    br-composer-y 650ms var(--ease-layer) 150ms both,
+    press 120ms var(--ease-settle) 800ms,
+    composer-send-y 140ms var(--ease-layer) 1620ms forwards,
+    press 120ms var(--ease-settle) 1780ms,
+    send-tab-y 550ms var(--ease-layer) 3000ms forwards,
+    press 120ms var(--ease-settle) 3720ms,
+    tab-composer-y 400ms var(--ease-layer) 4900ms forwards,
+    press 120ms var(--ease-settle) 5300ms,
+    composer-send-y 140ms var(--ease-layer) 5620ms forwards,
+    press 120ms var(--ease-settle) 5780ms,
+    send-start-y 400ms var(--ease-layer) 7000ms forwards,
+    press 120ms var(--ease-settle) 7420ms,
+    start-email-y 450ms var(--ease-layer) 10750ms forwards,
+    press 120ms var(--ease-settle) 11200ms,
+    email-password-y 100ms var(--ease-layer) 11650ms forwards,
+    press 120ms var(--ease-settle) 11750ms,
+    password-continue-y 100ms var(--ease-layer) 12220ms forwards,
+    press 120ms var(--ease-settle) 12340ms,
+    continue-give-y 400ms var(--ease-layer) 12600ms forwards,
+    press 120ms var(--ease-settle) 13000ms,
+    bl-play-y 450ms var(--ease-layer) 15750ms forwards,
+    press 120ms var(--ease-settle) 16220ms;
+}
+
+.cursor-you .cursor-body::before {
+  animation:
+    ripple 360ms var(--ease-settle) 800ms,
+    ripple 360ms var(--ease-settle) 1780ms,
+    ripple 360ms var(--ease-settle) 3720ms,
+    ripple 360ms var(--ease-settle) 5300ms,
+    ripple 360ms var(--ease-settle) 5780ms,
+    ripple 360ms var(--ease-settle) 7420ms,
+    ripple 360ms var(--ease-settle) 9550ms,
+    ripple 360ms var(--ease-settle) 11200ms,
+    ripple 360ms var(--ease-settle) 11750ms,
+    ripple 360ms var(--ease-settle) 12340ms,
+    ripple 360ms var(--ease-settle) 13000ms,
+    ripple 360ms var(--ease-settle) 16220ms;
+}
+
+/* The label steps out of the way while the person types (0.95 to 1.61 and 5.42 to 5.74), so it
+   never sits on the words being written. */
+.cursor-you .cursor-label {
+  animation:
+    hide 100ms linear 900ms forwards,
+    show 100ms linear 1600ms forwards,
+    label-left 140ms var(--ease-settle) 1620ms forwards,
+    label-right 140ms var(--ease-settle) 3000ms forwards,
+    hide 100ms linear 5350ms forwards,
+    show 100ms linear 5600ms forwards,
+    label-left 140ms var(--ease-settle) 5620ms forwards,
+    label-right 140ms var(--ease-settle) 7000ms forwards;
+}
+
+/* The field takes focus at each click and gives it up when the message goes. */
+.field::after {
+  animation:
+    show 150ms linear 800ms forwards,
+    hide 1ms linear 1900ms forwards,
+    show 150ms linear 5300ms forwards,
+    hide 1ms linear 5900ms forwards;
+}
+
+/* The placeholder gives way to the typed words. Each word lands 55 ms after the one before. */
+.ph-empty {
+  animation:
+    on 950ms linear,
+    on 2500ms linear 1900ms;
+}
+
+.ph-changes {
+  animation:
+    on 1020ms linear 4400ms,
+    on 1860ms linear 5900ms;
+}
+
+.typed-prompt {
+  --t: 950ms;
+  animation: on 950ms linear 950ms;
+}
+
+.typed-reply {
+  --t: 5420ms;
+  animation: on 480ms linear 5420ms;
+}
+
+.typed span {
+  animation: word 120ms var(--ease-settle) calc(var(--t) + 55ms * var(--i)) both;
+}
+
+.typed span:nth-child(2) {
+  --i: 1;
+}
+
+.typed span:nth-child(3) {
+  --i: 2;
+}
+
+.typed span:nth-child(4) {
+  --i: 3;
+}
+
+.typed span:nth-child(5) {
+  --i: 4;
+}
+
+.typed span:nth-child(6) {
+  --i: 5;
+}
+
+.typed span:nth-child(7) {
+  --i: 6;
+}
+
+.typed span:nth-child(8) {
+  --i: 7;
+}
+
+.typed span:nth-child(9) {
+  --i: 8;
+}
+
+.typed span:nth-child(10) {
+  --i: 9;
+}
+
+.typed span:nth-child(11) {
+  --i: 10;
+}
+
+.typed span:nth-child(12) {
+  --i: 11;
+}
+
+.typed span:nth-child(13) {
+  --i: 12;
+}
+
+.typed span:nth-child(14) {
+  --i: 13;
+}
+
+.typed span:nth-child(15) {
+  --i: 14;
+}
+
+.typed span:nth-child(16) {
+  --i: 15;
+}
+
+/* Send is armed while the field has words, and presses when the message goes. */
+.send {
+  --press: 0.94;
+  animation:
+    press 120ms var(--ease-settle) 1780ms,
+    press 120ms var(--ease-settle) 5780ms;
+}
+
+.send-armed {
+  animation:
+    show 150ms linear 950ms forwards,
+    hide 1ms linear 1900ms forwards,
+    show 150ms linear 5420ms forwards,
+    hide 1ms linear 5900ms forwards;
+}
+
+.new-recording {
+  animation: show 160ms linear 2000ms both;
+}
+
+/* The person's message lands, then the agent's dots. */
+.f-chat {
+  animation:
+    on 2400ms linear 1900ms,
+    slide-up 250ms var(--ease-layer) 4300ms forwards;
+}
+
+.m-prompt {
+  animation: arrive 360ms var(--ease-pop) 1920ms both;
+}
+
+.stage .dots i {
+  animation: wave 600ms linear infinite;
+}
+
+.stage .dots i:nth-child(2) {
+  animation-delay: 120ms;
+}
+
+.stage .dots i:nth-child(3) {
+  animation-delay: 240ms;
+}
+
+.m-wait {
+  animation:
+    arrive 280ms var(--ease-settle) 2100ms both,
+    hide 1ms linear 2700ms forwards;
+}
+
+/* ---- Chapter 2, Answer: 2400 to 4300 ---- */
+
+.m-question {
+  animation: arrive 280ms var(--ease-settle) 2700ms both;
+}
+
+.chips .chip:first-child {
+  --press: 0.97;
+  animation:
+    deal 300ms var(--ease-pop) 2950ms both,
+    rise 150ms var(--ease-settle) 3550ms forwards,
+    press 120ms var(--ease-settle) 3720ms;
+}
+
+.chips .chip:first-child::before {
+  animation: show 150ms linear 3550ms forwards;
+}
+
+.chips .chip:first-child::after {
+  animation: show 1ms linear 3800ms forwards;
+}
+
+.chips .chip:nth-child(2) {
+  animation: deal 300ms var(--ease-pop) 3020ms both;
+}
+
+.hint {
+  animation: show 200ms linear 3150ms both;
+}
+
+.choices {
+  animation: leave 160ms var(--ease-layer) 3860ms forwards;
+}
+
+.m-answer {
+  animation: arrive 280ms var(--ease-pop) 3880ms both;
+}
+
+.m-thinking {
+  animation: arrive 180ms var(--ease-settle) 4120ms both;
+}
+
+/* ---- Chapter 3, Check the plan: 4300 to 7600 ---- */
+
+/* The plan starts to deal while the chat is still sliding out (4.30 to 4.55), so the thread is never
+   empty. */
+.f-plan1 {
+  animation: on 1790ms linear 4330ms;
+}
+
+.plan-v1 {
+  transform-origin: 50% 0;
+  animation:
+    deal 380ms var(--ease-settle) 4330ms both,
+    fold 300ms var(--ease-layer) 5900ms forwards;
+}
+
+/* Inside the cards, each part arrives 60 ms after the one before. */
+.plan-v1 :is(.plan-head, .plan-block, .plan-actions, .plan-promise),
+.plan-v1 li {
+  animation: arrive 260ms var(--ease-settle) var(--at) both;
+}
+
+.plan-v1 .plan-head {
+  --at: 4380ms;
+}
+
+.plan-v1 li:nth-child(1) {
+  --at: 4470ms;
+}
+
+.plan-v1 li:nth-child(2) {
+  --at: 4530ms;
+}
+
+.plan-v1 .plan-start > :nth-child(1) {
+  --at: 4610ms;
+}
+
+.plan-v1 .plan-start > :nth-child(2) {
+  --at: 4650ms;
+}
+
+.plan-v1 .plan-start > :nth-child(3) {
+  --at: 4690ms;
+}
+
+.plan-v1 .plan-start > :nth-child(4) {
+  --at: 4730ms;
+}
+
+/* The reply: the plan folds, and the folded row and the person's message arrive while it goes
+   (the plan is nearly clear by 6.05), so the thread is never empty. The plan frame and the reply
+   frame both hold the row and the bubble, so the swap shows nothing. */
+.f-reply {
+  animation: on 550ms linear 6000ms;
+}
+
+.folded {
+  animation: show 160ms linear 6000ms both;
+}
+
+.m-reply {
+  animation: arrive 330ms var(--ease-pop) 6000ms both;
+}
+
+.m-dots {
+  animation: arrive 200ms var(--ease-settle) 6400ms both;
+}
+
+/* Plan version 2 scrolls up under the folded row, and the changed line pops. The card leaves
+   with the live bar's arrival in chapter 4, so the frame stays until it has gone. */
+.f-plan2 {
+  animation:
+    on 1270ms linear 6550ms,
+    scroll 250ms var(--ease-layer) 6550ms both;
+}
+
+.plan-v2 {
+  animation:
+    deal 380ms var(--ease-settle) 6550ms both,
+    leave 220ms var(--ease-layer) 7600ms forwards;
+}
+
+.plan-v2 li.edited {
+  --pop-from: 0.94;
+  transform-origin: 0 50%;
+  animation: pop 260ms var(--ease-settle) 6850ms;
+}
+
+.plan-v2 li.edited::after {
+  animation: wash 700ms linear 6850ms;
+}
+
+/* Start: hover, then press. The pressed colour stays while the plan leaves. */
+.plan-v2 .btn.record {
+  --press: 0.97;
+  animation: press 120ms var(--ease-settle) 7420ms;
+}
+
+.plan-v2 .btn.record::before {
+  animation: show 150ms linear 7400ms forwards;
+}
+
+.plan-v2 .btn.record::after {
+  animation: show 1ms linear 7440ms forwards;
+}
+
+/* ---- Chapter 4, Watch: 7600 to 10500 ---- */
+
+/* The composer steps aside and the live bar drops in under the panel header. It stays until the
+   recording stops, then lifts away with its red dot. */
+.composer {
+  animation: hide 160ms linear 7600ms forwards;
+}
+
+.live {
+  animation:
+    drop 240ms var(--ease-layer) 7620ms both,
+    lift 240ms var(--ease-layer) 14000ms forwards;
+}
+
+.rec-dot {
+  animation: dot-pop 260ms var(--ease-pop) 7740ms both;
+}
+
+/* About 6.5 recorded seconds pass for each film second, 0 to 41 over 6.3 s. */
+.timer {
+  animation: clock 6300ms linear 7700ms both;
+}
+
+/* The step line reads step 1, then "You're in control", then step 2. */
+.live-step .hint-s1 {
+  animation: on 2150ms linear 8450ms;
+}
+
+.live-step .hint-control {
+  animation: on 2520ms linear 10600ms;
+}
+
+.live-step .hint-s2 {
+  animation: off 13120ms linear;
+}
+
+/* Take over gives way to Give control back for the hand-off, and returns with it. */
+.take-over {
+  --pop-from: 0.94;
+  animation:
+    hide 1ms linear 10600ms forwards,
+    show 1ms linear 13120ms forwards,
+    pop 260ms var(--ease-pop) 13120ms;
+}
+
+.give {
+  --press: 0.97;
+  animation:
+    show 1ms linear 10600ms forwards,
+    pop 260ms var(--ease-pop) 10600ms,
+    press 120ms var(--ease-settle) 13000ms,
+    hide 1ms linear 13120ms forwards;
+}
+
+.give::before {
+  animation: show 150ms linear 12850ms forwards;
+}
+
+.give::after {
+  animation: show 1ms linear 13010ms forwards;
+}
+
+/* The run trail. Each frame holds what stays and switches in 1 ms, so only the new row moves. */
+.f-run1 {
+  animation: on 1380ms linear 7620ms;
+}
+
+.f-run1 .run-plan {
+  animation: arrive 360ms var(--ease-settle) 7660ms both;
+}
+
+.f-run1 .choosing {
+  animation: arrive 300ms var(--ease-settle) 7850ms both;
+}
+
+/* The step line shows when the agent names step 1, the cue at 0:05. */
+.f-run1 .late {
+  animation: off 8450ms linear;
+}
+
+/* The row reads "Clicking Connect calendar", then "Clicked" at 9.95. */
+.f-run2 {
+  animation: on 1600ms linear 9000ms;
+}
+
+.f-run2 .row-click {
+  animation: arrive 240ms var(--ease-settle) 9000ms both;
+}
+
+.f-run2 .step-live {
+  animation: on 950ms linear 9000ms;
+}
+
+.f-run2 .step-done {
+  animation: off 9950ms linear;
+}
+
+.f-run2 .choosing {
+  animation: off 10100ms linear;
+}
+
+/* Fennel slides out as the sign-in page settles in, and the address changes with it. */
+.fennel {
+  animation:
+    leave-left 160ms var(--ease-layer) 9950ms forwards,
+    settle-in 360ms var(--ease-settle) 12500ms forwards;
+}
+
+.url-app {
+  animation:
+    hide 160ms linear 10000ms forwards,
+    show 160ms linear 12500ms forwards;
+}
+
+.url-id {
+  animation:
+    show 160ms linear 10000ms forwards,
+    hide 160ms linear 12500ms forwards;
+}
+
+/* The ring breathes twice while the agent aims, then the click sends one ring out. */
+.f-connect {
+  --press: 0.96;
+  animation:
+    press 120ms var(--ease-settle) 9670ms,
+    press 120ms var(--ease-settle) 16750ms;
+}
+
+.f-connect::after {
+  animation:
+    ring 700ms ease-in-out 8500ms,
+    ring 700ms ease-in-out 9200ms;
+}
+
+.f-connect::before {
+  animation: ring-out 420ms var(--ease-settle) 9670ms;
+}
+
+/* The agent's cursor comes in from the right edge, stops at Connect and clicks, then steps aside while the person is in control and comes back to the
+   page. It leaves before the lift and returns at the end to straighten the guide's chip. */
+.cursor-agent {
+  animation:
+    show 100ms linear 7850ms both,
+    edge-r-connect-x 600ms var(--ease-settle) 7850ms both,
+    shy 300ms var(--ease-settle) 10600ms forwards,
+    connect-corner-x 300ms var(--ease-settle) 10600ms forwards,
+    unshy 250ms var(--ease-settle) 13150ms forwards,
+    corner-friday-x 250ms var(--ease-settle) 13150ms forwards,
+    hide 200ms linear 14300ms forwards,
+    show 100ms linear 19500ms forwards,
+    br-nudge-x 350ms var(--ease-settle) 19500ms forwards;
+}
+
+/* The last part of the first move uses the pop curve, so the cursor overshoots the button a
+   little. */
+.cursor-agent .cursor-body {
+  animation:
+    edge-r-connect-y 600ms var(--ease-pop) 7850ms both,
+    breathe 600ms ease-in-out 8500ms,
+    breathe 600ms ease-in-out 9100ms,
+    squash 240ms var(--ease-pop) 9670ms,
+    connect-corner-y 300ms var(--ease-layer) 10600ms forwards,
+    corner-friday-y 250ms var(--ease-layer) 13150ms forwards,
+    breathe 600ms ease-in-out 13400ms,
+    br-nudge-y 350ms var(--ease-layer) 19500ms forwards,
+    nudge 120ms var(--ease-pop) 19900ms;
+}
+
+/* On the tall stage the label stays left of the arrow once the cursor is in the corner, so the
+   stage's right edge never cuts it. It goes back for the last move. */
+.cursor-agent .cursor-label {
+  animation:
+    label-left 300ms var(--ease-settle) 10600ms forwards,
+    label-right 1ms linear 19500ms forwards;
+}
+
+/* On the wide stage it is only left of the arrow while the agent waits in the corner. */
+@container film (min-width: 1100px) {
+  .cursor-agent .cursor-label {
+    animation:
+      label-left 300ms var(--ease-settle) 10600ms forwards,
+      label-right 250ms var(--ease-settle) 13150ms forwards;
+  }
+}
+
+/* ---- Chapter 5, Take over: 10500 to 13400 ---- */
+
+.f-run3 {
+  animation: on 2520ms linear 10600ms;
+}
+
+.takeover {
+  animation: deal 300ms var(--ease-settle) 10600ms both;
+}
+
+/* The sign-in page. It shows from 10.0 to 12.58 and again in the footage from 17.10 to 18.00. */
+.idp {
+  animation:
+    settle-in 360ms var(--ease-settle) 10000ms both,
+    hide 120ms linear 12460ms forwards,
+    show 1ms linear 17100ms forwards,
+    hide 1ms linear 18000ms forwards;
+}
+
+/* The person types the email, then nine dots (never the password), and presses Continue. The
+   footage types them again from 17.15. Each field takes focus first. */
+.idp-email {
+  animation:
+    type 350ms steps(19) 11300ms both,
+    clear 1ms linear 12600ms forwards,
+    type 350ms steps(19) 17150ms forwards;
+}
+
+.idp-secret {
+  animation:
+    type 400ms steps(9) 11870ms both,
+    clear 1ms linear 12600ms forwards,
+    type 250ms steps(9) 17500ms forwards;
+}
+
+.idp-field[data-aim="email"]::after {
+  animation:
+    on 550ms linear 11200ms,
+    on 400ms linear 17100ms;
+}
+
+.idp-field[data-aim="password"]::after {
+  animation:
+    on 590ms linear 11750ms,
+    on 350ms linear 17500ms;
+}
+
+.idp-go {
+  --press: 0.97;
+  animation:
+    press 120ms var(--ease-settle) 12340ms,
+    press 120ms var(--ease-settle) 17850ms;
+}
+
+.f-run4 {
+  animation: on 880ms linear 13120ms;
+}
+
+.f-run4 .row-handoff {
+  animation: arrive 240ms var(--ease-settle) 13120ms both;
+}
+
+.f-run4 .choosing {
+  animation: arrive 240ms var(--ease-settle) 13200ms both;
+}
+
+/* Fennel is back with the calendar connected: the banner swaps and the five cards pop, the
+   Friday demo card last and hardest. The footage plays the same states again from 15.15. */
+/* The reset to the video's first frame is not a cut: from 15.20 to 15.36, while the page is mid-peel
+   over the matte, the connected banner and the imported cards fade out (100 ms) and the first banner
+   fades in (100 ms), so the two banners' words never print over each other. */
+.f-banner-a {
+  animation:
+    on 12500ms linear,
+    show 100ms linear 15260ms,
+    on 2640ms linear 15360ms;
+}
+
+.f-banner-c {
+  --pop-from: 0.94;
+  animation:
+    off 12500ms linear,
+    pop 280ms var(--ease-pop) 12500ms,
+    hide 100ms linear 15200ms,
+    off 2700ms linear 15300ms,
+    pop 280ms var(--ease-pop) 18000ms;
+}
+
+.f-import {
+  --pop-from: 0.85;
+  animation:
+    off calc(12620ms + 70ms * var(--day)) linear,
+    pop 280ms var(--ease-pop) calc(12620ms + 70ms * var(--day)),
+    hide 100ms linear 15200ms,
+    off calc(2800ms + 70ms * var(--day)) linear 15300ms,
+    pop 280ms var(--ease-pop) calc(18100ms + 70ms * var(--day));
+}
+
+.f-day:nth-child(5) .f-import {
+  animation:
+    off calc(12620ms + 70ms * var(--day)) linear,
+    pop-hard 320ms var(--ease-pop) calc(12620ms + 70ms * var(--day)),
+    hide 100ms linear 15200ms,
+    off calc(2800ms + 70ms * var(--day)) linear 15300ms,
+    pop-hard 320ms var(--ease-pop) calc(18100ms + 70ms * var(--day));
+}
+
+.f-day {
+  --day: 0;
+}
+
+.f-day:nth-child(2) {
+  --day: 1;
+}
+
+.f-day:nth-child(3) {
+  --day: 2;
+}
+
+.f-day:nth-child(4) {
+  --day: 3;
+}
+
+.f-day:nth-child(5) {
+  --day: 4;
+}
+
+/* ---- Chapter 6, Get the video: 13400 to 20500 ---- */
+
+/* The recording stops: the thread moves up under the lifted bar and the agent reports. */
+.f-done {
+  animation:
+    off 14000ms linear,
+    settle-up 240ms var(--ease-layer) 14000ms both;
+}
+
+.f-done .summary {
+  animation: arrive 300ms var(--ease-settle) 14050ms both;
+}
+
+.f-done .report {
+  animation: arrive 300ms var(--ease-settle) 14250ms both;
+}
+
+/* The brackets close at Start, blink once when the recording stops and fade at the lift. */
+.take > .brackets {
+  animation:
+    snap 300ms var(--ease-pop) 7650ms both,
+    shutter 160ms linear 14000ms,
+    hide 400ms var(--ease-layer) 14950ms forwards;
+}
+
+/* The lift: the browser bar goes up, the panel slides right, and the page peels up out of the
+   browser into the player. The browser and the panel stay until then. */
+.bar {
+  animation:
+    on 14950ms linear,
+    leave 400ms var(--ease-layer) 14950ms forwards;
+}
+
+.dock {
+  animation:
+    on 14950ms linear,
+    slide-away 400ms var(--ease-layer) 14950ms forwards;
+}
+
+.take {
+  animation: peel 700ms var(--ease-layer) 14950ms both;
+}
+
+/* The player fades in behind the page, and its control bar rises. Each file's chip lands in its
+   own place and its source gives one soft pulse. */
+.player {
+  animation:
+    show 400ms linear 15050ms both,
+    source-bump 240ms var(--ease-settle) 18950ms;
+}
+
+.player-bar {
+  animation: bar-in 300ms var(--ease-settle) 15400ms both;
+}
+
+.sheet-captions {
+  animation:
+    deal 360ms var(--ease-pop) 15300ms both,
+    source-lift 240ms var(--ease-settle) 19100ms;
+}
+
+.sheet-guide {
+  animation:
+    deal 360ms var(--ease-pop) 15450ms both,
+    source-lift 240ms var(--ease-settle) 19250ms;
+}
+
+.chip-video::before {
+  animation: on 3700ms linear 15400ms;
+}
+
+.chip-captions::before {
+  animation: on 3950ms linear 15300ms;
+}
+
+.chip-guide::before {
+  animation: on 3950ms linear 15450ms;
+}
+
+/* The name leaves as its chip starts to land, so the two never print over each other. */
+.chip-video::after {
+  animation: on 3550ms linear 15400ms;
+}
+
+.chip-captions::after {
+  animation: on 3800ms linear 15300ms;
+}
+
+.chip-guide::after {
+  animation: on 3800ms linear 15450ms;
+}
+
+.chip-video .file-chip {
+  animation: chip-drop 320ms var(--ease-settle) 18950ms both;
+}
+
+.chip-captions .file-chip {
+  animation: chip-drop 320ms var(--ease-settle) 19100ms both;
+}
+
+/* The guide's chip lands crooked at -7 degrees, and the agent's tap swings it straight. */
+.chip-guide .file-chip {
+  --land: -7deg;
+  animation:
+    chip-drop 320ms var(--ease-settle) 19250ms both,
+    chip-straighten 380ms var(--ease-settle) 19950ms forwards;
+}
+
+/* The big Play button pops, and is pressed at 16.22. */
+.big-play {
+  animation:
+    pop 300ms var(--ease-pop) 15550ms,
+    on 700ms linear 15550ms,
+    swell 200ms linear 16220ms forwards;
+}
+
+.pp .icon:nth-child(1) {
+  animation:
+    hide 1ms linear 16280ms forwards,
+    show 1ms linear 18850ms forwards;
+}
+
+.pp .icon:nth-child(2) {
+  animation:
+    show 1ms linear 16280ms forwards,
+    hide 1ms linear 18850ms forwards;
+}
+
+/* The clock reads 0:00 until the video plays, then steps to the cue times 0:05, 0:19 and 0:35,
+   and rests on 0:41. The progress line jumps with it. */
+.clock {
+  animation:
+    play-zero 16350ms linear,
+    play-clock 2500ms step-end 16350ms forwards;
+}
+
+.seek i {
+  animation:
+    bar-zero 16350ms linear,
+    play-bar 2500ms linear 16350ms forwards;
+}
+
+/* Playback, three beats. In each, the caption, the Captions row and the guide row change within
+   50 ms of the footage: 16.35 (0:05), 17.10 (0:19) and 18.00 (0:35 to 0:41). */
+.caption {
+  animation:
+    on 1650ms linear 16350ms,
+    pop 280ms var(--ease-pop) 16350ms;
+}
+
+.cap-1 {
+  animation: on 750ms linear 16350ms;
+}
+
+.cap-2 {
+  animation: on 900ms linear 17100ms;
+}
+
+.cue-1::before {
+  animation:
+    show 120ms linear 16370ms both,
+    quiet 120ms linear 17120ms forwards;
+}
+
+.cue-1::after {
+  animation:
+    show 120ms linear 16370ms both,
+    hide 120ms linear 17120ms forwards;
+}
+
+.cue-2::before,
+.cue-2::after {
+  animation: show 120ms linear 17120ms both;
+}
+
+.guide-1::before,
+.guide-1 .guide-n .on {
+  animation: show 200ms linear 16400ms both;
+}
+
+.guide-2::before,
+.guide-2 .guide-n .on {
+  animation: show 200ms linear 17150ms both;
+}
+
+/* The Watch again button pulses once when the film ends. It is not part of the paused stage. */
+@media (prefers-reduced-motion: no-preference) {
+  .film[data-state="ended"] .film-toggle {
+    animation: pulse 600ms var(--ease-pop) 1;
+  }
+}
+
+/* Each timeline rule sets the animation shorthand, which would reset the play state, so this
+   wins. The tints sit beside the stage in the frame and are seeked with it. Pseudo-elements
+   (overlays, rings) are not matched by *, so they are named. */
+.film-frame,
+.film-frame *,
+.film-frame *::before,
+.film-frame *::after {
+  animation-play-state: paused !important;
+}
+
+/* No script, print or scripting off: the stage rests on its final frame. */
+@media (scripting: none), print {
+  .film-frame,
+  .film-frame *,
+  .film-frame *::before,
+  .film-frame *::after {
+    animation: none !important;
+  }
+
+  .film-controls {
+    display: none;
+  }
+}
+
+@media print {
+  .topbar,
+  .skip,
+  .closing,
+  .footer {
+    display: none;
+  }
+
+  .faq details p {
+    display: block;
+  }
+
+  /* The paper has no current chapter: all six sentences print, in three columns, and the stage
+     is small enough to sit whole on one page. */
+  .is-film .chapters {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .is-film .chapter {
+    display: block;
+  }
+
+  .is-film .chapter p {
+    visibility: visible;
+    padding-inline: 0;
+  }
+
+  .chapter-button[aria-current] {
+    background: none;
+    box-shadow: none;
+  }
+
+  .film-frame {
+    width: auto;
+    margin-inline: 0;
+    break-inside: avoid;
+  }
+
+  .stage {
+    --u: calc(min(100cqi, 255px) / 340);
+  }
+}
+
+@media (forced-colors: active) {
+  .brackets i {
+    border-color: CanvasText;
+  }
+
+  .rec-dot {
+    background: CanvasText;
+  }
+
+  /* The player's progress line is a fill, which forced colors would drop. */
+  .seek {
+    outline: 1px solid CanvasText;
+  }
+
+  .seek i {
+    background: CanvasText;
+  }
+
+  /* The sage wash and the ring that light a caption row and a guide row are dropped. The row's own
+     overlay gets an outline instead, and it fades in and out with the overlay. The caption pill has
+     no fill, so it gets an edge. */
+  .cue-row::after,
+  .guide-row::before {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+
+  .caption {
+    outline: 1px solid CanvasText;
+  }
+
+  /* The current chapter's fill and shadow are dropped, so it gets a heavier edge. */
+  .chapter-button[aria-current="step"] {
+    outline: 3px solid Highlight;
+    outline-offset: -3px;
+  }
+}

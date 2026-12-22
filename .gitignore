@@ -1,0 +1,17 @@
+/refs/
+/.claude/
+/.worktreeinclude
+node_modules/
+.turbo/
+.wxt/
+dist/
+.output/
+out/
+coverage/
+.cache/
+*.tsbuildinfo
+.env
+.env.*
+!.env.example
+*.bak-*
+.DS_Store

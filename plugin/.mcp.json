@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "enarro": {
+      "command": "bunx",
+      "args": ["enarro-mcp@0.3.35"]
+    }
+  }
+}

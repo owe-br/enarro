@@ -1,0 +1,659 @@
+/* The captions and voice-over editor, laid out like the caption editors people know: the script
+   on the left, the video with its timeline and settings on the right, Export at the top. */
+
+.library-app .view.editor-view {
+  inline-size: min(100%, 100rem);
+  padding-block: var(--space-4) var(--space-12);
+}
+
+.narration-editor {
+  display: grid;
+  gap: var(--space-4);
+  min-inline-size: 0;
+}
+
+.narration-editor h2,
+.narration-editor h3 {
+  margin: 0;
+}
+
+/* ---------- Bar: back, title, save state, Save, Export ---------- */
+
+.editor-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-3);
+  align-items: center;
+}
+
+.editor-title {
+  flex: 1 1 14rem;
+  display: grid;
+  min-inline-size: 0;
+}
+
+.editor-title h1 {
+  margin: 0;
+  font-size: var(--text-panel-title);
+  line-height: var(--leading-panel-title);
+}
+
+.editor-title p {
+  overflow: hidden;
+  color: var(--muted);
+  font-size: var(--text-secondary);
+  line-height: var(--leading-secondary);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.narration-save-state {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--muted);
+  font-size: var(--text-secondary);
+  line-height: var(--leading-secondary);
+}
+
+.narration-save-state .icon {
+  color: var(--success);
+}
+
+.narration-unsaved {
+  inline-size: 0.5rem;
+  block-size: 0.5rem;
+  border-radius: 50%;
+  background: var(--warning);
+  flex: none;
+}
+
+.editor-state {
+  max-inline-size: var(--reading-width);
+}
+
+/* Messages for the whole editor sit under the bar, and take no room when there are none. */
+.editor-notes {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.editor-notes:empty {
+  display: none;
+}
+
+.editor-copy {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-control);
+  background: var(--band);
+}
+
+.editor-copy .actions {
+  align-items: center;
+}
+
+.narration-conflict {
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border-radius: var(--radius-control);
+  background: var(--tint-butter);
+}
+
+.narration-conflict ol {
+  margin: 0;
+  padding-inline-start: var(--space-6);
+  overflow-wrap: anywhere;
+}
+
+.narration-recovered textarea {
+  min-block-size: 6rem;
+}
+
+/* ---------- Body: script beside the stage ---------- */
+
+.editor-body {
+  display: grid;
+  gap: var(--space-5);
+  min-inline-size: 0;
+}
+
+.editor-script,
+.editor-stage {
+  display: grid;
+  gap: var(--space-3);
+  align-content: start;
+  min-inline-size: 0;
+}
+
+/* On a narrow page: the video and its timeline, then the script, then the settings. */
+.editor-stage {
+  display: contents;
+}
+
+.editor-stage > * {
+  order: -1;
+}
+
+.editor-stage > .editor-settings,
+.editor-stage > .editor-settings ~ * {
+  order: 1;
+}
+
+@media (min-width: 64rem) {
+  .editor-body {
+    grid-template-columns: minmax(24rem, 2fr) minmax(0, 3fr);
+    align-items: start;
+  }
+
+  /* The video stays in view while the script scrolls. */
+  .editor-stage {
+    display: grid;
+    position: sticky;
+    inset-block-start: calc(var(--header-height) + var(--space-3));
+    max-block-size: calc(100dvh - var(--header-height) - var(--space-6));
+    overflow-y: auto;
+  }
+
+  .editor-stage > * {
+    order: 0;
+  }
+
+  .recording-editor .editor-stage .media {
+    max-block-size: 52dvh;
+  }
+}
+
+.recording-editor .recording-stage {
+  display: grid;
+  gap: var(--space-2);
+}
+
+/* ---------- Script ---------- */
+
+.script-head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-3);
+  align-items: center;
+}
+
+.script-head h2 {
+  font-size: var(--text-section);
+  line-height: var(--leading-section);
+}
+
+.script-head .hint {
+  flex: 1;
+}
+
+/* One place for what needs fixing, instead of the same advice on every line. */
+.script-problems {
+  display: flex;
+  gap: var(--space-2);
+  align-items: flex-start;
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-control);
+  background: var(--warning-ground);
+}
+
+.script-problems > .icon {
+  flex: none;
+  margin-block-start: 0.125rem;
+  color: var(--warning);
+}
+
+.script-problems div {
+  display: grid;
+  gap: var(--space-1);
+  justify-items: start;
+}
+
+.script-lines {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-radius: var(--radius-card);
+  background: var(--surface);
+  box-shadow: var(--shadow-rest);
+  overflow: clip;
+}
+
+.script-line {
+  --indent: calc(1.5rem + var(--space-2));
+
+  display: grid;
+  gap: var(--space-1);
+  padding: var(--space-1) var(--space-3) var(--space-3);
+  scroll-margin-block: calc(var(--header-height) + var(--space-4));
+  transition: background-color var(--duration-settle) var(--ease-settle);
+}
+
+.script-lines > li + li {
+  border-block-start: 1px solid var(--soft-line);
+}
+
+/* The line on screen right now, on the same sky ground as the current step of a run. */
+.script-line[data-active] {
+  background: var(--tint-sky);
+}
+
+.line-head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-2);
+  align-items: center;
+}
+
+.line-number {
+  inline-size: 1.5rem;
+  color: var(--muted);
+  font-size: var(--text-secondary);
+  font-weight: 700;
+  text-align: center;
+}
+
+.script-line[data-problem] .line-number {
+  color: var(--warning);
+}
+
+.line-times {
+  display: inline-flex;
+  gap: var(--space-1);
+  align-items: center;
+}
+
+.narration-editor input.clock-field {
+  inline-size: 5.75rem;
+  padding: 0 var(--space-2);
+  text-align: center;
+}
+
+.narration-editor input.clock-field[aria-invalid="true"] {
+  border-color: var(--warning);
+  background: var(--warning-ground);
+}
+
+.line-dash,
+.line-end {
+  color: var(--muted);
+}
+
+.line-end {
+  min-inline-size: 3.5rem;
+  font-size: var(--text-secondary);
+}
+
+.line-tools {
+  display: inline-flex;
+  gap: var(--space-1);
+  align-items: center;
+  margin-inline-start: auto;
+}
+
+.narration-editor .line-head button.icon-button {
+  color: var(--muted);
+}
+
+.narration-editor .line-head button.icon-button:not(:disabled):hover {
+  color: var(--ink);
+}
+
+.narration-editor .line-head button.icon-button:disabled {
+  color: var(--disabled-ink);
+}
+
+.line-voice {
+  display: inline-flex;
+  gap: var(--space-1);
+  align-items: center;
+  padding: 0 var(--space-2);
+  color: var(--muted);
+  font-size: var(--text-secondary);
+  font-weight: 600;
+}
+
+/* The words read like text and become a field when you point at them or type. */
+.narration-editor .script-line textarea {
+  margin-inline-start: var(--indent);
+  inline-size: calc(100% - var(--indent));
+  min-block-size: 2.75rem;
+  max-block-size: 16rem;
+  padding: var(--space-2) var(--space-3);
+  border-color: transparent;
+  background: var(--band);
+  resize: none;
+  field-sizing: content;
+}
+
+.narration-editor .script-line textarea:hover {
+  border-color: var(--line);
+}
+
+.script-line > :is(.line-note, .narration-job, .narration-own, .feedback, .hint) {
+  margin-inline-start: var(--indent);
+}
+
+.line-note {
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+  color: var(--warning);
+  font-size: var(--text-secondary);
+  line-height: var(--leading-secondary);
+  font-weight: 600;
+}
+
+.line-note.quiet-note {
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.line-note .icon {
+  flex: none;
+}
+
+.narration-job {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-control);
+  background: var(--info-ground);
+}
+
+.narration-job-state {
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+  font-weight: 600;
+}
+
+/* The line's other actions, in a menu under its button. */
+.line-menu {
+  position-area: block-end span-inline-start;
+  position-try-fallbacks: flip-block;
+  min-inline-size: 13rem;
+  margin: var(--space-1) 0;
+  padding: var(--space-1);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-control);
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: var(--shadow-layer);
+}
+
+.line-menu:popover-open {
+  display: grid;
+}
+
+.line-menu > button,
+.line-menu-item {
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+  justify-content: flex-start;
+  inline-size: 100%;
+  min-block-size: 2.5rem;
+  padding: 0 var(--space-3);
+  border: 0;
+  border-radius: var(--radius-small);
+  background: transparent;
+  color: var(--ink);
+  font-size: var(--text-secondary);
+  font-weight: 600;
+  text-align: start;
+  cursor: pointer;
+}
+
+.line-menu > button.danger-text {
+  color: var(--error);
+}
+
+.line-menu-item:has(input:focus-visible) {
+  outline: var(--focus-width) solid var(--focus);
+  outline-offset: calc(var(--focus-width) * -1);
+}
+
+.line-menu-item:has(input:disabled) {
+  color: var(--disabled-ink);
+  cursor: not-allowed;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .line-menu > button:not(:disabled):hover,
+  .line-menu-item:not(:has(input:disabled)):hover {
+    background: var(--surface-hover);
+  }
+}
+
+.narration-removed {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-3);
+  align-items: center;
+  padding: var(--space-2) var(--space-4);
+  color: var(--muted);
+}
+
+.narration-removed button {
+  color: var(--ink);
+}
+
+.narration-empty {
+  padding: var(--space-6) var(--space-4);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+}
+
+/* ---------- Timeline under the video ---------- */
+
+.script-timeline {
+  position: relative;
+  block-size: var(--target-min);
+  border-radius: var(--radius-small);
+  background: var(--band);
+  cursor: pointer;
+  overflow: hidden;
+}
+
+.narration-editor button.timeline-block {
+  position: absolute;
+  inset-block: 0;
+  display: block;
+  min-block-size: var(--target-min);
+  min-inline-size: 0;
+  padding: 0 0.25rem;
+  overflow: hidden;
+  border: 0;
+  border-inline-start: 2px solid var(--muted);
+  border-radius: var(--radius-small);
+  background: var(--tint-stone);
+  color: var(--ink);
+  font-size: var(--text-meta);
+  line-height: var(--target-min);
+  font-weight: 700;
+  text-align: start;
+  white-space: nowrap;
+  cursor: grab;
+  touch-action: none;
+}
+
+.narration-editor button.timeline-block:active {
+  cursor: grabbing;
+}
+
+.narration-editor button.timeline-block[data-voiced="true"] {
+  border-inline-start-color: var(--ink);
+  background: var(--tint-sky);
+}
+
+.narration-editor button.timeline-block[data-active="true"] {
+  background: var(--ink);
+  color: var(--ground);
+}
+
+.timeline-head {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  inline-size: 2px;
+  margin-inline-start: -1px;
+  background: var(--record);
+  pointer-events: none;
+}
+
+/* ---------- Settings under the timeline ---------- */
+
+.editor-settings {
+  display: grid;
+  gap: var(--space-4) var(--space-6);
+  padding: var(--space-4);
+  border-radius: var(--radius-card);
+  background: var(--band);
+}
+
+@media (min-width: 40rem) {
+  .editor-settings {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+}
+
+.setting-group {
+  display: grid;
+  gap: var(--space-2);
+  align-content: start;
+  min-inline-size: 0;
+}
+
+.setting-group h2 {
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
+}
+
+.setting-head {
+  display: grid;
+  gap: 0;
+}
+
+.setting-group .text-action {
+  justify-self: start;
+}
+
+.voice-pick {
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+}
+
+.voice-pick :is(select, input, output) {
+  flex: 1;
+  min-inline-size: 0;
+}
+
+/* The band is the quiet color in light mode, so quiet buttons sit on paper here. */
+.editor-settings :is(button.secondary, a.button.secondary):not(:disabled) {
+  border-color: var(--surface);
+  background: var(--surface);
+}
+
+.narration-licenses {
+  display: block;
+  color: var(--muted);
+}
+
+.narration-licenses > summary {
+  font-size: var(--text-secondary);
+}
+
+.narration-editor details.disclosure > summary .icon {
+  flex: none;
+  transition: transform var(--duration-settle) var(--ease-settle);
+}
+
+.narration-editor details.disclosure[open] > summary > .icon:first-child {
+  transform: rotate(90deg);
+}
+
+.narration-licenses ul {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding-inline-start: var(--space-6);
+  font-size: var(--text-secondary);
+}
+
+/* ---------- Background export notice (row, page and editor) ---------- */
+
+div.narration-export-notice {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: var(--space-2) var(--space-3);
+  align-items: center;
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-control);
+  background: var(--info-ground);
+}
+
+.narration-export-notice[data-export-state="complete"] {
+  background: var(--success-ground);
+}
+
+.narration-export-notice[data-export-state="complete"] > .icon {
+  color: var(--success);
+}
+
+.narration-export-notice[data-export-state="cancelled"] {
+  background: var(--band);
+}
+
+.narration-export-notice:is([data-export-state="failed"], [data-export-state="interrupted"]) {
+  background: var(--error-ground);
+}
+
+.narration-export-notice:is([data-export-state="failed"], [data-export-state="interrupted"])
+  > .icon {
+  color: var(--error);
+}
+
+.narration-export-text {
+  display: grid;
+  gap: var(--space-2);
+  min-inline-size: 0;
+}
+
+.narration-export-notice > .feedback {
+  grid-column: 1 / -1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .script-line,
+  .narration-editor details.disclosure > summary .icon {
+    transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .script-lines,
+  .script-problems,
+  .script-timeline,
+  .editor-settings,
+  .narration-job,
+  .narration-conflict,
+  .line-menu,
+  div.narration-export-notice {
+    border: 1px solid CanvasText;
+  }
+
+  .script-line[data-active] {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+
+  .narration-unsaved,
+  .timeline-head {
+    background: CanvasText;
+  }
+}

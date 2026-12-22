@@ -1,0 +1,2418 @@
+@import "@enarro/ui/base.css";
+@import "./css/recording.css";
+@import "./css/narration.css";
+@import "./css/settings.css";
+@import "./css/capture.css";
+@import "./css/request.css";
+@import "./css/run.css";
+@import "./css/templates.css";
+
+/* Enarro extension. Colors, type and motion come from @enarro/ui/tokens.css only. */
+
+:root {
+  --header-height: 3.5rem;
+  --gutter: var(--space-4);
+}
+
+html {
+  background: var(--ground);
+  /* Anchor jumps, scrollIntoView and focus land below the sticky header, not under it. */
+  scroll-padding-block-start: calc(var(--header-height) + var(--space-3));
+}
+
+.sr-only {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---------- Buttons and links ---------- */
+
+button,
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  border-radius: var(--radius-control);
+  text-decoration: none;
+  text-align: center;
+}
+
+a.button {
+  min-block-size: var(--target-min);
+  padding: var(--space-2) var(--space-4);
+  border: 1px solid var(--primary);
+  background: var(--primary);
+  color: var(--primary-ink);
+  font-weight: 600;
+  transition: transform var(--duration-press) var(--ease-settle);
+}
+
+a.button:active {
+  transform: scale(var(--press-scale));
+}
+
+:is(button, a.button).secondary {
+  border-color: var(--quiet);
+  background: var(--quiet);
+  color: var(--quiet-ink);
+}
+
+:is(button, a.button).quiet,
+button.text-action {
+  border-color: transparent;
+  background: transparent;
+  color: var(--ink);
+}
+
+button.text-action {
+  min-inline-size: 0;
+  padding-inline: var(--space-2);
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+  font-weight: 500;
+}
+
+a.text-action {
+  font-weight: 500;
+}
+
+button.danger {
+  border-color: var(--error-ground);
+  background: var(--error-ground);
+  color: var(--error);
+}
+
+button.stop,
+:is(button, a.button).record {
+  border-color: var(--record-fill);
+  background: var(--record-fill);
+  color: var(--record-ink);
+}
+
+button.icon-button {
+  inline-size: var(--target-min);
+  padding: 0;
+  border-color: transparent;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--ink);
+}
+
+/* Smaller text and padding, with the target set by the surface. */
+button.small,
+a.button.small {
+  padding: var(--space-1) var(--space-3);
+  font-size: var(--text-secondary);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  align-items: center;
+}
+
+.actions.stretch > :is(button, .button) {
+  flex: 1 1 10rem;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  :is(button, a.button).secondary:not(:disabled):hover:not(:active) {
+    border-color: var(--quiet-hover);
+    background: var(--quiet-hover);
+  }
+
+  :is(button, a.button).quiet:not(:disabled):hover:not(:active),
+  button.icon-button:not(:disabled):hover:not(:active),
+  button.text-action:not(:disabled):hover:not(:active) {
+    border-color: var(--surface-hover);
+    background: var(--surface-hover);
+  }
+
+  button.stop:not(:disabled):hover:not(:active),
+  :is(button, a.button).record:not(:disabled):hover:not(:active) {
+    border-color: var(--record-hover);
+    background: var(--record-hover);
+  }
+
+  a.button:not(.secondary, .quiet, .record):hover {
+    border-color: var(--primary-hover);
+    background: var(--primary-hover);
+  }
+
+  button.danger:not(:disabled):hover:not(:active) {
+    border-color: var(--error);
+  }
+}
+
+:is(button, a.button).secondary:not(:disabled):active {
+  border-color: var(--quiet-pressed);
+  background: var(--quiet-pressed);
+}
+
+:is(button, a.button).quiet:not(:disabled):active,
+button.icon-button:not(:disabled):active,
+button.text-action:not(:disabled):active {
+  border-color: var(--surface-pressed);
+  background: var(--surface-pressed);
+}
+
+button.stop:not(:disabled):active {
+  border-color: var(--record-pressed);
+  background: var(--record-pressed);
+}
+
+/* base.css keeps the disabled look in a layer, so the unlayered variants above would hide it.
+   `:is(button, a.button)` matches the variants' specificity; being later, this wins. */
+:is(button, a.button):is(:disabled, [aria-disabled="true"]) {
+  border-color: var(--line);
+  background: var(--disabled-fill);
+  color: var(--disabled-ink);
+}
+
+button:is(.quiet, .text-action, .icon-button):is(:disabled, [aria-disabled="true"]) {
+  border-color: transparent;
+  background: transparent;
+}
+
+/* ---------- Text ---------- */
+
+h1,
+h2,
+h3 {
+  margin: 0;
+}
+
+h1 {
+  font-size: var(--text-panel-title);
+  line-height: var(--leading-panel-title);
+}
+
+h2 {
+  font-size: var(--text-section);
+  line-height: var(--leading-section);
+}
+
+h3 {
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
+}
+
+p {
+  margin: 0;
+}
+
+.hint,
+.muted {
+  color: var(--muted);
+  font-size: var(--text-secondary);
+  line-height: var(--leading-secondary);
+}
+
+.block {
+  display: block;
+}
+
+.privacy-note {
+  color: var(--muted);
+  font-size: var(--text-secondary);
+  line-height: var(--leading-secondary);
+}
+
+.target-url,
+code {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  overflow-wrap: anywhere;
+}
+
+.agent-message {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+[tabindex="-1"]:focus {
+  outline: none;
+}
+
+/* ---------- Forms ---------- */
+
+label {
+  font-weight: 600;
+  font-size: var(--text-secondary);
+}
+
+input:not([type="checkbox"], [type="radio"]),
+select,
+textarea {
+  inline-size: 100%;
+}
+
+.field {
+  display: grid;
+  gap: var(--space-1);
+}
+
+/* A long value (an address, a model id) breaks inside a 320 px panel instead of overflowing. */
+.field > .hint {
+  overflow-wrap: anywhere;
+}
+
+/* A link on its own line under a field ("Create a key") keeps the 44 px target of a button. */
+.field > a.text-action,
+.stack > button.text-action {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  min-block-size: var(--target-min);
+}
+
+.check,
+label.check {
+  display: flex;
+  gap: var(--space-2);
+  align-items: flex-start;
+  font-weight: 500;
+  font-size: var(--text-body);
+}
+
+.check input {
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+  margin-block-start: 0.15rem;
+  flex: none;
+}
+
+fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-inline-size: 0;
+}
+
+legend {
+  padding: 0;
+  margin-block-end: var(--space-2);
+  font-weight: 600;
+  font-size: var(--text-secondary);
+}
+
+.settings-form,
+.stack {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.settings-form > label + :is(input, select, textarea) {
+  margin-block-start: calc(var(--space-3) * -1);
+}
+
+.segmented {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: var(--space-1);
+  padding: var(--space-1);
+  /* The track has its own edge, as inputs do, so unchosen options read as buttons in both themes. */
+  border: 1px solid var(--line);
+  border-radius: var(--radius-control);
+  background: var(--band);
+}
+
+.segmented label {
+  position: relative;
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+  justify-content: center;
+  min-block-size: var(--target-min);
+  padding: var(--space-1) var(--space-2);
+  /* The chosen option has a ring as well as a lighter fill, so the fill is not the only sign. */
+  border: 2px solid transparent;
+  border-radius: calc(var(--radius-control) - var(--space-1));
+  font-size: var(--text-secondary);
+  font-weight: 600;
+  text-align: center;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+
+/* Icon over the word: three options fit a 320 px panel in any of our languages. */
+.segmented.stacked {
+  max-inline-size: 24rem;
+}
+
+.segmented.stacked label {
+  flex-direction: column;
+  gap: var(--space-1);
+  padding-inline: var(--space-1);
+}
+
+.segmented label .icon {
+  flex: none;
+}
+
+.segmented input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .segmented label:hover {
+    background: var(--surface-hover);
+  }
+}
+
+.segmented label:active {
+  background: var(--surface-pressed);
+}
+
+.segmented label:has(input:checked) {
+  border-color: var(--primary);
+  background: var(--surface);
+  box-shadow: var(--shadow-rest);
+}
+
+.segmented label:has(input:focus-visible) {
+  outline: var(--focus-width) solid var(--focus);
+  outline-offset: var(--focus-gap);
+}
+
+/* ---------- Feedback ---------- */
+
+.feedback {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-control);
+  background: var(--info-ground);
+  color: var(--ink);
+}
+
+.feedback.error,
+.settings-error {
+  background: var(--error-ground);
+}
+
+.feedback.error > p:first-child::before {
+  content: "";
+}
+
+.feedback .actions {
+  margin-block-start: var(--space-1);
+}
+
+.agent-field-error {
+  color: var(--error);
+  font-size: var(--text-secondary);
+  font-weight: 600;
+}
+
+/* ---------- App shell ---------- */
+
+/* The view fills what the header, live bar and alerts leave, so the chat's composer sits at the
+   bottom of the panel even when the thread is short. The document stays the one scroller. */
+.app {
+  display: flex;
+  flex-direction: column;
+  min-block-size: 100dvh;
+}
+
+.app > main {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
+.app-header {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 5;
+  display: flex;
+  /* At 200% zoom the narrowest panel is 160 px wide: the menu wraps instead of scrolling. */
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  min-block-size: var(--header-height);
+  padding: var(--space-1) var(--space-2) var(--space-1) var(--gutter);
+  background: var(--ground);
+  border-block-end: 1px solid var(--soft-line);
+}
+
+.wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-block-size: var(--target-min);
+  font-weight: 800;
+  font-size: 1.125rem;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+:is(.wordmark, .avatar) img {
+  display: block;
+}
+
+.header-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  align-items: center;
+}
+
+:is(a, button).icon-link {
+  inline-size: var(--target-min);
+  padding: 0;
+  border-radius: var(--radius-pill);
+}
+
+.header-actions a[aria-current] {
+  border-color: var(--quiet);
+  background: var(--quiet);
+}
+
+.library-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  align-items: center;
+}
+
+.library-nav a {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-block-size: var(--target-min);
+  padding-inline: var(--space-3);
+  border-radius: var(--radius-pill);
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.library-nav a[aria-current] {
+  background: var(--quiet);
+}
+
+.view {
+  display: grid;
+  align-content: start;
+  gap: var(--space-5);
+  padding: var(--space-5) var(--gutter) var(--space-8);
+  min-inline-size: 0;
+}
+
+.library-app .view {
+  inline-size: min(100%, 60rem);
+  margin-inline: auto;
+  padding-block: var(--space-8) var(--space-16);
+}
+
+.view-heading {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  align-items: center;
+  justify-content: space-between;
+}
+
+.view-heading > div {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-block-size: var(--target-min);
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: none;
+  justify-self: start;
+}
+
+.app-alerts {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--gutter) 0;
+}
+
+/* ---------- Live recording bar ---------- */
+
+.live-bar {
+  position: sticky;
+  inset-block-start: var(--header-height);
+  z-index: 4;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-3);
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-2) var(--space-2) var(--space-2) var(--gutter);
+  background: var(--surface);
+  border-block-end: 1px solid var(--soft-line);
+}
+
+.live-state {
+  display: grid;
+  gap: 0;
+  min-inline-size: 0;
+}
+
+.state {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  font-weight: 700;
+}
+
+.state-mark {
+  inline-size: 0.75rem;
+  block-size: 0.75rem;
+  border-radius: 50%;
+  background: currentColor;
+  flex: none;
+}
+
+.state.recording {
+  color: var(--record);
+}
+
+.state.recording .state-mark {
+  background: var(--record-fill);
+}
+
+/* Before recording: an empty ring, the camera's light still off. The words say the rest. */
+.state.standby .state-mark {
+  border: 2px solid var(--muted);
+  background: transparent;
+}
+
+.state.complete {
+  color: var(--success);
+}
+
+.state.partial {
+  color: var(--warning);
+}
+
+.timer {
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+  font-weight: 600;
+}
+
+/* ---------- Chat ---------- */
+
+/* The thread takes the free height and the composer (or the Jump to latest dock) the last row. */
+.chat {
+  display: grid;
+  flex: 1;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: 1fr auto;
+}
+
+/* Match TabRunner's desktop actions. Touchscreens, including hybrids, keep 44 px targets. */
+@media (pointer: fine) and (not (any-pointer: coarse)) {
+  .panel-app .chat :is(button, .button, .plan-card, .handoff summary),
+  .panel-app .saved-chat {
+    --target-min: var(--space-8);
+  }
+
+  .panel-app .live-bar button,
+  .panel-app .chat :is(.actions, .start-actions) > :is(button, .button),
+  .panel-app .chat button.text-action {
+    gap: var(--space-1);
+    padding: var(--space-1) var(--space-2);
+    border-radius: var(--radius-small);
+    font-size: var(--text-meta);
+    line-height: var(--leading-meta);
+    overflow-wrap: anywhere;
+  }
+
+  .panel-app .live-bar button {
+    --target-min: var(--space-6);
+    padding-block: 0;
+  }
+}
+
+/* The side panel uses the plan's text size, including native controls. */
+.chat,
+:where(.chat) :where(button, input, select, textarea),
+.chat .app-request h2,
+.chat .feedback h2 {
+  font-size: var(--text-secondary);
+  line-height: var(--leading-secondary);
+}
+
+:where(.chat) h2 {
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
+}
+
+.thread {
+  display: grid;
+  align-content: start;
+  gap: var(--space-4);
+  padding: var(--space-5) var(--gutter) var(--space-6);
+}
+
+.welcome {
+  display: grid;
+  gap: var(--space-5);
+  padding-block-start: var(--space-4);
+}
+
+.welcome h1 {
+  font-size: var(--text-section);
+  line-height: var(--leading-section);
+  max-inline-size: 24ch;
+}
+
+.welcome .lead {
+  max-inline-size: 36ch;
+  color: var(--muted);
+}
+
+.site-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  max-inline-size: 100%;
+  min-block-size: 2rem;
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-pill);
+  background: var(--band);
+  color: var(--ink);
+  font-size: var(--text-secondary);
+  font-weight: 600;
+  justify-self: start;
+}
+
+.site-chip span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.chip-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.suggestions {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.suggestion {
+  display: flex;
+  gap: var(--space-3);
+  align-items: flex-start;
+  inline-size: 100%;
+  min-block-size: 3.5rem;
+  padding: var(--space-3);
+  border: 0;
+  border-radius: var(--radius-card);
+  background: var(--surface);
+  box-shadow: var(--shadow-rest);
+  color: var(--ink);
+  font-weight: 500;
+  text-align: start;
+  justify-content: flex-start;
+}
+
+/* The kind of video in bold, and what it is for under it. */
+.suggestion-text {
+  display: grid;
+  gap: var(--space-1);
+  min-inline-size: 0;
+}
+
+.suggestion-text strong {
+  font-weight: 700;
+}
+
+.suggestion-text span {
+  display: -webkit-box;
+  overflow: hidden;
+  color: var(--muted);
+  font-size: var(--text-secondary);
+  font-weight: 400;
+  line-height: var(--leading-secondary);
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+
+.suggestion:not(:disabled):active {
+  border-color: transparent;
+  background: var(--surface-pressed);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .suggestion:not(:disabled):hover:not(:active) {
+    border-color: transparent;
+    background: var(--surface-hover);
+  }
+}
+
+.dot-icon {
+  display: inline-grid;
+  place-items: center;
+  inline-size: 2.5rem;
+  block-size: 2.5rem;
+  border-radius: 50%;
+  background: var(--dot-graphite);
+  color: var(--dot-ink);
+  flex: none;
+}
+
+.dot-icon.blue {
+  background: var(--dot-blue);
+}
+
+.dot-icon.gold {
+  background: var(--dot-gold);
+}
+
+.dot-icon.rose {
+  background: var(--dot-rose);
+}
+
+.new-chat {
+  max-inline-size: min(23rem, calc(100% - 2 * var(--gutter)));
+  border: none;
+  border-radius: var(--radius-card);
+  margin: auto;
+  padding: var(--space-4);
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: var(--shadow-rest);
+}
+
+.new-chat::backdrop {
+  background: color-mix(in srgb, black 45%, transparent);
+}
+
+.new-chat[open] {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.panel-app .saved-chat {
+  font-size: var(--text-secondary);
+  line-height: var(--leading-secondary);
+}
+
+.recording-card .saved-chat {
+  grid-column: 1 / -1;
+  min-inline-size: 0;
+}
+
+.saved-chat > summary {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-block-size: var(--target-min);
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+
+.saved-chat > summary > span {
+  display: grid;
+  min-inline-size: 0;
+}
+
+.saved-chat > summary strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.saved-chat[open] > summary .icon:last-child,
+.card.saved-chat[open] > summary .icon {
+  transform: rotate(90deg);
+}
+
+.saved-chat .saved-plan {
+  padding-block-start: var(--space-3);
+  overflow-wrap: anywhere;
+}
+
+.message {
+  display: flex;
+  gap: var(--space-2);
+  align-items: flex-end;
+  animation: arrive var(--duration-arrive) var(--ease-settle) both;
+}
+
+.message.user {
+  justify-content: flex-end;
+}
+
+.bubble {
+  max-inline-size: min(85%, 34rem);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-card);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.message.user .bubble {
+  border-end-end-radius: var(--radius-small);
+  background: var(--tint-stone);
+}
+
+.message.agent .bubble {
+  border-end-start-radius: var(--radius-small);
+  background: var(--surface);
+  box-shadow: var(--shadow-rest);
+}
+
+.avatar {
+  inline-size: 1.75rem;
+  block-size: 1.75rem;
+  flex: none;
+}
+
+.thinking {
+  display: inline-flex;
+  gap: 0.3rem;
+  align-items: center;
+  block-size: var(--leading-body);
+}
+
+.thinking i {
+  inline-size: 0.45rem;
+  block-size: 0.45rem;
+  border-radius: 50%;
+  background: var(--muted);
+  animation: thinking var(--duration-loading) ease-in-out infinite;
+}
+
+.thinking i:nth-child(2) {
+  animation-delay: 150ms;
+}
+
+.thinking i:nth-child(3) {
+  animation-delay: 300ms;
+}
+
+.card {
+  display: grid;
+  gap: var(--space-4);
+  padding: var(--space-4);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+  box-shadow: var(--shadow-rest);
+  animation: arrive var(--duration-arrive) var(--ease-settle) both;
+}
+
+.card.attention {
+  background: var(--tint-butter);
+  box-shadow: none;
+}
+
+.card.calm {
+  background: var(--tint-sky);
+  box-shadow: none;
+}
+
+.card.handoff {
+  gap: var(--space-3);
+  padding: var(--space-3);
+}
+
+.handoff h2.agent-message {
+  font-size: var(--text-secondary);
+  line-height: var(--leading-secondary);
+  max-block-size: 26dvh;
+  overflow: auto;
+}
+
+.handoff details[open] > summary .icon {
+  transform: rotate(90deg);
+}
+
+.card-heading {
+  display: flex;
+  gap: var(--space-3);
+  align-items: center;
+}
+
+.card-heading > div {
+  display: grid;
+  gap: 0.125rem;
+  min-inline-size: 0;
+}
+
+/* A closed section must not paint a nested scroll area through the next row. */
+.chat details:not([open]) > :not(summary) {
+  display: none;
+}
+
+.run-result {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
+.run-history .plan-step-list {
+  max-block-size: none;
+  overflow: visible;
+  overscroll-behavior: auto;
+}
+
+.run-history .plan-card {
+  margin: 0;
+}
+
+/* ---------- The plan and its start panel ---------- */
+
+.card.start-panel {
+  border: 1px solid var(--soft-line);
+  box-shadow: none;
+  margin-block-start: var(--space-2);
+  background: var(--band);
+}
+
+.composer:has(.plan-card) {
+  /* The plan stays with the reply box. Leave room for the active question above it. */
+  background: var(--ground);
+  padding-block: var(--space-2);
+}
+
+.plan-card {
+  background: var(--surface);
+  padding: var(--space-1) var(--space-2);
+  border: 1px solid var(--soft-line);
+  border-radius: var(--radius-card);
+  margin-block-end: var(--space-1);
+  min-inline-size: 0;
+}
+
+.plan-card .plan-goal {
+  inline-size: 100%;
+  justify-content: space-between;
+  padding: var(--space-1) var(--space-2);
+  gap: var(--space-2);
+  text-align: start;
+  min-block-size: var(--target-min);
+  font-size: var(--text-secondary);
+  line-height: var(--leading-secondary);
+}
+
+.goal-text {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+
+.plan-goal .icon {
+  flex: none;
+}
+.goal-editor {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-2);
+  overflow-y: auto;
+  max-block-size: 50dvh;
+}
+.goal-editor label {
+  font-size: var(--text-small);
+  font-weight: 600;
+}
+.composer .goal-editor textarea {
+  inline-size: 100%;
+  min-block-size: 4.5rem;
+  padding: var(--space-2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-control);
+  background: var(--ground);
+}
+.composer .goal-editor textarea:focus-visible {
+  outline: var(--focus-width) solid var(--focus);
+}
+
+/* The preview, a request for control and the picker need a usable portion of short panels. */
+.composer .plan-tracker[data-phase="review"] {
+  --plan-list-space: min(24dvh, 13rem);
+}
+@media (max-height: 650px) {
+  .composer .plan-card .plan-tracker {
+    --plan-list-space: min(16dvh, 6rem);
+  }
+  .goal-text {
+    -webkit-line-clamp: 1;
+  }
+  .composer:has(.plan-card) {
+    max-block-size: 62dvh;
+    overflow-y: auto;
+  }
+}
+
+:is(.plan-card, .start-panel) .hint,
+.composer-hint {
+  font-size: var(--text-small);
+  line-height: var(--leading-small);
+}
+
+.start-block {
+  display: grid;
+  gap: var(--space-2);
+  min-inline-size: 0;
+}
+
+/* A label names a part: small, semibold, ink. The hint under it is regular and muted. */
+.start-panel :is(.start-label, .field > label) {
+  margin: 0;
+  padding: 0;
+  color: var(--ink);
+  font-size: var(--text-small);
+  line-height: var(--leading-small);
+  font-weight: 600;
+}
+
+.start-panel .segmented {
+  background: var(--ground);
+}
+
+.start-panel .segmented label {
+  padding-inline: var(--space-1);
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
+}
+
+/*
+ * A quiet button is the same step as the tray, a tint or a status ground, so on those it would
+ * differ by hue only, and in the dark not even that. There it is paper with the control edge.
+ */
+:is(.start-panel, .card:is(.attention, .calm), .feedback)
+  :is(button, a.button).secondary:not(:disabled, [aria-disabled="true"]) {
+  border-color: var(--line);
+  background: var(--surface);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  :is(.start-panel, .card:is(.attention, .calm), .feedback)
+    :is(button, a.button).secondary:not(:disabled, [aria-disabled="true"]):hover:not(:active) {
+    border-color: var(--line);
+    background: var(--surface-hover);
+  }
+}
+
+:is(.start-panel, .card:is(.attention, .calm), .feedback)
+  :is(button, a.button).secondary:not(:disabled, [aria-disabled="true"]):active {
+  border-color: var(--line);
+  background: var(--surface-pressed);
+}
+
+.start-panel .site-chip {
+  min-block-size: 1.75rem;
+  background: var(--surface);
+  font-size: var(--text-small);
+  line-height: var(--leading-small);
+  font-weight: 500;
+}
+
+/* The optional password: a quiet row at the end of the options, not a section of its own. */
+.password-row > summary {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-block-size: var(--target-min);
+  margin-inline: calc(var(--space-2) * -1);
+  padding-inline: var(--space-2);
+  border-radius: var(--radius-control);
+  color: var(--muted);
+  font-size: var(--text-small);
+  line-height: var(--leading-small);
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.password-row > summary .icon:last-child {
+  margin-inline-start: auto;
+  flex: none;
+  transition: transform var(--duration-settle) var(--ease-settle);
+}
+
+.password-row[open] > summary .icon:last-child {
+  transform: rotate(180deg);
+}
+
+.password-row > summary:active {
+  background: var(--surface-pressed);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .password-row > summary:hover:not(:active) {
+    background: var(--surface-hover);
+  }
+}
+
+.password-row[open] > summary {
+  margin-block-end: var(--space-2);
+}
+
+/* With more sites than password fields, each password picks its site: side by side when they fit. */
+.password-pick {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+  gap: var(--space-2) var(--space-3);
+}
+
+.password-row button.text-action {
+  justify-self: start;
+}
+
+/* A typed password, then what follows it: remember it, or go back to the saved one. */
+.password-entry {
+  display: grid;
+  gap: var(--space-2);
+}
+
+/* A saved password: the site and "Saved password", with Change and Remove beside them. */
+.saved-password {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-3);
+  min-inline-size: 0;
+}
+
+.saved-password p {
+  margin: 0;
+}
+
+.saved-password-state,
+.saved-password-host {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.saved-password-state {
+  color: var(--muted);
+  font-size: var(--text-small);
+  line-height: var(--leading-small);
+  font-weight: 500;
+}
+
+.saved-password-host {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.saved-password-account {
+  overflow-wrap: anywhere;
+}
+
+.saved-password-actions {
+  display: flex;
+  gap: var(--space-2);
+}
+
+/* Settings, Passwords: one row per site, divided by a soft line. */
+.saved-password-list {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.saved-password-list > li {
+  flex-wrap: nowrap;
+  padding-block: var(--space-3);
+}
+
+/* The site and where it is kept wrap; Remove stays on the right of every row. */
+.saved-password-list > li > div {
+  flex: 1;
+  min-inline-size: 0;
+}
+
+.saved-password-list > li > button {
+  flex: none;
+}
+
+.saved-password-list > li + li {
+  border-block-start: 1px solid var(--soft-line);
+}
+
+.tab-line {
+  display: flex;
+  gap: var(--space-3);
+  align-items: flex-start;
+  min-inline-size: 0;
+}
+
+.tab-line > .icon {
+  flex: none;
+  margin-block-start: 0.125rem;
+  color: var(--muted);
+}
+
+.tab-line > div {
+  display: grid;
+  min-inline-size: 0;
+}
+
+.tab-title {
+  display: -webkit-box;
+  overflow: hidden;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+/* Why Start waits, with the way out right under it: one main button, and a plain link for the other. */
+.tab-notice {
+  gap: var(--space-3);
+}
+
+.tab-notice > button.text-action {
+  justify-self: start;
+}
+
+/* The tab's title can be long: one line, cut with an ellipsis, whole in the tooltip. */
+.go-to-tab {
+  min-inline-size: 0;
+}
+
+.go-to-tab > .icon {
+  flex: none;
+}
+
+.go-to-tab > span {
+  min-inline-size: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.start-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+/* Side by side when both fit, else one under the other, each the full width. */
+.start-actions > button {
+  flex: 1 1 auto;
+}
+
+/* The example above the reply box that follows "Change the plan". */
+.composer-hint {
+  margin-block-end: var(--space-2);
+  padding-inline: var(--space-2);
+}
+
+/* A step that acts as the person: the same butter as the card that asks before such a step. */
+.behalf-tag {
+  display: inline-block;
+  margin-inline-start: var(--space-2);
+  padding: 0 var(--space-2);
+  border-radius: var(--radius-pill);
+  background: var(--tint-butter);
+  color: var(--ink);
+  /* The plan keeps three type sizes: the tag is small text, like the meta line. */
+  font-size: var(--text-small);
+  line-height: var(--leading-small);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+@media (forced-colors: active) {
+  .behalf-tag {
+    border: 1px solid CanvasText;
+  }
+}
+
+/* What the video's captions say during a step: under it, small and muted, named in words. */
+.step-caption {
+  display: block;
+  margin-block-start: var(--space-1);
+  color: var(--muted);
+  font-size: var(--text-small);
+  line-height: var(--leading-small);
+}
+
+.step-caption-label {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.earlier-plan {
+  padding: 0 var(--space-3);
+  border-radius: var(--radius-control);
+  background: var(--band);
+}
+
+.earlier-plan summary {
+  min-block-size: var(--target-min);
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+  cursor: pointer;
+  font-size: var(--text-secondary);
+  font-weight: 600;
+}
+
+.earlier-plan ol {
+  margin: 0 0 var(--space-3);
+  padding-inline-start: var(--space-6);
+  color: var(--muted);
+  font-size: var(--text-secondary);
+}
+
+/* "Before recording" and "In the video" over a folded plan's two lists. */
+.folded-part {
+  margin: 0 0 var(--space-1);
+  font-size: var(--text-small);
+  line-height: var(--leading-small);
+  font-weight: 600;
+}
+
+.action-summary {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+}
+
+.action-summary div {
+  display: grid;
+  gap: 0;
+}
+
+.action-summary dt {
+  color: var(--muted);
+  font-size: var(--text-meta);
+  line-height: var(--leading-meta);
+  font-weight: 600;
+}
+
+.action-summary dd {
+  margin: 0;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.quote {
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-small);
+  background: var(--surface);
+  white-space: pre-wrap;
+}
+
+/* A folded plan shows its arrow turning, so it reads as something that opens. */
+.earlier-plan summary .icon {
+  flex: none;
+  transition: transform var(--duration-settle) var(--ease-settle);
+}
+
+.earlier-plan[open] summary .icon {
+  transform: rotate(90deg);
+}
+
+details.disclosure > summary {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-block-size: var(--target-min);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+details.disclosure[open] > summary {
+  margin-block-end: var(--space-2);
+}
+
+details.disclosure > .stack {
+  padding-block-end: var(--space-2);
+}
+
+/* An error's code and exact cause, for a bug report. Long provider words scroll inside it. */
+.error-details > .stack {
+  gap: var(--space-2);
+}
+
+.error-details .quote {
+  display: block;
+  max-block-size: 12rem;
+  overflow-y: auto;
+}
+
+.error-details .copy-button {
+  justify-self: start;
+}
+
+/* Composer */
+
+/* The last row of a chat that is at least the panel's height: at the bottom with a short thread,
+   and stuck to the bottom while a long one scrolls under it. */
+.composer {
+  position: sticky;
+  inset-block-end: 0;
+  z-index: 3;
+  padding: var(--space-2) var(--gutter) var(--space-4);
+  background: linear-gradient(to bottom, transparent, var(--ground) var(--space-4));
+}
+
+/* Choosing the AI comes first: the box stays in the flow under the setup, so it never covers a
+   field or button. */
+.composer.in-flow {
+  position: static;
+  background: none;
+}
+
+/* Scrolling to a control, or focusing one, leaves it clear of the composer. */
+html:has(.composer) {
+  scroll-padding-block-end: var(--composer-space, 8rem);
+}
+
+.composer form {
+  display: grid;
+  /* A long model name gives way inside the chip; it never widens the panel. */
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-2) var(--space-2) var(--space-4);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+  box-shadow: var(--shadow-rest);
+}
+
+.composer form:focus-within {
+  outline: var(--focus-width) solid var(--focus);
+  outline-offset: var(--focus-gap);
+}
+
+.composer-row {
+  display: flex;
+  gap: var(--space-2);
+  align-items: flex-end;
+}
+
+.composer textarea {
+  flex: 1;
+  /* Grows from zero, so its default 20-column width never pushes the panel sideways. */
+  inline-size: 0;
+  min-block-size: 2.75rem;
+  /* A long pasted script scrolls inside the box and never takes over a short panel. */
+  max-block-size: min(12rem, 40dvh);
+  padding: var(--space-2) 0;
+  border: 0;
+  background: transparent;
+  resize: none;
+  field-sizing: content;
+}
+
+.composer textarea:focus-visible {
+  outline: none;
+}
+
+.send {
+  inline-size: var(--target-min);
+  padding: 0;
+  border-radius: 50%;
+  flex: none;
+}
+
+.composer-tools {
+  display: flex;
+  gap: var(--space-1) var(--space-2);
+  align-items: center;
+}
+
+.composer-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+  box-shadow: var(--shadow-rest);
+}
+
+.composer-bar > button {
+  flex: none;
+}
+
+.live-engine {
+  margin-block-start: var(--space-2);
+}
+
+.live-engine > .hint {
+  flex: none;
+}
+
+.composer-tools > button.ai-chip:not(.engine-chip) {
+  flex: none;
+  padding-inline: var(--space-2);
+  white-space: nowrap;
+}
+
+.ai-chip {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-pill);
+  font-size: var(--text-secondary);
+}
+
+/* A brand tile next to its name: brand color, white glyph, or a neutral letter. */
+.provider-mark {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  border-radius: calc(var(--radius-small) * 0.75);
+  color: #fff;
+  font-weight: 700;
+  line-height: 1;
+  overflow: hidden;
+}
+
+.provider-mark > svg {
+  display: block;
+  inline-size: 62%;
+  block-size: 62%;
+}
+
+/* A long model name gives way in a narrow panel. */
+.ai-chip-text {
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* The chip is the anchor. Its popover opens above it, over the thread, and never moves the box:
+   the area above the chip is its containing block, so a short panel scrolls it inside. */
+.engine-chip {
+  anchor-name: --engine-chip;
+  gap: var(--space-1);
+  padding-inline: var(--space-2);
+}
+
+.engine-chip > .icon {
+  flex: none;
+}
+
+/* Effort wraps out of view when it will not fit beside the model. */
+.engine-chip-summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: start;
+  column-gap: var(--space-1);
+  min-inline-size: 0;
+  block-size: 1lh;
+  overflow: hidden;
+  text-align: start;
+}
+
+.engine-chip-effort {
+  flex: none;
+  color: var(--muted);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.engine-popover {
+  position-anchor: --engine-chip;
+  position-area: block-start span-all;
+  align-self: end;
+  justify-self: start;
+  inset: calc(var(--header-height) + var(--space-2)) var(--gutter) var(--space-2);
+  inline-size: min(22rem, 100vw - 2 * var(--gutter));
+  max-block-size: calc(100% - var(--header-height) - var(--space-4));
+  margin: 0;
+  padding: var(--space-2);
+  border: 0;
+  border-radius: var(--radius-card);
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: var(--shadow-layer);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  transform-origin: left bottom;
+  transition:
+    opacity var(--duration-settle) var(--ease-settle),
+    scale var(--duration-settle) var(--ease-settle),
+    overlay var(--duration-settle) allow-discrete,
+    display var(--duration-settle) allow-discrete;
+}
+
+/* It grows out of the chip and leaves faster than it came. */
+.engine-popover:not(:popover-open) {
+  opacity: 0;
+  scale: 0.95;
+  transition-duration: var(--duration-press);
+}
+
+@starting-style {
+  .engine-popover:popover-open {
+    opacity: 0;
+    scale: 0.95;
+  }
+}
+
+.engine-head {
+  display: flex;
+  column-gap: var(--space-2);
+  align-items: center;
+  justify-content: space-between;
+  padding-inline-start: var(--space-2);
+  overflow-wrap: anywhere;
+}
+
+.engine-current {
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+  min-inline-size: 0;
+}
+
+.engine-head > .engine-tiles {
+  flex: 1;
+  min-inline-size: 0;
+}
+
+.button.engine-add {
+  flex: none;
+  inline-size: var(--target-min);
+  justify-content: center;
+  padding-inline: 0;
+}
+
+/* Two AIs ready: Enarro AI and your own. The pressed one has a fill and a ring, like the theme
+   choice, so it never relies on color alone. */
+/* Enarro AI and each ready AI of your own, in even rows: two or four tiles as pairs, else threes. */
+.engine-tiles {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-1);
+}
+
+.engine-tiles:has(> :nth-child(2):last-child),
+.engine-tiles:has(> :nth-child(4):last-child) {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+button.engine-tile {
+  display: flex;
+  gap: var(--space-1);
+  align-items: center;
+  justify-content: center;
+  min-inline-size: 0;
+  padding: var(--space-1) var(--space-2);
+  border-color: transparent;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--muted);
+  font-size: var(--text-secondary);
+  font-weight: 500;
+}
+
+button.engine-tile > .provider-mark,
+button.engine-tile > img {
+  flex: none;
+}
+
+button.engine-tile[aria-pressed="true"] {
+  border-color: var(--line);
+  background: var(--quiet);
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.engine-data {
+  padding: var(--space-1) var(--space-2) var(--space-2);
+  font-size: var(--text-small);
+  line-height: var(--leading-small);
+}
+
+.engine-section {
+  display: grid;
+  gap: var(--space-1);
+  padding-block: var(--space-2);
+  border-block-start: 1px solid var(--soft-line);
+}
+
+.engine-section > .hint {
+  padding-inline: var(--space-2);
+  font-size: var(--text-small);
+  line-height: var(--leading-small);
+  overflow-wrap: anywhere;
+}
+
+.engine-label {
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+  justify-content: space-between;
+  padding-inline-start: var(--space-2);
+  font-size: var(--text-small);
+  font-weight: 600;
+}
+
+.engine-label button[aria-disabled="true"] {
+  color: var(--muted);
+  cursor: progress;
+}
+
+.engine-find {
+  font-size: var(--text-secondary);
+}
+
+/* The full catalog scrolls in its own band, below the search field. */
+.model-list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  max-block-size: min(16.5rem, 35dvh);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.model-option {
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+  min-block-size: var(--target-min);
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-small);
+  font-size: var(--text-secondary);
+  cursor: pointer;
+}
+
+.model-option:focus-visible {
+  outline-offset: calc(var(--focus-width) * -1);
+}
+
+.model-option .icon {
+  flex: none;
+  visibility: hidden;
+}
+
+.model-option[aria-selected="true"] {
+  font-weight: 600;
+}
+
+.model-option[aria-selected="true"] .icon {
+  visibility: visible;
+}
+
+.model-list[aria-busy="true"] .model-option {
+  cursor: progress;
+}
+
+.model-name {
+  min-inline-size: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.model-tag {
+  flex: none;
+  margin-inline-start: auto;
+  color: var(--muted);
+  font-size: var(--text-small);
+  font-weight: 500;
+}
+
+.engine-typed {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.engine-typed input {
+  flex: 1;
+  min-inline-size: 0;
+  font-size: var(--text-secondary);
+}
+
+.engine-usage {
+  display: grid;
+  gap: var(--space-2);
+  padding-inline: var(--space-2);
+  font-size: var(--text-small);
+  line-height: var(--leading-small);
+  overflow-wrap: anywhere;
+}
+
+.engine-usage dl {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+}
+
+.engine-usage-window {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: var(--space-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.engine-usage-window > dd {
+  margin: 0;
+}
+
+.engine-usage-window > .hint {
+  grid-column: 1 / -1;
+}
+
+.engine-model-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.engine-model-controls {
+  min-inline-size: 0;
+}
+
+.engine-model-head .engine-label {
+  justify-content: flex-start;
+  min-inline-size: 0;
+}
+
+.engine-effort {
+  display: grid;
+  gap: var(--space-1);
+  min-inline-size: 0;
+}
+
+.engine-effort label {
+  font-size: var(--text-small);
+  font-weight: 600;
+}
+
+.engine-effort select {
+  font-size: var(--text-secondary);
+}
+
+button.engine-model-more {
+  justify-self: start;
+}
+
+.engine-problem {
+  padding: 0 var(--space-2) var(--space-2);
+}
+
+.model-option:active,
+button.engine-tile[aria-pressed="false"]:active {
+  background: var(--surface-pressed);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .model-option:hover:not(:active),
+  button.engine-tile[aria-pressed="false"]:hover:not(:active) {
+    background: var(--surface-hover);
+    color: var(--ink);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .engine-popover,
+  .engine-popover:not(:popover-open) {
+    scale: none;
+  }
+}
+
+/* ---------- AI setup ---------- */
+
+.ai-choices {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.ai-choice {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--space-1) var(--space-3);
+  align-items: center;
+  padding: var(--space-3);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+  box-shadow: var(--shadow-rest);
+  cursor: pointer;
+}
+
+.ai-choice input {
+  grid-row: span 2;
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+}
+
+.ai-choice strong {
+  font-size: var(--text-body);
+}
+
+.ai-choice-title {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-2);
+  align-items: center;
+}
+
+.ai-choice-title > .provider-mark,
+.ai-choice-title > img {
+  flex: none;
+}
+
+.ai-choice .tag {
+  padding-inline: var(--space-2);
+  border-radius: var(--radius-pill);
+  background: var(--tint-stone);
+  color: var(--ink);
+  font-size: var(--text-meta);
+  line-height: var(--leading-meta);
+  font-weight: 600;
+}
+
+/* The card is a label, which is bold; the hint under its title reads at body weight. */
+.ai-choice .hint {
+  grid-column: 2;
+  font-weight: 400;
+}
+
+.ai-choice:has(input:checked) {
+  outline: 2px solid var(--primary);
+}
+
+/* Inside a card or settings section the choices sit flat: never a card inside a card. */
+:is(.card, .settings-section) .ai-choice {
+  background: var(--band);
+  box-shadow: none;
+}
+
+/* The sample's player and the line that names what it says stay inside a 320 px panel. */
+.voice-sample {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.voice-sample audio {
+  inline-size: 100%;
+}
+
+.connection-summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* A long account email breaks inside a 320 px panel instead of overflowing. */
+.sign-in-code {
+  display: grid;
+  gap: var(--space-2);
+  justify-items: start;
+}
+
+.sign-in-code code {
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-small);
+  background: var(--surface);
+  font-family: var(--font-mono);
+  font-size: var(--text-section);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  user-select: all;
+}
+
+.signed-in-as {
+  overflow-wrap: anywhere;
+}
+
+/* ---------- Settings ---------- */
+
+.settings-list {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-radius: var(--radius-card);
+  background: var(--surface);
+  box-shadow: var(--shadow-rest);
+  overflow: hidden;
+}
+
+.settings-list li + li {
+  border-block-start: 1px solid var(--soft-line);
+}
+
+.settings-list a {
+  display: flex;
+  gap: var(--space-3);
+  align-items: center;
+  min-block-size: 4rem;
+  padding: var(--space-2) var(--space-4);
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.settings-list a > span:not(.dot-icon) {
+  flex: 1;
+  display: grid;
+}
+
+.settings-list a small {
+  color: var(--muted);
+  font-weight: 400;
+  font-size: var(--text-secondary);
+}
+
+.settings-layout {
+  display: grid;
+  gap: var(--space-6);
+}
+
+/* Side by side only when both fit; a phone-width full page stacks the menu above the section. */
+@media (min-width: 48rem) {
+  .library-app .settings-layout {
+    grid-template-columns: 14rem minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .library-app .settings-nav {
+    position: sticky;
+    inset-block-start: calc(var(--header-height) + var(--space-6));
+  }
+}
+
+.settings-nav {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.settings-nav a {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-block-size: var(--target-min);
+  padding-inline: var(--space-3);
+  border-radius: var(--radius-control);
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.settings-nav a[aria-current] {
+  background: var(--quiet);
+}
+
+.settings-section {
+  display: grid;
+  gap: var(--space-4);
+  padding: var(--space-5);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+  box-shadow: var(--shadow-rest);
+}
+
+.settings-section > h2 {
+  font-size: var(--text-section);
+}
+
+/* ---------- Recordings ---------- */
+
+.filter-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+}
+
+.recording-list {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.recording-language-choice {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.delete-recording {
+  justify-self: start;
+}
+
+.empty {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-3);
+  padding: var(--space-8) var(--space-4);
+  border-radius: var(--radius-panel);
+  background: var(--band);
+  text-align: center;
+}
+
+.empty p {
+  max-inline-size: 36ch;
+  color: var(--muted);
+}
+
+.frame {
+  position: relative;
+  display: grid;
+  place-items: center;
+  inline-size: 5rem;
+  block-size: 3.5rem;
+  color: var(--record-fill);
+}
+
+.frame::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 3px solid var(--ink);
+  border-radius: 0.6rem;
+  mask:
+    linear-gradient(#000 0 0) top left / 1.25rem 1.25rem no-repeat,
+    linear-gradient(#000 0 0) top right / 1.25rem 1.25rem no-repeat,
+    linear-gradient(#000 0 0) bottom left / 1.25rem 1.25rem no-repeat,
+    linear-gradient(#000 0 0) bottom right / 1.25rem 1.25rem no-repeat;
+}
+
+.frame i {
+  inline-size: 0.875rem;
+  block-size: 0.875rem;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+/* ---------- Manual recording ---------- */
+
+.source-options {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.source-option {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--space-1) var(--space-3);
+  align-items: center;
+  justify-content: start;
+  inline-size: 100%;
+  min-block-size: 4.5rem;
+  padding: var(--space-3) var(--space-4);
+  border: 0;
+  border-radius: var(--radius-card);
+  background: var(--surface);
+  box-shadow: var(--shadow-rest);
+  color: var(--ink);
+  text-align: start;
+}
+
+.source-option .dot-icon {
+  grid-row: span 2;
+}
+
+.source-option strong {
+  font-size: var(--text-body);
+}
+
+.source-option span:last-child {
+  color: var(--muted);
+  font-size: var(--text-secondary);
+  font-weight: 400;
+}
+
+.source-option:not(:disabled):active {
+  border-color: transparent;
+  background: var(--surface-pressed);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .source-option:not(:disabled):hover:not(:active) {
+    border-color: transparent;
+    background: var(--surface-hover);
+  }
+}
+
+/* ---------- Narration and language settings ---------- */
+
+.narration-export-notice,
+.regional-settings {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.language-control {
+  display: grid;
+  gap: var(--space-2);
+}
+
+progress {
+  inline-size: 100%;
+  block-size: 0.5rem;
+  accent-color: var(--primary);
+}
+
+/* ---------- Capture page ---------- */
+
+.capture-page main,
+.capture-card {
+  display: grid;
+  gap: var(--space-5);
+  inline-size: min(100% - 2 * var(--gutter), 34rem);
+  margin: var(--space-12) auto;
+  padding: var(--space-6);
+  border-radius: var(--radius-panel);
+  background: var(--surface);
+  box-shadow: var(--shadow-rest);
+}
+
+.capture-strip,
+.display-status {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* ---------- Motion ---------- */
+
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: translateY(0.5rem);
+  }
+}
+
+@keyframes thinking {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .message,
+  .card {
+    animation: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .state-mark,
+  .frame i,
+  .thinking i {
+    background: CanvasText;
+  }
+
+  .state.standby .state-mark {
+    border-color: CanvasText;
+    background: transparent;
+  }
+
+  .segmented label {
+    border-color: ButtonText;
+  }
+
+  /* Shadows and fills are dropped here, so the chosen option swaps to the highlight colors. */
+  .segmented label:has(input:checked),
+  button.engine-tile[aria-pressed="true"],
+  .model-option[aria-selected="true"] {
+    border-color: Highlight;
+    background: Highlight;
+    color: HighlightText;
+    forced-color-adjust: none;
+  }
+
+  .card,
+  .bubble,
+  .composer form,
+  .recording-row,
+  .settings-list,
+  .settings-section,
+  .suggestion,
+  .engine-popover,
+  .feedback,
+  .source-option {
+    border: 1px solid CanvasText;
+  }
+}
+
+/* 200% zoom in the narrowest side panel leaves 160 px: everything still fits without sideways scroll. */
+@media (max-width: 15rem) {
+  .app-header {
+    padding-inline: var(--space-2);
+  }
+
+  /* A long host name breaks onto a second line instead of widening the chip. */
+  .site-chip span {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .source-option {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .segmented.stacked {
+    grid-auto-flow: row;
+  }
+
+  .segmented.stacked label {
+    flex-direction: row;
+  }
+
+  .source-option .dot-icon {
+    grid-row: auto;
+  }
+
+  .suggestion {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (min-width: 40rem) {
+  :root {
+    --gutter: var(--space-6);
+  }
+}
+
+.plan-review {
+  padding-block-start: var(--space-3);
+  border-block-start: 1px solid var(--soft-line);
+}

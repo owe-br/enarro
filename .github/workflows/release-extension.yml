@@ -1,0 +1,119 @@
+name: Release Chrome extension and MCP
+
+# Tagging a commit `ext-v<version>` starts this workflow, which verifies the tag matches
+# apps/extension/package.json, apps/mcp/package.json, apps/mcp/server.json and plugin manifests,
+# packs the extension zip and standalone MCP bundle, attaches both to the GitHub Release,
+# publishes `enarro-mcp` to npm and updates the MCP Registry when configured.
+# CI and the deploys run only on main, so this tag deploys no web/API service.
+on:
+  push:
+    tags:
+      - "ext-v*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ${{ vars.CI_RUNNER || 'ubuntu-24.04' }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version-file: package.json
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+          registry-url: https://registry.npmjs.org
+      - uses: actions/cache@v6
+        with:
+          path: ~/.bun/install/cache
+          key: bun-${{ runner.os }}-${{ hashFiles('bun.lock') }}
+          restore-keys: bun-${{ runner.os }}-
+      - run: bun install --frozen-lockfile
+      # A tag made by hand could name one version and point at another. The zip, daemon bundle,
+      # npm package, MCP Registry entry and plugin launchers must all agree before releasing.
+      - name: Check that tag and release manifests agree
+        run: |
+          set -euo pipefail
+          version=$(jq -r .version apps/extension/package.json)
+          if [ "$GITHUB_REF_NAME" != "ext-v$version" ]; then
+            echo "Tag $GITHUB_REF_NAME and apps/extension/package.json $version must agree."
+            exit 1
+          fi
+          for file in apps/mcp/package.json apps/mcp/server.json plugin/.claude-plugin/plugin.json plugin/plugin.json; do
+            actual=$(jq -r .version "$file")
+            if [ "$actual" != "$version" ]; then
+              echo "$file has version $actual, expected $version."
+              exit 1
+            fi
+          done
+          pkg_version=$(jq -r '.packages[0].version' apps/mcp/server.json)
+          if [ "$pkg_version" != "$version" ]; then
+            echo "apps/mcp/server.json packages[0].version is $pkg_version, expected $version."
+            exit 1
+          fi
+          for file in plugin/.mcp.json plugin/mcp.json; do
+            actual=$(jq -r '.mcpServers.enarro.args[0]' "$file")
+            if [ "$actual" != "enarro-mcp@$version" ]; then
+              echo "$file pins $actual, expected enarro-mcp@$version."
+              exit 1
+            fi
+          done
+          echo "VERSION=$version" >> "$GITHUB_ENV"
+      - run: bun run ext:pack
+      - run: bun run bridge:bundle
+      - name: Attach artifacts to the GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          name: Chrome extension and MCP ${{ env.VERSION }}
+          files: |
+            apps/extension/dist/enarro-${{ env.VERSION }}-chrome.zip
+            dist/enarro-${{ env.VERSION }}-mcp.js
+          # Notes from commits would list the whole monorepo since the last tag.
+          body: |
+            - Chrome extension: upload `enarro-${{ env.VERSION }}-chrome.zip` in the Chrome Web Store dashboard under Package -> Upload new package. Before submitting, run `bun run proof:browser` and check `docs/store-listing.md`.
+            - MCP server: `enarro-${{ env.VERSION }}-mcp.js` (also published to npm as `enarro-mcp@${{ env.VERSION }}`).
+      # Publish `enarro-mcp` after the release assets so a refused publish never holds them back.
+      # Skip cleanly if this exact version is already live on npm (for example, published locally
+      # or on a workflow retry).
+      - name: Publish enarro-mcp to npm
+        working-directory: apps/mcp
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: |
+          set -euo pipefail
+          if curl -fsS -o /dev/null "https://registry.npmjs.org/enarro-mcp/${VERSION}"; then
+            echo "enarro-mcp@${VERSION} is already published on npm."
+            exit 0
+          fi
+          if [ -z "${NODE_AUTH_TOKEN:-}" ]; then
+            echo "::error::NPM_TOKEN secret is not set and enarro-mcp@${VERSION} is not on npm yet."
+            exit 1
+          fi
+          npm publish --access public
+      # Publish `apps/mcp/server.json` to the MCP Registry once `enarro.app` has its DNS TXT key
+      # and `MCP_REGISTRY_KEY` is stored in repository secrets.
+      - name: Publish MCP Registry entry
+        env:
+          MCP_REGISTRY_KEY: ${{ secrets.MCP_REGISTRY_KEY }}
+          MCP_PUBLISHER: https://github.com/modelcontextprotocol/registry/releases/download/v1.8.1
+        run: |
+          set -euo pipefail
+          if [ -z "${MCP_REGISTRY_KEY:-}" ]; then
+            echo "MCP_REGISTRY_KEY is not set; skipping MCP Registry publish."
+            exit 0
+          fi
+          for try in $(seq 1 30); do
+            curl -fsS -o /dev/null "https://registry.npmjs.org/enarro-mcp/${VERSION}" && break
+            if [ "$try" = 30 ]; then
+              echo "::error::npm never served enarro-mcp@${VERSION}"
+              exit 1
+            fi
+            sleep 10
+          done
+          arch=$(uname -m | sed 's/x86_64/amd64/; s/aarch64/arm64/')
+          curl -fsSL "$MCP_PUBLISHER/mcp-publisher_linux_$arch.tar.gz" | tar xz mcp-publisher
+          ./mcp-publisher login dns --domain enarro.app --private-key "$MCP_REGISTRY_KEY"
+          ./mcp-publisher publish apps/mcp/server.json

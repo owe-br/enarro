@@ -1,0 +1,11 @@
+{
+  "extName": {
+    "message": "Enarro"
+  },
+  "extDescription": {
+    "message": "Di qué debe mostrar el vídeo. Enarro planea los pasos con tu IA, usa tu navegador con tu permiso y lo graba todo."
+  },
+  "actionTitle": {
+    "message": "Abrir Enarro"
+  }
+}

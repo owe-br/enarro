@@ -1,0 +1,366 @@
+/* Language and MCP settings. Shared tokens only. */
+
+.mcp-panel {
+  display: grid;
+  gap: var(--space-4);
+}
+
+/* A divider between the parts of one settings section, never a card inside a card. */
+.section-part {
+  padding-block-start: var(--space-5);
+  border-block-start: 1px solid var(--soft-line);
+}
+
+.stack-tight {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.status-line {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-weight: 600;
+}
+
+.status-line .icon {
+  flex: none;
+}
+
+.status-line.ok {
+  color: var(--success);
+}
+
+.status-line.problem {
+  color: var(--error);
+}
+
+.status-line.muted {
+  font-weight: 400;
+}
+
+.status-line output {
+  font: inherit;
+}
+
+.field-error {
+  display: flex;
+  gap: var(--space-1);
+  align-items: flex-start;
+  color: var(--error);
+  font-size: var(--text-secondary);
+  line-height: var(--leading-secondary);
+  font-weight: 600;
+}
+
+.field-error .icon {
+  flex: none;
+  margin-block-start: 0.125rem;
+}
+
+:is(.regional-settings, .mcp-panel) :is(input, select, textarea)[aria-invalid="true"] {
+  border-color: var(--error);
+}
+
+.mcp-panel details.disclosure > summary > .icon:first-child {
+  transition: transform var(--duration-press) var(--ease-settle);
+}
+
+.mcp-panel details.disclosure[open] > summary > .icon:first-child {
+  transform: rotate(90deg);
+}
+
+/* ---------- MCP ---------- */
+
+.request-row .quote {
+  background: var(--band);
+  font-size: var(--text-secondary);
+  overflow-wrap: anywhere;
+}
+
+.mcp-toggle-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--space-4);
+  align-items: start;
+}
+
+.mcp-toggle-label {
+  font-weight: 600;
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
+  cursor: pointer;
+}
+
+.switch {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-inline-size: var(--target-min);
+  min-block-size: var(--target-min);
+  cursor: pointer;
+  flex: none;
+}
+
+.switch input {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.switch-track {
+  position: relative;
+  inline-size: 2.75rem;
+  block-size: 1.625rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--line);
+  background: var(--band);
+  transition:
+    background var(--duration-settle) var(--ease-settle),
+    border-color var(--duration-settle) var(--ease-settle);
+}
+
+.switch-track::after {
+  content: "";
+  position: absolute;
+  inset-block-start: 0.1875rem;
+  inset-inline-start: 0.1875rem;
+  inline-size: 1.125rem;
+  block-size: 1.125rem;
+  border-radius: var(--radius-pill);
+  background: var(--ink);
+  transition:
+    transform var(--duration-settle) var(--ease-settle),
+    background var(--duration-settle) var(--ease-settle);
+}
+
+.switch input:checked + .switch-track {
+  border-color: var(--primary);
+  background: var(--primary);
+}
+
+.switch input:checked + .switch-track::after {
+  transform: translateX(1.125rem);
+  background: var(--primary-ink);
+}
+
+.switch input:focus-visible + .switch-track {
+  outline: var(--focus-width) solid var(--focus);
+  outline-offset: var(--focus-gap);
+}
+
+.switch input:disabled,
+.switch input:disabled + .switch-track {
+  cursor: not-allowed;
+}
+
+.switch input:disabled + .switch-track {
+  opacity: 0.55;
+}
+
+.mcp-enabled-body {
+  animation: arrive var(--duration-arrive) var(--ease-settle);
+}
+
+.mcp-panel .mcp-status {
+  align-items: flex-start;
+  font-size: var(--text-secondary);
+  line-height: var(--leading-secondary);
+}
+
+.mcp-panel .mcp-status .icon {
+  margin-block-start: 0.125rem;
+}
+
+.mcp-panel .mcp-status.waiting {
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.mcp-command-note {
+  margin-block-start: var(--space-2);
+}
+
+/* Four app names don't fit a 320 px panel side by side, so they wrap into pairs. */
+.mcp-setup .segmented {
+  grid-auto-flow: row;
+  grid-template-columns: repeat(auto-fit, minmax(7rem, 1fr));
+}
+
+.mcp-panel .command-block {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--space-2);
+  align-items: center;
+  padding: var(--space-2) var(--space-2) var(--space-2) var(--space-3);
+  border-radius: var(--radius-control);
+  background: var(--band);
+}
+
+.mcp-panel .command-block code {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  line-height: 1.45;
+  padding-block: var(--space-1);
+}
+
+.mcp-panel .command-block button.copy-button {
+  background: var(--surface);
+  border-color: var(--line);
+  border-radius: var(--radius-small);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .mcp-panel .command-block button.copy-button:not(:disabled):hover {
+    background: var(--surface-hover);
+    border-color: var(--line);
+  }
+}
+
+.mcp-panel .command-block button.copy-button:not(:disabled):active {
+  background: var(--surface-pressed);
+  border-color: var(--line);
+}
+
+.mcp-panel .mcp-advanced {
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-control);
+  background: var(--band);
+}
+
+.mcp-panel .mcp-advanced > summary {
+  font-size: var(--text-secondary);
+}
+
+.mcp-panel .mcp-advanced .command-block {
+  background: var(--surface);
+  border: 1px solid var(--soft-line);
+}
+
+.mcp-panel .mcp-advanced .command-block button.copy-button {
+  background: var(--quiet);
+  border-color: transparent;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .mcp-panel .mcp-advanced .command-block button.copy-button:not(:disabled):hover {
+    background: var(--quiet-hover);
+    border-color: transparent;
+  }
+}
+
+.mcp-panel .mcp-advanced .command-block button.copy-button:not(:disabled):active {
+  background: var(--quiet-pressed);
+  border-color: transparent;
+}
+
+.mcp-panel .mcp-port-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  align-items: center;
+}
+
+.mcp-panel .mcp-port-row input {
+  inline-size: 8.5rem;
+  max-inline-size: 100%;
+  font-variant-numeric: tabular-nums;
+}
+
+.field-label {
+  font-weight: 600;
+  font-size: var(--text-secondary);
+}
+
+.request-list {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.request-row {
+  display: grid;
+  gap: var(--space-3);
+  padding-block: var(--space-4);
+  min-inline-size: 0;
+}
+
+.request-row + .request-row {
+  border-block-start: 1px solid var(--soft-line);
+}
+
+.request-row:first-child {
+  padding-block-start: 0;
+}
+
+.request-goal {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.request-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-3);
+  align-items: center;
+  font-size: var(--text-secondary);
+}
+
+.request-meta .site-chip {
+  min-inline-size: 0;
+}
+
+.export-consent {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-control);
+  background: var(--tint-butter);
+}
+
+@media (max-width: 15rem) {
+  .command-block {
+    grid-template-columns: minmax(0, 1fr);
+    padding: var(--space-2);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mcp-panel details.disclosure > summary > .icon:first-child,
+  .switch-track,
+  .switch-track::after {
+    transition: none;
+  }
+
+  .mcp-enabled-body {
+    animation: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .switch-track,
+  .command-block,
+  .mcp-advanced {
+    border: 1px solid CanvasText;
+  }
+
+  .switch-track::after {
+    background: CanvasText;
+  }
+
+  .switch input:checked + .switch-track {
+    background: Highlight;
+    border-color: Highlight;
+    forced-color-adjust: none;
+  }
+
+  .switch input:checked + .switch-track::after {
+    background: HighlightText;
+  }
+}

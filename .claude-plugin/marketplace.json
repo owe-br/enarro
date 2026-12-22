@@ -1,0 +1,17 @@
+{
+  "name": "enarro",
+  "owner": {
+    "name": "Gustavo Salomé",
+    "email": "contato@openwings.com.br",
+    "url": "https://enarro.app"
+  },
+  "description": "The Enarro plugin: lets Claude Code, Codex and other MCP clients request real browser recordings from the Enarro Chrome extension.",
+  "plugins": [
+    {
+      "name": "enarro",
+      "source": "./plugin",
+      "description": "Ask the Enarro Chrome extension to plan and record real browser videos, then save approved recordings locally.",
+      "category": "productivity"
+    }
+  ]
+}

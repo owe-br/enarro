@@ -1,0 +1,50 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "app.enarro/enarro",
+  "title": "Enarro",
+  "description": "Ask the Enarro Chrome extension to record real browser videos, then save the ones you approve.",
+  "version": "0.3.35",
+  "websiteUrl": "https://enarro.app",
+  "repository": {
+    "url": "https://github.com/owe-br/enarro",
+    "source": "github",
+    "subfolder": "apps/mcp"
+  },
+  "icons": [
+    {
+      "src": "https://enarro.app/assets/web-app-manifest-512x512.png",
+      "mimeType": "image/png",
+      "sizes": ["512x512"]
+    },
+    {
+      "src": "https://enarro.app/favicon.svg",
+      "mimeType": "image/svg+xml",
+      "sizes": ["any"]
+    }
+  ],
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "enarro-mcp",
+      "version": "0.3.35",
+      "runtimeHint": "bunx",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "ENARRO_MCP_PORT",
+          "description": "The localhost port the Enarro extension connects to. Must match Settings -> MCP.",
+          "isRequired": false,
+          "default": "43129"
+        },
+        {
+          "name": "ENARRO_EXTENSION_ID",
+          "description": "Only needed if you built the Enarro extension yourself with a custom 32-letter ID.",
+          "isRequired": false,
+          "default": "eaacffipoingejpojffdiifkkgffbaib"
+        }
+      ]
+    }
+  ]
+}

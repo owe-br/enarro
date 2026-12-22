@@ -1,0 +1,44 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "enarro",
+  "version": "0.3.35",
+  "description": "Ask the Enarro Chrome extension to plan and record real browser videos, then save the recordings locally.",
+  "author": {
+    "name": "Gustavo Salomé",
+    "email": "contato@openwings.com.br",
+    "url": "https://enarro.app"
+  },
+  "homepage": "https://enarro.app",
+  "repository": "https://github.com/owe-br/plugins",
+  "license": "MIT",
+  "keywords": ["browser", "chrome", "video", "recording", "demo", "enarro"],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Enarro",
+        "shortDescription": "Record real browser videos",
+        "longDescription": "Enarro records real product demos, tutorials and app-review videos inside your own Chrome. Ask for a video in plain language, or hand over the steps. Enarro opens the site, drives the browser with the AI you chose in Enarro and records it, with no click for ordinary plans when you let AI apps record without asking. Plans with setup, actions on your behalf or a pop-up wait for approval first; you can watch, take over or stop at any moment. Then save the MP4 or WebM locally. With that switch off, each request waits in Enarro's chat for you. Needs the Enarro Chrome extension and bun on the same computer.",
+        "developerName": "Gustavo Salomé",
+        "category": "Productivity",
+        "capabilities": [
+          "Check Enarro bridge health and saved AI readiness",
+          "Ask Enarro for a video, with your own steps if you have them",
+          "Follow the recording step by step until it is complete",
+          "Save the finished MP4 or WebM video locally"
+        ],
+        "websiteURL": "https://enarro.app",
+        "privacyPolicyURL": "https://enarro.app/privacy",
+        "termsOfServiceURL": "https://enarro.app/terms",
+        "defaultPrompt": [
+          "Use Enarro to record a short tour of our settings page.",
+          "Ask Enarro to record how to invite a teammate, step by step.",
+          "Is Enarro connected?"
+        ],
+        "brandColor": "#232326",
+        "brandColorDark": "#ededee",
+        "composerIcon": "./assets/logo.png",
+        "logo": "./assets/logo.png"
+      }
+    }
+  }
+}

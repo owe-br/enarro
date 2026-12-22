@@ -1,0 +1,568 @@
+{
+  "common": {
+    "language": "Idioma",
+    "theme": "Tema",
+    "themes": {
+      "light": "Claro",
+      "dark": "Oscuro",
+      "system": "Sistema"
+    },
+    "skip": "Ir al contenido",
+    "home": "Inicio",
+    "navLabel": "Principal",
+    "privacy": "Privacidad",
+    "terms": "Términos",
+    "help": "Ayuda",
+    "addToChrome": "Añadir a Chrome",
+    "back": "Volver al inicio",
+    "contents": "En esta página",
+    "footer": {
+      "label": "Sitio",
+      "tagline": "Describe el vídeo. Enarro lo graba en tu navegador.",
+      "legal": "Legal",
+      "operator": "Enarro está operado por OPENWINGS AUTOMACAO COMERCIAL LTDA., en Curitiba, Brasil.",
+      "source": "Código fuente",
+      "videos": "Revisiones de apps"
+    }
+  },
+  "home": {
+    "title": "Enarro | Tú describes el vídeo. Enarro lo graba.",
+    "description": "Dile a Enarro qué debe mostrar el vídeo. Planea los pasos, usa tu navegador y graba. Gratis, de código abierto y sin necesidad de cuenta. Para demos, vídeos de ayuda y revisiones de apps.",
+    "nav": {
+      "how": "Cómo funciona",
+      "jobs": "Para quién es",
+      "ai": "IA",
+      "faq": "Preguntas"
+    },
+    "heading": "Tú describes el vídeo. Enarro lo graba.",
+    "intro": "Dile a Enarro qué mostrar de tu app. Planea los pasos, usa tu navegador y graba la pestaña. Apruebas el plan una sola vez. Es gratis y no necesitas cuenta.",
+    "availability": "Funciona en Chrome para ordenador y en otros navegadores Chromium.",
+    "film": {
+      "label": "Ejemplo. Fennel es una app inventada. Los punteros y las etiquetas muestran quién actúa. La reproducción está acelerada.",
+      "play": "Reproducir",
+      "pause": "Pausar",
+      "again": "Ver otra vez",
+      "position": "Línea de tiempo del ejemplo",
+      "valueText": "Capítulo {n} de {count}: {title}",
+      "chapters": [
+        {
+          "title": "Describe",
+          "body": "Escribe lo que debe mostrar el vídeo, con tus palabras."
+        },
+        {
+          "title": "Responde",
+          "body": "Si algo no está claro, Enarro te hace una pregunta corta."
+        },
+        {
+          "title": "Revisa el plan",
+          "body": "Enumera los pasos y los sitios que abrirá. Responde para cambiar lo que quieras. Apruébalo una vez y empieza la grabación."
+        },
+        {
+          "title": "Mira cómo graba",
+          "body": "Enarro usa tu navegador y graba la pestaña. Puedes tomar el control o detenerlo cuando quieras."
+        },
+        {
+          "title": "Toma el control",
+          "body": "Un paso que te reservas, como iniciar sesión, lo haces tú. La grabación sigue."
+        },
+        {
+          "title": "Descarga el vídeo",
+          "body": "Cuando el agente termina, la grabación se detiene. Recibes un vídeo sin sonido, subtítulos (.vtt) y una guía escrita (.md), todo a partir de los mismos pasos."
+        }
+      ],
+      "panel": {
+        "heading": "¿Qué debe mostrar el vídeo?",
+        "recordWithoutAi": "Grabar sin IA",
+        "placeholder": "Describe el vídeo. ¿Quién lo verá y qué debe aprender?",
+        "changesPlaceholder": "¿Qué debe cambiar en el plan?",
+        "model": "Sonnet 5.5 · Medio",
+        "newRecording": "Nueva grabación",
+        "prompt": "Haz un vídeo de ayuda que muestre cómo conectar un calendario en Fennel.",
+        "question": "¿Grabo solo esta pestaña o toda la pantalla? Solo la grabación de pantalla muestra la barra de direcciones.",
+        "thisTab": "Esta pestaña",
+        "screenOrWindow": "Pantalla o ventana",
+        "hint": "Elige una o escribe tu respuesta",
+        "planTitle": "Conectar calendario en Fennel",
+        "planMeta": "2 pasos, en español",
+        "planStepsV1": ["Haz clic en “Conectar”", "Entra en Fennel ID"],
+        "planSteps": ["Haz clic en “Conectar”", "Entras en Fennel ID"],
+        "sites": "Sitios que puede abrir",
+        "whatToRecord": "Qué grabar",
+        "start": "Aprobar el plan y grabar",
+        "promise": "Aprueba el plan una vez. Enarro hará todos los pasos.",
+        "reply": "Yo inicio la sesión.",
+        "earlierPlan": "Plan anterior: {title}",
+        "recording": "Grabando",
+        "takeOver": "Tomar el control",
+        "stop": "Detener",
+        "giveBack": "Devolver el control",
+        "planSummary": "Plan: {title}",
+        "progress": "Paso {current} de {total}",
+        "stepAt": "Paso {current}",
+        "choosing": "Eligiendo el siguiente paso",
+        "clicking": "Haciendo clic en {control}",
+        "clicked": "Hizo clic en {control}",
+        "inControl": "Tienes el control",
+        "takeoverHelp": "El vídeo sigue grabándose. Termina el paso o cuéntale a Enarro lo que ya hiciste.",
+        "handoff": "Esta es la página de inicio de sesión de Fennel ID. Ahora te toca a ti: inicia sesión.",
+        "handedOver": "Te pasó el control",
+        "controlTime": "Durante 16 s",
+        "finished": "Terminada: 2 pasos en 0:41",
+        "reportLabel": "Informe del agente",
+        "report": "Veo “Calendario conectado” en la página. Ese era el último paso.",
+        "reportHelp": "Esto es lo que contó el agente. Revisa el vídeo.",
+        "captionsFile": "Subtítulos (.vtt)",
+        "guideFile": "Guía escrita (.md)",
+        "guidePlan": "Plan",
+        "guideNote": "El tiempo junto a cada paso indica cuándo el agente dice que lo empezó.",
+        "guideFooter": "Este registro enumera las acciones pedidas. Mira el vídeo para ver lo que pasó.",
+        "you": "Tú",
+        "source": "Grabar",
+        "tab": "Pestaña",
+        "screen": "Pantalla",
+        "control": "Tienes el control. La grabación continúa.",
+        "play": "Ver",
+        "download": "Descargar",
+        "open": "Abrir",
+        "yourSteps": "Te encargas de 1 paso. Enarro te avisará cuando te toque."
+      },
+      "app": {
+        "name": "Fennel",
+        "nav": ["Semana", "Proyectos", "Personas", "Ajustes"],
+        "user": "Maya",
+        "title": "Semana del equipo",
+        "sub": "Esta semana",
+        "days": ["Lun", "Mar", "Mié", "Jue", "Vie"],
+        "bannerTitle": "Añade tu calendario",
+        "bannerText": "Mira tus reuniones junto a las del equipo.",
+        "connect": "Conectar",
+        "connectedTitle": "Calendario conectado",
+        "connectedText": "Tus reuniones ya se ven junto a las del equipo.",
+        "connected": "Conectado",
+        "native": ["Standup", "Plan sprint", "Retro"],
+        "imported": ["Revisión", "Almuerzo", "Llamada", "Dentista", "Demo final"],
+        "idName": "Fennel ID",
+        "signIn": "Iniciar sesión",
+        "idText": "para conectar tu calendario",
+        "email": "Correo",
+        "emailValue": "maya@fennel.example",
+        "password": "Contraseña",
+        "continue": "Continuar"
+      }
+    },
+    "sample": {
+      "heading": "Y aquí tienes uno de verdad.",
+      "body": "El modelo Gemini de Google planeó este vídeo e hizo clic por Fennel, una app de prueba inventada. Un guion hizo de persona: aprobó los pasos e inició sesión. Estos son los archivos que guardó Enarro, sin editar.",
+      "facts": "Grabación de pestaña · {seconds} segundos · MP4 · solo imagen · en inglés",
+      "player": "Grabación de Enarro en Fennel, una app de prueba inventada",
+      "fallback": "Si el vídeo no se reproduce aquí, descárgalo y ábrelo en tu ordenador.",
+      "video": "Vídeo",
+      "captions": "Subtítulos",
+      "guide": "Guía escrita",
+      "log": "Registro de acciones",
+      "excerpt": "Las primeras líneas del archivo de subtítulos (en inglés)"
+    },
+    "jobs": {
+      "heading": "Sea cual sea el vídeo, empieza con una frase.",
+      "intro": "Esto es lo que podrías escribir para cada tipo de vídeo.",
+      "exampleLabel": "Ejemplo",
+      "demo": {
+        "title": "Demos de producto",
+        "body": "Muestra una función de principio a fin en tu app real, para una llamada de ventas, un anuncio de lanzamiento o tu web.",
+        "prompt": "Haz una demo corta: crear un proyecto en Fennel e invitar a alguien del equipo.",
+        "planTitle": "Crear un proyecto e invitar a alguien",
+        "steps": [
+          "Hacer clic en “Nuevo proyecto”",
+          "Escribir el nombre del proyecto",
+          "Hacer clic en “Invitar”",
+          "Escribir el correo de la persona"
+        ]
+      },
+      "help": {
+        "title": "Vídeos de ayuda y onboarding",
+        "body": "Responde una pregunta tipo “¿cómo hago…?” una sola vez. Recibes el vídeo, los subtítulos y una guía escrita a partir de los mismos pasos.",
+        "prompt": "Muestra cómo exportar en CSV las facturas del mes pasado.",
+        "files": {
+          "video": "Vídeo (.mp4)",
+          "captions": "Subtítulos (.vtt)",
+          "guide": "Guía (.md)"
+        }
+      },
+      "release": {
+        "title": "Notas de versión",
+        "body": "Graba lo que cambió directamente desde la nueva versión, mientras es novedad, y añade el vídeo a tus notas de versión.",
+        "prompt": "Graba el nuevo interruptor de modo oscuro en Ajustes para las notas de versión.",
+        "resultTitle": "Modo oscuro en Ajustes",
+        "resultMeta": "00:18 · 1,9 MB"
+      },
+      "review": {
+        "title": "Vídeos para revisiones de apps",
+        "body": "Google, Meta, TikTok y Slack piden un vídeo de tu app en funcionamiento antes de aprobarla. Elige la revisión en Enarro y planea las escenas que pide ese equipo.",
+        "prompt": "Graba nuestro inicio de sesión con Google y la pantalla de permiso del calendario para la verificación OAuth de Google.",
+        "linksLabel": "Mira qué pide cada revisión"
+      }
+    },
+    "ai": {
+      "heading": "Usa la IA que ya tienes.",
+      "intro": "Tus mensajes y las páginas que lee van directamente de tu navegador a la IA que elijas.",
+      "google": {
+        "title": "Empieza con una clave de Google",
+        "body": "La misma clave planea tus vídeos y pone voz a la narración. La creas en Google AI Studio, y crearla es gratis."
+      },
+      "own": {
+        "title": "O usa otra IA",
+        "body": "Inicia sesión con un plan de Google Antigravity, ChatGPT o Claude que ya tengas, pega la clave de otro proveedor o ejecuta un modelo en tu ordenador.",
+        "providersLabel": "Proveedores que puedes elegir",
+        "providers": [
+          "Google Antigravity",
+          "ChatGPT",
+          "Claude",
+          "OpenAI",
+          "Anthropic",
+          "Google Gemini",
+          "OpenRouter",
+          "Groq",
+          "DeepSeek",
+          "Mistral",
+          "xAI",
+          "Moonshot (Kimi)",
+          "Z.ai",
+          "OpenCode Go",
+          "Together",
+          "Fireworks",
+          "Cerebras",
+          "Ollama",
+          "LM Studio",
+          "Cualquier endpoint compatible con OpenAI"
+        ]
+      }
+    },
+    "manual": {
+      "heading": "¿Prefieres hacer los clics por tu cuenta?",
+      "body": "Graba una pestaña o toda la pantalla sin IA. Si trabajas así, déjalo como opción predeterminada en Ajustes."
+    },
+    "after": {
+      "heading": "Añade una voz y descárgalo.",
+      "intro": "Con el vídeo guardado, puedes hacer cualquiera de estas cosas.",
+      "items": [
+        {
+          "title": "Narración",
+          "body": "Añade una voz frase a frase, con tus propios archivos de audio o con tu clave de Google, ElevenLabs o Deepgram."
+        },
+        {
+          "title": "Subtítulos y guía",
+          "body": "Cada vídeo incluye subtítulos (.vtt) y una guía escrita (.md) en el idioma del vídeo."
+        },
+        {
+          "title": "Tu archivo",
+          "body": "Descárgalo en MP4, o en WebM cuando el navegador no puede generar MP4."
+        }
+      ]
+    },
+    "mcp": {
+      "heading": "Pide un vídeo desde tu app de IA.",
+      "body": "Conecta Enarro a Claude Code, Cursor u otra app de IA por MCP, la forma en que las apps de IA hablan con otras apps. Pide el vídeo desde ahí. Enarro lo graba y la app guarda el vídeo en tu ordenador. Un plan que envía, paga o inicia sesión por ti espera tu aprobación."
+    },
+    "faq": {
+      "heading": "Preguntas y respuestas",
+      "items": [
+        {
+          "q": "¿Para qué necesita el agente mi visto bueno?",
+          "a": "Para el plan. Ves todos los pasos y sitios antes de que empiece la grabación y los apruebas una sola vez. Si un clic fuera del plan puede pagar, enviar, borrar o dar acceso a algo, Enarro se detiene y te pregunta. Puedes tomar el control o detenerlo en cualquier momento."
+        },
+        {
+          "q": "¿Qué pasa en una página de inicio de sesión?",
+          "a": "Si guardaste la contraseña de ese sitio en Enarro, la rellena, y la IA solo sabe que existe una contraseña. Si no, Enarro te pasa el control: inicia sesión, escribe el código de verificación si te lo piden y devuelve el control. Cuando iniciar sesión es un paso que te reservaste, se ve en el vídeo."
+        },
+        {
+          "q": "¿Puedo usar mi suscripción de ChatGPT o Claude?",
+          "a": "Sí. En la configuración de IA de Enarro, inicia sesión con tu plan de Google Antigravity, ChatGPT o Claude. Se aplican los límites de uso de tu plan."
+        },
+        {
+          "q": "¿Cuánto cuesta?",
+          "a": "Enarro es gratis y de código abierto. La IA y la voz usan tu cuenta en el proveedor que elijas, que puede cobrarte cada solicitud, incluso en una ejecución que detengas. Un modelo en tu ordenador, con Ollama o LM Studio, no cobra por solicitud."
+        },
+        {
+          "q": "¿Qué recibo al final?",
+          "a": "Un archivo de vídeo: MP4 (H.264) cuando tu navegador puede generarlo, WebM cuando no. Lo acompañan subtítulos (.vtt) y una guía escrita (.md), hechos a partir de los pasos y en el idioma del vídeo. La grabación es solo imagen; la narración se añade después."
+        },
+        {
+          "q": "¿Grabo una pestaña o toda la pantalla?",
+          "a": "La grabación de pestaña muestra solo la página. La de pantalla o ventana muestra también la barra de direcciones y todo lo que haya en esa pantalla, y Chrome puede mostrar su aviso de depuración mientras el agente trabaja. Para una revisión de app, elige la pantalla para que se vea la barra de direcciones."
+        },
+        {
+          "q": "¿Dónde se guardan mis vídeos?",
+          "a": "En tu ordenador, dentro de la extensión, hasta que los borres. Si quitas la extensión también se borran, así que descarga los que quieras conservar."
+        },
+        {
+          "q": "¿En qué navegadores funciona?",
+          "a": "En Chrome de escritorio y otros navegadores Chromium. Se prueba en Chrome y Brave."
+        },
+        {
+          "q": "¿En qué idioma queda el vídeo?",
+          "a": "En el idioma de Enarro cuando empieza el plan. El plan, los mensajes del agente, los subtítulos, la guía y la narración usan ese idioma. El sitio que grabas sigue en su propio idioma."
+        },
+        {
+          "q": "¿Aceptarán mi vídeo en la revisión?",
+          "a": "Enarro no puede garantizarlo: decide el equipo de cada revisión. Elige tu revisión en Enarro para tener las escenas que pide y repasa la lista corta antes de enviar el vídeo."
+        },
+        {
+          "q": "¿Puedo usar Enarro sin IA?",
+          "a": "Sí. Graba una pestaña o la pantalla por tu cuenta. Puedes dejarlo como opción predeterminada en Ajustes y no conectar nunca una IA."
+        },
+        {
+          "q": "¿Cómo lo instalo?",
+          "a": "Haz clic en Añadir a Chrome en esta página. Después, en el sitio que quieres mostrar, haz clic en el icono de Enarro en la barra de herramientas."
+        }
+      ]
+    },
+    "close": {
+      "heading": "Tu próximo vídeo empieza con una frase.",
+      "body": "Añade Enarro a Chrome, abre la app que quieres mostrar y describe el vídeo."
+    }
+  },
+  "videos": {
+    "shows": "Qué debe mostrar el vídeo",
+    "before": "Ten esto listo",
+    "after": "Antes de enviarlo, comprueba",
+    "source": "Lee las reglas en {site}",
+    "checked": "Leímos estas reglas el 22 de diciembre de 2026.",
+    "record": "Grábalo con Enarro",
+    "steps": [
+      "Añade Enarro a Chrome y pega una clave de Google. Crearla es gratis. Los planes de ChatGPT y Claude también sirven.",
+      "Abre tu app, haz clic en Enarro en la barra de herramientas y elige “{name}”.",
+      "Completa la solicitud, lee el plan y apruébalo una vez.",
+      "Mira el vídeo y envíalo. Decide el equipo de revisión, así que Enarro no puede garantizar la aprobación."
+    ],
+    "example": "Lo que podrías escribir",
+    "items": {
+      "google-oauth": {
+        "title": "Vídeo de la verificación OAuth de Google: qué mostrar | Enarro",
+        "description": "Las escenas que pide Google en el vídeo de la verificación OAuth: la pantalla de consentimiento en inglés, el client ID en la barra de direcciones y cada permiso en uso. Enarro las planea y las graba.",
+        "heading": "El vídeo que pide Google en la verificación OAuth",
+        "intro": "Google quiere ver cómo las personas dan acceso a tu app y qué hace la app con ese acceso. Enarro planea estas escenas para tus permisos (scopes), usa tu navegador y graba.",
+        "shows": [
+          "El botón de tu app que conecta o inicia sesión con Google.",
+          "La pantalla de consentimiento de Google en inglés, el tiempo suficiente para leer el nombre de tu app y todos los permisos. El menú de idioma está abajo a la izquierda.",
+          "La barra de direcciones en esa pantalla, con el client ID de OAuth.",
+          "Cada permiso sensible o restringido en uso: la función que lo necesita y el resultado.",
+          "Todos los clientes de OAuth del proyecto y todas las formas de conectar."
+        ],
+        "example": "gmail.readonly, calendar.events"
+      },
+      "meta-app-review": {
+        "title": "Grabación de pantalla para la revisión de apps de Meta: qué mostrar | Enarro",
+        "description": "Las escenas que pide Meta en la grabación de pantalla: todo el inicio de sesión, el permiso al concederse y la función que lo usa. Enarro las planea y las graba.",
+        "heading": "La grabación de pantalla que pide Meta en la revisión de apps",
+        "intro": "El equipo de Meta repite tus pasos, un permiso cada vez. Enarro planea un vídeo para cada permiso, usa tu navegador y graba.",
+        "shows": [
+          "Tu app sin sesión iniciada y, después, todo el inicio de sesión.",
+          "La persona concediendo el permiso, hasta el último botón.",
+          "La función que necesita el permiso y qué hace tu app con los datos.",
+          "El resultado en Facebook o Instagram, cuando tu app publica o cambia algo allí.",
+          "Tu app en inglés, o subtítulos que digan qué hace cada botón."
+        ],
+        "example": "instagram_business_manage_messages"
+      },
+      "tiktok-app-review": {
+        "title": "Vídeo para la revisión de apps de TikTok: qué mostrar | Enarro",
+        "description": "Las escenas que pide TikTok en el vídeo de la revisión: tu sitio web real, la conexión de la cuenta y cada producto y permiso en uso. Enarro las planea y las graba.",
+        "heading": "El vídeo que pide TikTok en la revisión de apps",
+        "intro": "TikTok quiere ver toda la integración en funcionamiento en tu sitio web real. Enarro planea una escena para cada producto y permiso, usa tu navegador y graba.",
+        "shows": [
+          "Tu sitio web, con la dirección que le diste a TikTok en la barra de direcciones.",
+          "La conexión de una cuenta de TikTok, con toda la pantalla de consentimiento.",
+          "Cada producto y permiso que pediste, en uso, y el resultado.",
+          "El sandbox de TikTok, si tu app nunca fue aprobada."
+        ],
+        "example": "Login Kit, video.upload"
+      },
+      "slack-marketplace": {
+        "title": "Vídeo para Slack Marketplace: qué mostrar | Enarro",
+        "description": "Las escenas que pide Slack en el vídeo de la revisión de Marketplace: la instalación, la configuración, cada función en uso y la desinstalación. Enarro las planea y las graba.",
+        "heading": "El vídeo para la revisión de Slack Marketplace",
+        "intro": "Slack quiere ver tu app en funcionamiento, de la instalación a la desinstalación. Enarro planea las escenas, usa tu navegador y graba Slack en app.slack.com.",
+        "shows": [
+          "La instalación, con toda la pantalla de permisos.",
+          "La configuración.",
+          "Cada función, de principio a fin.",
+          "La desinstalación.",
+          "En una actualización: solo las funciones y los permisos nuevos."
+        ],
+        "example": "publica un resumen diario en un canal."
+      }
+    }
+  },
+  "privacy": {
+    "title": "Política de privacidad | Enarro",
+    "description": "Qué guarda Enarro en tu ordenador, qué va a la IA y a la voz que elijas, y cómo borrarlo.",
+    "heading": "Política de privacidad",
+    "intro": "Enarro funciona en tu navegador. Tus vídeos y ajustes se quedan en tu ordenador. Lo que necesitan la IA y la voz va directamente al proveedor que elijas.",
+    "notice": "Actualizado el 22 de diciembre de 2026.",
+    "sections": [
+      {
+        "heading": "Quién opera Enarro",
+        "paragraphs": [
+          "Enarro es un servicio de OPENWINGS AUTOMACAO COMERCIAL LTDA. (OpenWings), registrada en Brasil con identificación fiscal (CNPJ) 63.852.648/0001-06.",
+          "Dirección postal: Rua Padre João Wislinski, 441, Santa Cândida, Curitiba, PR, 82630-494, Brasil.",
+          "Para soporte o solicitudes de acceso, corrección o eliminación de datos personales, escribe a contato@openwings.com.br."
+        ]
+      },
+      {
+        "heading": "Qué cubre esta política",
+        "paragraphs": [
+          "Esta política cubre enarro.app, la extensión Enarro y su puente MCP, el pequeño programa que permite a una app de IA de tu ordenador pedirle un vídeo a Enarro.",
+          "Enarro funciona sin cuenta. Tus grabaciones, mensajes, claves y contraseñas no pasan por un servidor nuestro."
+        ]
+      },
+      {
+        "heading": "Qué se queda en tu ordenador",
+        "paragraphs": [
+          "La extensión guarda en este navegador tus grabaciones, conversaciones, planes, registros de acciones, narración, audios importados, instrucciones y ajustes. Los subtítulos, las guías escritas y los vídeos finales también se hacen ahí.",
+          "La clave de un proveedor o la contraseña de un sitio dura hasta que cierras el navegador, salvo que elijas guardarla en este dispositivo. El inicio de sesión con un plan de Google Antigravity, ChatGPT o Claude se queda en este dispositivo hasta que cierres sesión. Todo ello está en el almacenamiento de la extensión, donde Enarro no añade cifrado propio.",
+          "Ese almacenamiento no es una copia de seguridad. Si quitas Enarro o borras sus datos, se borra todo lo que contiene, así que descarga los vídeos que quieras conservar."
+        ]
+      },
+      {
+        "heading": "Qué puede aparecer en una grabación",
+        "paragraphs": [
+          "La grabación de pestaña deja fuera la barra de direcciones, las otras pestañas y las ventanas emergentes separadas. La grabación de pantalla o ventana muestra todo lo que haya en ella, también las notificaciones. Enarro graba solo la imagen, sin micrófono ni sonido de la pestaña.",
+          "Cuando le das a Enarro la contraseña de un sitio, la escribe en ese sitio y a la IA solo le dice que existe una contraseña. No pegues contraseñas, claves de proveedores ni códigos de verificación en mensajes, instrucciones o textos de narración.",
+          "Cierra el contenido privado antes de grabar y mira el vídeo antes de enviárselo a alguien."
+        ]
+      },
+      {
+        "heading": "La IA que elijas",
+        "paragraphs": [
+          "Para planear y grabar, la extensión envía solicitudes directamente a la IA que elijas: un proveedor con tu clave, un plan en el que iniciaste sesión o un modelo en tu ordenador. Recibe tus mensajes, tus instrucciones guardadas, los títulos de tus últimos vídeos, los sitios del plan y la dirección, el texto y los nombres de los controles de las páginas en las que trabaja. Un modelo que lee imágenes también recibe imágenes de esas páginas. El vídeo grabado no forma parte de estas solicitudes.",
+          "Tu clave o tu inicio de sesión va en cada solicitud, para que el proveedor sepa qué cuenta la hace. Iniciar sesión con Google Antigravity también usa tu proyecto de Google Cloud Code Assist. Si tu cuenta de Google no tiene uno, el inicio de sesión lo crea en el nivel gratuito de Google.",
+          "Las condiciones del propio proveedor dicen cómo guarda y usa lo que recibe. Google, por ejemplo, puede usar lo que envías con una clave gratuita para mejorar sus productos. Un proveedor puede cobrar una solicitud aunque la detengas.",
+          "Grabar por tu cuenta no usa IA."
+        ]
+      },
+      {
+        "heading": "La voz que elijas",
+        "paragraphs": [
+          "Cuando generas una frase de la narración, sus palabras y la voz elegida van directamente a Google, ElevenLabs, Deepgram o el servidor que configuraste. El proveedor puede cobrarte, y se aplican sus condiciones. Deepgram, por ejemplo, puede usar el texto para mejorar sus voces.",
+          "Escuchar la muestra de una voz de ElevenLabs o Deepgram descarga ese audio del proveedor."
+        ]
+      },
+      {
+        "heading": "Solicitudes de apps de IA",
+        "paragraphs": [
+          "Si activas MCP en Enarro, una app de IA de tu ordenador puede pedir vídeos. El puente entre las dos también funciona en tu ordenador. La app recibe el plan, el progreso, las direcciones de las páginas, los nombres de los controles usados y el vídeo que pidió. A todo ello se le aplican las reglas de privacidad de esa app.",
+          "Los planes normales de una app de IA empiezan sin preguntarte cada vez. Puedes cambiarlo en Ajustes, MCP. Los planes que actúan en tu nombre esperan tu aprobación, y un vídeo en el que Enarro escribió una de tus contraseñas espera hasta que lo mires y permitas que la app lo guarde.",
+          "Una app puede enviar el inicio de sesión de una cuenta de prueba. Enarro lo usa solo en ese vídeo."
+        ]
+      },
+      {
+        "heading": "Este sitio web",
+        "paragraphs": [
+          "Cloudflare aloja enarro.app. Para entregar las páginas y proteger el sitio, procesa tu dirección de internet (IP), los datos de tu navegador y la hora de cada acceso.",
+          "En las páginas en portugués, el panel de Ayuda viene de featury, nuestro producto hermano. Recibe tu dirección de internet y lo que buscas o escribes ahí.",
+          "El sitio no tiene anuncios, medición de visitas ni cookies opcionales. Guarda en tu navegador si prefieres el tema claro u oscuro."
+        ]
+      },
+      {
+        "heading": "Cómo borrar tus datos",
+        "paragraphs": [
+          "Borrar una grabación también borra su conversación. Una conversación sin vídeo se puede borrar en Grabaciones. Las claves, los inicios de sesión, las contraseñas y las instrucciones se pueden quitar en Ajustes.",
+          "Quitar la extensión lo borra todo de una vez. Los archivos que descargaste y los vídeos que guardó una app de IA siguen en sus carpetas hasta que los borres.",
+          "Para borrar lo que recibió un proveedor de IA o de voz, pídeselo a ese proveedor."
+        ]
+      },
+      {
+        "heading": "Tus derechos y cómo contactarnos",
+        "paragraphs": [
+          "Según dónde vivas, la ley puede permitirte ver, corregir, exportar o borrar tus datos personales, limitar su uso u oponerte a él, retirar el consentimiento y reclamar ante una autoridad de protección de datos.",
+          "Lo que guarda Enarro está en tu ordenador y bajo tu control. Para lo que tengamos nosotros, como un correo que nos enviaste, escribe a contato@openwings.com.br.",
+          "Cuando cambie esta política, la nueva versión aparecerá aquí con otra fecha."
+        ]
+      }
+    ]
+  },
+  "terms": {
+    "title": "Términos de uso | Enarro",
+    "description": "Las reglas para usar Enarro: qué puedes grabar, cómo supervisar la IA, qué pueden cobrar los proveedores y tus derechos.",
+    "heading": "Términos de uso",
+    "intro": "Estos términos cubren este sitio, la extensión Enarro y su puente MCP. Léelos junto con la política de privacidad.",
+    "notice": "Actualizado el 22 de diciembre de 2026.",
+    "sections": [
+      {
+        "heading": "Quién opera Enarro",
+        "paragraphs": [
+          "Enarro es un servicio de OPENWINGS AUTOMACAO COMERCIAL LTDA. (OpenWings), registrada en Brasil con identificación fiscal (CNPJ) 63.852.648/0001-06.",
+          "Dirección postal: Rua Padre João Wislinski, 441, Santa Cândida, Curitiba, PR, 82630-494, Brasil.",
+          "Para consultas sobre estos términos, privacidad o soporte, escribe a contato@openwings.com.br."
+        ]
+      },
+      {
+        "heading": "Gratis y de código abierto",
+        "paragraphs": [
+          "Enarro es gratis y funciona sin cuenta. Su código se publica con la licencia MIT, que dice qué puedes hacer con él.",
+          "Las funciones pueden cambiar, fallar o dejar de ofrecerse. El soporte no tiene un plazo de respuesta garantizado."
+        ]
+      },
+      {
+        "heading": "Usa cuentas y sitios que puedas usar",
+        "paragraphs": [
+          "Usa solo cuentas y sitios web a los que tengas permiso para acceder. Respeta la ley, los derechos de autor y las reglas de cada sitio. No uses Enarro para entrar en la cuenta de otra persona, robar contraseñas, publicar información privada o saltarte pantallas de seguridad y de consentimiento.",
+          "Consigue los permisos necesarios antes de grabar a personas, sitios web u otros contenidos.",
+          "Una pestaña que abre Enarro usa las cuentas que ya tienen la sesión iniciada en ese navegador."
+        ]
+      },
+      {
+        "heading": "Tus grabaciones son tuyas",
+        "paragraphs": [
+          "Conservas todos los derechos que tienes sobre tus grabaciones y sobre lo que escribes. No recibimos ese contenido ni reclamamos ningún derecho sobre él."
+        ]
+      },
+      {
+        "heading": "Supervisa la IA y comprueba el resultado",
+        "paragraphs": [
+          "Lee los pasos y los sitios antes de aprobar un plan. Tu aprobación vale para todos sus pasos. Enarro vuelve a preguntar antes de un clic fuera del plan que parezca pagar, enviar, borrar o dar acceso, pero alguno se le puede escapar. Puedes tomar el control o detenerlo cuando quieras.",
+          "La IA puede entender mal una página, hacer clic donde no debe o contar algo que no ocurrió. Comprueba el sitio y el vídeo. Detenerla no deshace un cambio ya hecho en un sitio.",
+          "No uses Enarro cuando un error pueda poner en riesgo la seguridad de alguien."
+        ]
+      },
+      {
+        "heading": "Revisiones de otras empresas",
+        "paragraphs": [
+          "Google, Meta, TikTok, Slack y otras plataformas ponen sus propias reglas y pueden cambiarlas en cualquier momento. Nuestras plantillas de vídeo siguen lo que decían sus páginas en la fecha que mostramos. Enarro no está afiliado a estas empresas y no puede garantizar que aprueben un vídeo o una app."
+        ]
+      },
+      {
+        "heading": "Qué pueden cobrar los proveedores",
+        "paragraphs": [
+          "La IA y la voz usan tu cuenta en el proveedor que elijas. Se aplican sus precios, límites y condiciones. Puede cobrar aunque detengas la tarea o esta falle, y Enarro no pone límite a esa factura."
+        ]
+      },
+      {
+        "heading": "Guarda tus copias",
+        "paragraphs": [
+          "El almacenamiento del navegador no es una copia de seguridad. Si quitas la extensión o borras sus datos, se borran tus grabaciones, y una grabación interrumpida puede quedar incompleta. Descarga los vídeos que necesites."
+        ]
+      },
+      {
+        "heading": "Límites y tus derechos",
+        "paragraphs": [
+          "Enarro se ofrece tal como está. No prometemos que funcione siempre, sin errores o para un fin concreto.",
+          "Nada de estos términos te quita un derecho del consumidor, de protección de datos o cualquier otro que te garantice la ley."
+        ]
+      },
+      {
+        "heading": "Cambios y contacto",
+        "paragraphs": [
+          "Cuando cambien estos términos, la nueva versión aparecerá aquí con otra fecha.",
+          "¿Dudas sobre estos términos, la privacidad o el soporte? Escribe a contato@openwings.com.br."
+        ]
+      }
+    ]
+  },
+  "notFound": {
+    "title": "Página no encontrada | Enarro",
+    "description": "Esta página de Enarro no existe.",
+    "heading": "Esta página no está aquí.",
+    "body": "Puede que el enlace sea antiguo o tenga un error. Vuelve al inicio para ver qué hace Enarro."
+  }
+}

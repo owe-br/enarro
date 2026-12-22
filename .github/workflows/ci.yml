@@ -1,0 +1,109 @@
+name: CI
+
+# Local gates cover lint, format and builds. CI runs typechecks only, never tests.
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+    branches: [main]
+
+concurrency:
+  group: ci-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+permissions:
+  contents: write
+  pull-requests: write
+  actions: write
+
+jobs:
+  check:
+    if: ${{ !github.event.pull_request.draft }}
+    runs-on: ${{ vars.CI_RUNNER || 'ubuntu-24.04' }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          # Package install hooks never receive the write token through Git credentials.
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version-file: package.json
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+      - name: Cache Bun's package store
+        uses: actions/cache@v6
+        with:
+          path: ~/.bun/install/cache
+          key: bun-${{ runner.os }}-${{ hashFiles('bun.lock') }}
+          restore-keys: bun-${{ runner.os }}-
+      - run: bun install --frozen-lockfile
+      - name: Typecheck changed packages and their dependents
+        run: bunx turbo typecheck --filter='...[origin/main]'
+      - name: Typecheck root scripts
+        run: bun run typecheck:tooling
+
+      - name: Merge and dispatch changed apps
+        if: github.event.pull_request.head.repo.full_name == github.repository
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          PR: ${{ github.event.pull_request.number }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -euo pipefail
+          merged_sha=
+          for try in 1 2 3 4 5 6; do
+            # Refresh on every retry: draft and hold can change while GitHub refuses a merge.
+            pr=$(gh api "repos/$REPO/pulls/$PR")
+            if jq -e --arg sha "$HEAD_SHA" '.merged and .head.sha == $sha' <<<"$pr" >/dev/null; then
+              merged_sha=$(jq -r .merge_commit_sha <<<"$pr")
+              break
+            fi
+            if ! jq -e --arg sha "$HEAD_SHA" '
+              .state == "open" and .base.ref == "main" and .head.sha == $sha and
+              (.draft | not) and (any(.labels[]; .name == "hold") | not)
+            ' <<<"$pr" >/dev/null; then
+              echo "PR #$PR is a draft, held, closed or changed. Not merging."
+              exit 0
+            fi
+            if gh pr merge "$PR" --repo "$REPO" --squash --delete-branch --match-head-commit "$HEAD_SHA"; then
+              merged_sha=$(gh api "repos/$REPO/pulls/$PR" --jq .merge_commit_sha)
+              break
+            fi
+            if [ "$try" = 6 ]; then
+              echo "::error::PR #$PR was not merged after 6 attempts. GitHub's refusals are above."
+              exit 1
+            fi
+            sleep "$((try * 10 + RANDOM % 10))"
+          done
+          [[ "$merged_sha" =~ ^[0-9a-f]{40}$ ]] || { echo '::error::GitHub returned no merged commit.'; exit 1; }
+          # Compare the merged commit, not the PR's temporary test-merge checkout.
+          gh auth setup-git
+          git fetch --quiet origin main
+          failed=0
+          changed() {
+            local workflow=$1 ignore=$2 base files
+            base=$(gh run list --repo "$REPO" --workflow "$workflow" --branch main --status success \
+              --limit 1 --json headSha --jq '.[0].headSha // empty' || true)
+            if [ -z "$base" ] || ! git cat-file -e "$base^{commit}" 2>/dev/null; then return 0; fi
+            files=$(git diff --name-only "$base" "$merged_sha")
+            [ -n "$files" ] && {
+              grep -qFx ".github/workflows/$workflow" <<<"$files" || grep -qvE "$ignore" <<<"$files"
+            }
+          }
+          ship() {
+            if ! changed "$@"; then echo "$1: no shipped inputs changed."; return; fi
+            # A dispatch on main pins github.sha in the receiving workflow. Direct pushes
+            # and merges outside this workflow do not deploy anything automatically.
+            if ! gh workflow run "$1" --repo "$REPO" --ref main; then
+              echo "::error::$1 did not start. Run it from the Actions tab on main."
+              failed=1
+            fi
+          }
+          ship deploy-site.yml '^(apps/(extension|mcp)/|docs/|\.github/|[^/]+\.md$)'
+          if [ "$failed" != 0 ]; then
+            echo "::error::PR #$PR merged, but a deploy did not start. See above."
+            exit 1
+          fi

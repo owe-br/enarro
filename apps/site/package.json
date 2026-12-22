@@ -1,0 +1,24 @@
+{
+  "name": "@enarro/site",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "bun scripts/build.ts",
+    "preview": "bun scripts/preview.ts",
+    "typecheck": "tsc --noEmit",
+    "lint": "oxlint -c ../../.oxlintrc.json",
+    "self-check": "bun scripts/self-check.ts",
+    "smoke": "bun scripts/browser-smoke.ts"
+  },
+  "devDependencies": {
+    "@enarro/shared": "workspace:*",
+    "@enarro/ui": "workspace:*",
+    "@gusnips/react": "catalog:",
+    "@gusnips/vite": "catalog:",
+    "@types/bun": "catalog:",
+    "puppeteer-core": "catalog:",
+    "typescript": "catalog:",
+    "zod": "catalog:"
+  }
+}

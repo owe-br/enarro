@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- The lockup: the viewfinder mark at 40 units and "Enarro" in Schibsted Grotesk Bold, 26 units
+     with -0.78 tracking (-0.03em, as the site's wordmark) and 10 units of gap. The file is cut to
+     its ink and the word is centred on the mark's middle line, both measured with resvg. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128.9 40" width="128.9" height="40">
+  <title>Enarro</title>
+  <g id="mark">
+    <rect width="40" height="40" rx="8.75" fill="#232326"/>
+    <path transform="scale(0.3125)" d="M28 52V32a4 4 0 0 1 4-4h20M76 28h20a4 4 0 0 1 4 4v20M100 76v20a4 4 0 0 1-4 4H76M52 100H32a4 4 0 0 1-4-4V76" fill="none" stroke="#f5f5f3" stroke-width="9" stroke-linecap="round"/>
+    <circle cx="20" cy="20" r="5" fill="#f0675b"/>
+  </g>
+  <g id="wordmark">
+    <text x="48.2" y="29" font-family="Schibsted Grotesk, sans-serif" font-size="26" font-weight="700" letter-spacing="-0.78" fill="#1d1d20">Enarro</text>
+  </g>
+</svg>

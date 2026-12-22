@@ -1,0 +1,248 @@
+@import "./tokens.css";
+
+@font-face {
+  font-family: "Schibsted Grotesk";
+  font-style: normal;
+  font-weight: 400 900;
+  font-display: swap;
+  src: url("../assets/fonts/schibsted-grotesk-latin-wght-normal.woff2") format("woff2");
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* Chromium injects an unlayered 75% system font into extension pages. Body type must
+   stay unlayered too; otherwise it wins over the shared font even after the font loads. */
+body {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: var(--leading-body);
+}
+
+/* Low-specificity native defaults. App layouts and component styles remain local. */
+@layer enarro-base {
+  :where(*, *::before, *::after) {
+    box-sizing: border-box;
+  }
+
+  :where(html) {
+    color-scheme: light;
+    background: var(--ground);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: var(--leading-body);
+    font-synthesis: none;
+    scrollbar-color: var(--line) var(--ground);
+  }
+
+  :where(body) {
+    margin: 0;
+    background: var(--ground);
+    color: var(--ink);
+  }
+
+  :where(button, input, select, textarea) {
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: var(--leading-body);
+    letter-spacing: normal;
+    accent-color: var(--primary);
+  }
+
+  :where(h1, h2, h3, h4, h5, h6) {
+    font-weight: var(--weight-heading);
+    letter-spacing: var(--tracking-heading);
+    text-wrap: balance;
+  }
+
+  :where(h1) {
+    font-size: var(--text-app-title);
+    line-height: var(--leading-app-title);
+  }
+
+  :where(h2) {
+    font-size: var(--text-panel-title);
+    line-height: var(--leading-panel-title);
+  }
+
+  :where(h3) {
+    font-size: var(--text-section);
+    line-height: var(--leading-section);
+  }
+
+  :where(p) {
+    text-wrap: pretty;
+  }
+
+  :where(code, pre, kbd, samp) {
+    font-family: var(--font-mono);
+  }
+
+  :where(video, img, svg) {
+    max-inline-size: 100%;
+  }
+
+  :where(a) {
+    color: var(--ink);
+    text-underline-offset: 0.18em;
+  }
+
+  :where(a:active) {
+    text-decoration-thickness: 2px;
+  }
+
+  :where(button, input[type="button"], input[type="submit"], input[type="reset"]) {
+    min-block-size: var(--target-min);
+    min-inline-size: var(--target-min);
+    padding: var(--space-2) var(--space-4);
+    border: 1px solid var(--primary);
+    border-radius: var(--radius-control);
+    background: var(--primary);
+    color: var(--primary-ink);
+    font-weight: 600;
+    transition: transform var(--duration-press) var(--ease-settle);
+  }
+
+  :where(button, input[type="button"], input[type="submit"], input[type="reset"]):not(
+    :disabled,
+    [aria-disabled="true"]
+  ) {
+    cursor: pointer;
+  }
+
+  :where(button, input[type="button"], input[type="submit"], input[type="reset"]):not(
+      :disabled,
+      [aria-disabled="true"]
+    ):active {
+    border-color: var(--primary-pressed);
+    background: var(--primary-pressed);
+    transform: scale(var(--press-scale));
+  }
+
+  :where(
+    input:not(
+      [type="checkbox"],
+      [type="radio"],
+      [type="range"],
+      [type="color"],
+      [type="file"],
+      [type="button"],
+      [type="submit"],
+      [type="reset"],
+      [type="hidden"]
+    ),
+    select,
+    textarea
+  ) {
+    min-block-size: var(--target-min);
+    max-inline-size: 100%;
+    padding: var(--space-2) var(--space-3);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-control);
+    background: var(--surface);
+    color: var(--ink);
+    caret-color: var(--ink);
+  }
+
+  :where(textarea) {
+    resize: vertical;
+  }
+
+  :where(input, textarea)::placeholder {
+    color: var(--muted);
+    opacity: 1;
+  }
+
+  :where(button, input, select, textarea):is(:disabled, [aria-disabled="true"]) {
+    border-color: var(--line);
+    background: var(--disabled-fill);
+    color: var(--disabled-ink);
+    cursor: not-allowed;
+    opacity: 1;
+  }
+
+  :where(:focus-visible) {
+    outline: var(--focus-width) solid var(--focus);
+    outline-offset: var(--focus-gap);
+  }
+
+  ::selection {
+    background: var(--primary);
+    color: var(--primary-ink);
+  }
+
+  /* Dark is for the screen. Paper stays light, like the tokens. */
+  @media screen {
+    :where(html[data-theme="dark"]) {
+      color-scheme: dark;
+    }
+  }
+
+  @media screen and (prefers-color-scheme: dark) {
+    :where(html:not([data-theme])) {
+      color-scheme: dark;
+    }
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    :where(a:hover) {
+      text-decoration-thickness: 2px;
+    }
+
+    :where(button, input[type="button"], input[type="submit"], input[type="reset"]):not(
+        :disabled,
+        [aria-disabled="true"]
+      ):hover:not(:active) {
+      border-color: var(--primary-hover);
+      background: var(--primary-hover);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :where(html:focus-within) {
+      scroll-behavior: auto;
+    }
+  }
+
+  @media (forced-colors: active) {
+    :focus-visible {
+      outline: 3px solid CanvasText !important;
+      outline-offset: 3px;
+    }
+  }
+}
+
+/*
+ * One element for each theme, for pictures that cannot take a color from a token (the product mark).
+ * Put .theme-light-only and .theme-dark-only on the pair; the page's theme decides which one shows.
+ * A page the theme script has not reached follows the system. Paper always gets the light one.
+ */
+:root[data-theme="light"] .theme-dark-only {
+  display: none;
+}
+
+@media screen {
+  :root[data-theme="dark"] .theme-light-only {
+    display: none;
+  }
+}
+
+@media not (prefers-color-scheme: dark) {
+  :root:not([data-theme]) .theme-dark-only {
+    display: none;
+  }
+}
+
+@media screen and (prefers-color-scheme: dark) {
+  :root:not([data-theme]) .theme-light-only {
+    display: none;
+  }
+}
+
+/* Important, so a layout rule such as `.stage .avatar img { display: block }` cannot bring it back. */
+@media print {
+  .theme-dark-only {
+    display: none !important;
+  }
+}

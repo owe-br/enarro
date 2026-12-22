@@ -1,0 +1,313 @@
+.plan-tracker {
+  --plan-list-space: min(23dvh, 12rem);
+  display: grid;
+  gap: var(--space-1);
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
+.plan-tracker[data-phase="review"] {
+  --plan-list-space: min(34dvh, 20rem);
+}
+
+.plan-tracker .plan-phase {
+  display: block;
+  min-inline-size: 0;
+  padding: 0;
+  border-radius: var(--radius-control);
+}
+
+.plan-tracker .plan-setup {
+  background: var(--band);
+}
+
+.plan-phase > summary,
+.plan-phase-count {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-size: var(--text-small);
+  line-height: var(--leading-small);
+  font-weight: 600;
+}
+
+.plan-phase > summary {
+  min-block-size: var(--target-min);
+  padding: var(--space-1) var(--space-2);
+  border-radius: inherit;
+  cursor: pointer;
+}
+
+.plan-phase .icon,
+.plan-step-menu .icon {
+  flex: none;
+}
+
+.plan-phase[open] > summary > .icon {
+  transform: rotate(90deg);
+}
+
+.plan-phase-title {
+  flex: 1;
+}
+
+.plan-phase-current,
+.plan-phase-stopped {
+  display: block;
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.plan-phase[open]:has([aria-current="step"]) .plan-phase-current {
+  display: none;
+}
+
+.plan-phase-count {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+}
+
+.plan-phase:is([data-state="completed"], [data-state="current"], [data-state="waiting"])
+  .plan-phase-count {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .plan-phase > summary:hover,
+  .plan-step-detail > summary:hover {
+    background: var(--surface-hover);
+  }
+}
+
+.plan-phase > summary:active,
+.plan-step-detail > summary:active {
+  background: var(--surface-pressed);
+}
+
+/* Both headings stay in reach, even when the person opens the other list to look ahead. */
+.plan-step-list {
+  position: relative;
+  max-block-size: var(--plan-list-space);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scroll-padding-block: var(--space-2);
+  border-radius: var(--radius-small);
+}
+
+.composer .plan-tracker:has(.plan-phase[open] + .plan-phase[open]) .plan-step-list {
+  max-block-size: max(4rem, var(--plan-list-space) / 2);
+}
+
+.plan-step-list:focus-visible,
+.plan-step-detail > summary:focus-visible,
+.plan-step-list .plan-step-options:focus-visible {
+  outline-offset: calc(-1 * var(--focus-width));
+}
+
+.plan-assignment-help,
+.plan-step-list > .hint {
+  margin: 0;
+  padding: 0 var(--space-2) var(--space-1);
+  font-size: var(--text-small);
+  line-height: var(--leading-small);
+}
+
+/* The leading column changes from assignment to verified progress after approval. */
+.plan-steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.plan-steps li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: start;
+  font-size: var(--text-secondary);
+  line-height: var(--leading-secondary);
+}
+
+.plan-step-text {
+  overflow-wrap: anywhere;
+}
+
+.plan-steps li > .plan-step-text,
+.plan-step-detail > summary {
+  align-content: center;
+  min-block-size: var(--target-min);
+  padding-block: var(--space-1);
+}
+
+.plan-step-detail > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-1);
+  border-radius: var(--radius-small);
+  cursor: pointer;
+}
+
+/* A step can open independently inside an earlier plan's own disclosure. */
+.plan-step-detail:not([open]) > summary > .icon {
+  transform: none;
+}
+
+.plan-step-detail[open] > summary > .icon {
+  transform: rotate(180deg);
+}
+
+.plan-step-body {
+  padding-block-end: var(--space-2);
+  padding-inline-end: var(--space-2);
+  font-weight: 400;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.plan-step-number {
+  color: var(--muted);
+}
+
+.plan-step-list label.plan-step-toggle {
+  justify-content: center;
+  align-items: center;
+  inline-size: var(--target-min);
+  block-size: var(--target-min);
+  cursor: pointer;
+}
+
+.plan-step-toggle input {
+  margin: 0;
+  accent-color: var(--primary);
+  cursor: inherit;
+}
+
+.plan-step-toggle input[aria-disabled="true"] {
+  cursor: wait;
+}
+
+.plan-steps li:has(input[aria-busy="true"]) {
+  background: var(--surface-pressed);
+}
+
+.plan-steps li + li {
+  border-block-start: 1px solid var(--soft-line);
+}
+
+.plan-step-list .plan-step-options[aria-disabled="true"] {
+  color: var(--disabled-ink);
+  cursor: wait;
+}
+
+.plan-step-text .now-tag {
+  margin-inline-end: var(--space-1);
+}
+
+.plan-step-list li[aria-current="step"] {
+  background: var(--tint-sky);
+  font-weight: 600;
+}
+
+.plan-phase[data-state="waiting"] li[aria-current="step"] {
+  background: var(--tint-butter);
+}
+
+.plan-step-text .behalf-tag,
+.plan-step-text .now-tag,
+.plan-step-manual,
+.plan-step-stopped {
+  max-inline-size: 100%;
+  font-size: var(--text-small);
+  line-height: var(--leading-small);
+  font-weight: 600;
+  white-space: normal;
+}
+
+.plan-step-manual,
+.plan-step-stopped {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  margin-inline-start: var(--space-2);
+  vertical-align: middle;
+}
+
+.plan-step-manual {
+  padding: 0 var(--space-2);
+  border-radius: var(--radius-pill);
+  background: var(--tint-sky);
+}
+
+.plan-step-check {
+  display: grid;
+  place-items: center;
+  inline-size: var(--space-8);
+  block-size: var(--target-min);
+}
+
+.plan-step-check:empty::before {
+  content: "";
+  inline-size: 0.625rem;
+  block-size: 0.625rem;
+  border: 1px solid var(--muted);
+  border-radius: 50%;
+}
+
+.plan-step-menu {
+  inline-size: min(16rem, 100dvw - 2 * var(--gutter));
+  max-block-size: calc(100% - 2 * var(--space-2));
+  padding: var(--space-2);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border: 0;
+  border-radius: var(--radius-card);
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: var(--shadow-layer);
+}
+
+@supports (position-area: block-start span-all) {
+  .plan-step-menu {
+    position-area: block-start span-all;
+    position-try-fallbacks: flip-block;
+    position-try-order: most-block-size;
+    justify-self: end;
+    margin: var(--space-1) var(--gutter);
+    inset: auto;
+  }
+}
+
+.plan-step-menu button {
+  inline-size: 100%;
+  justify-content: start;
+  padding-inline: var(--space-2);
+  font-size: var(--text-secondary);
+  line-height: var(--leading-secondary);
+  text-align: start;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 15rem) {
+  .plan-phase > summary {
+    flex-wrap: wrap;
+  }
+
+  .plan-phase-count {
+    flex-basis: 100%;
+    padding-inline-start: var(--space-5);
+  }
+}
+
+@media (forced-colors: active) {
+  .plan-step-menu,
+  .plan-step-manual {
+    border: 1px solid CanvasText;
+  }
+
+  .plan-step-list li[aria-current="step"] {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+}

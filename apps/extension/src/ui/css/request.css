@@ -1,0 +1,86 @@
+/* The request window: one AI app's request over whatever the person is doing. The question is at the
+   top, the answer stays at the bottom, and what to check scrolls between them. */
+
+.request-window {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  block-size: 100dvh;
+}
+
+.request-body {
+  display: grid;
+  gap: var(--space-5);
+  align-content: start;
+  padding: var(--space-5);
+  overflow-y: auto;
+  overflow-wrap: anywhere;
+}
+
+.request-from {
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+  color: var(--muted);
+  font-size: var(--text-secondary);
+  font-weight: 600;
+}
+
+.request-title {
+  font-weight: 500;
+}
+
+.request-acts {
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border-radius: var(--radius-control);
+  background: var(--tint-butter);
+}
+
+.request-acts h2 {
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
+}
+
+.request-acts ul {
+  display: grid;
+  gap: var(--space-1);
+  margin: 0;
+  padding-inline-start: var(--space-5);
+}
+
+.request-body > .text-action {
+  justify-self: start;
+}
+
+.request-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-5) var(--space-4);
+  border-block-start: 1px solid var(--soft-line);
+  background: var(--ground);
+  /* The window opens by itself. A click already on its way must not land on an answer. */
+  animation: settle-clicks 500ms;
+}
+
+.request-actions > :is(button, .button) {
+  flex: 1 1 auto;
+}
+
+.request-actions > .feedback {
+  flex: 1 0 100%;
+}
+
+@keyframes settle-clicks {
+  from,
+  to {
+    pointer-events: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .request-acts {
+    border: 1px solid CanvasText;
+  }
+}

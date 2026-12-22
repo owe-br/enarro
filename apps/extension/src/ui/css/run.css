@@ -1,0 +1,339 @@
+/* The run trail: logged steps as flat rows, the live row, the folded plan and the run's summary.
+   The chat and the full page's logged steps share the rows. */
+
+.journal {
+  display: grid;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--text-secondary);
+  line-height: var(--leading-secondary);
+}
+
+.journal li {
+  display: grid;
+  grid-template-columns: 3.5rem 1fr;
+  gap: var(--space-3);
+  padding-block: var(--space-2);
+  border-block-start: 1px solid var(--soft-line);
+}
+
+.journal li:last-child {
+  border-block-end: 1px solid var(--soft-line);
+}
+
+.journal-time {
+  color: var(--muted);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.journal-step {
+  display: grid;
+  gap: 0.125rem;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+  font-weight: 600;
+}
+
+.journal-step small {
+  display: inline-flex;
+  gap: var(--space-1);
+  align-items: center;
+  color: var(--muted);
+  font-size: var(--text-meta);
+  line-height: var(--leading-meta);
+  font-weight: 400;
+}
+
+.journal li:is(.failed, .unknown) small {
+  color: var(--warning);
+  font-weight: 600;
+}
+
+/* ---------- While recording ---------- */
+
+/* The live bar's status line holds the step the agent reports, up to 240 characters. It stays on
+   one line and the state takes a fixed share of the row, so a new step never moves Stop. */
+.live-state {
+  flex: 1 1 14rem;
+}
+
+.live-state > .hint {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.trail {
+  display: grid;
+  gap: var(--space-1);
+}
+
+/* A new step rises in once; nothing already in the list moves. */
+.trail .journal li {
+  animation: arrive var(--duration-arrive) var(--ease-settle) both;
+}
+
+/* "In the video" under the setup's rows keeps clear of them. */
+.journal + .folded-part {
+  margin-block-start: var(--space-3);
+}
+
+/* What the agent does now. It never pulses: the clock beside it says it is still working. */
+.journal li.live .journal-step {
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.wait-clock {
+  margin-inline-start: var(--space-2);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.wait-clock::before {
+  content: "·";
+  margin-inline-end: var(--space-2);
+}
+
+/* Beside the thinking dots the clock needs no separator. */
+.message .wait-clock {
+  margin-inline-start: var(--space-3);
+  color: var(--muted);
+  font-size: var(--text-secondary);
+}
+
+.message .wait-clock::before {
+  content: none;
+}
+
+.trail-earlier {
+  justify-self: start;
+}
+
+.trail-earlier .icon,
+.trail-fold > summary .icon {
+  flex: none;
+  transition: transform var(--duration-settle) var(--ease-settle);
+}
+
+.trail-earlier[aria-expanded="true"] .icon,
+.trail-fold[open] > summary .icon {
+  transform: rotate(90deg);
+}
+
+.now-tag {
+  display: inline-block;
+  margin-inline-start: var(--space-2);
+  padding: 0 var(--space-2);
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: var(--text-meta);
+  line-height: var(--leading-meta);
+  font-weight: 700;
+}
+
+/* ---------- After the run ---------- */
+
+.trail-fold {
+  padding: 0 var(--space-3);
+  border-radius: var(--radius-control);
+  background: var(--band);
+}
+
+.trail-fold > summary {
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+  min-block-size: var(--target-min);
+  cursor: pointer;
+  font-size: var(--text-secondary);
+  font-weight: 600;
+}
+
+.trail-fold .journal {
+  margin-block-end: var(--space-3);
+}
+
+.run-summary {
+  font-size: var(--text-secondary);
+  font-weight: 600;
+}
+
+.agent-report-label {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.agent-report-label > h2 {
+  font-size: var(--text-secondary);
+  line-height: var(--leading-secondary);
+  color: var(--muted);
+}
+
+/* ---------- A reply that never reached the agent ---------- */
+
+.message.user .unsent {
+  display: grid;
+  gap: var(--space-1);
+  justify-items: end;
+  max-inline-size: min(85%, 34rem);
+}
+
+.message.user .unsent .bubble {
+  max-inline-size: 100%;
+}
+
+.unsent-note {
+  display: inline-flex;
+  gap: var(--space-1);
+  align-items: center;
+  color: var(--muted);
+  font-size: var(--text-meta);
+  line-height: var(--leading-meta);
+  font-weight: 600;
+}
+
+/* ---------- Answers the agent offered with its question ---------- */
+
+/* On the person's side, close under the question, the way their reply would land. */
+.answer-choices {
+  display: grid;
+  gap: var(--space-1);
+  justify-items: end;
+  margin-block-start: calc(-1 * var(--space-2));
+  animation: arrive var(--duration-arrive) var(--ease-settle) both;
+}
+
+.answer-choices .chip-list {
+  justify-content: flex-end;
+}
+
+.answer-chip {
+  max-inline-size: 100%;
+  padding: var(--space-1) var(--space-4);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: var(--text-secondary);
+  line-height: var(--leading-secondary);
+  text-align: start;
+  overflow-wrap: anywhere;
+}
+
+.answer-chip:not(:disabled):active {
+  border-color: var(--line);
+  background: var(--surface-pressed);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .answer-chip:not(:disabled):hover:not(:active) {
+    background: var(--surface-hover);
+  }
+}
+
+/* ---------- Not this, on the approval card ---------- */
+
+/* A low-stakes text button, its words lined up with the card's text. */
+.decline-toggle {
+  justify-self: start;
+  margin-block-start: calc(-1 * var(--space-2));
+  margin-inline-start: calc(-1 * var(--space-2));
+}
+
+.decline-note {
+  display: grid;
+  gap: var(--space-1);
+  margin-block-start: calc(-1 * var(--space-2));
+}
+
+.decline-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.decline-row input {
+  flex: 1 1 10rem;
+  min-inline-size: 0;
+}
+
+/* ---------- Jump to latest ---------- */
+
+.jump-latest {
+  border-radius: var(--radius-pill);
+  box-shadow: var(--shadow-layer);
+}
+
+.composer > .jump-latest {
+  position: absolute;
+  inset-block-end: calc(100% + var(--space-1));
+  inset-inline-start: 50%;
+  translate: -50% 0;
+  white-space: nowrap;
+}
+
+.jump-dock {
+  position: sticky;
+  inset-block-end: 0;
+  z-index: 3;
+  display: grid;
+  justify-items: center;
+  padding: var(--space-2) var(--gutter) var(--space-4);
+  pointer-events: none;
+}
+
+.jump-dock > * {
+  pointer-events: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .trail .journal li,
+  .answer-choices {
+    animation: none;
+  }
+
+  .trail-earlier .icon,
+  .trail-fold > summary .icon {
+    transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .trail-fold,
+  .now-tag,
+  .jump-latest {
+    border: 1px solid CanvasText;
+  }
+}
+
+/* An app's brief is a source to check, not a chat message from the person. */
+.card.app-request {
+  padding: var(--space-3);
+  gap: var(--space-1);
+  border: 1px solid var(--soft-line);
+  box-shadow: none;
+  overflow-wrap: anywhere;
+}
+
+.app-request .card-heading h2 {
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
+}
+
+.card.pick-card {
+  gap: var(--space-3);
+}
+
+.app-request > .actions,
+.app-request > .hint {
+  margin-block-start: var(--space-2);
+}
+
+.request-details > .quote + .quote {
+  margin-block-start: var(--space-2);
+}

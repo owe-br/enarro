@@ -1,0 +1,12 @@
+Mediabunny 1.65.0
+
+Enarro uses this library without source changes under the Mozilla Public License 2.0.
+The license is included as mediabunny.LICENSE.txt in this folder.
+
+Complete source, including the original notices:
+https://github.com/Vanilagy/mediabunny/tree/v1.65.0
+
+Published package, which also includes the source files:
+https://registry.npmjs.org/mediabunny/-/mediabunny-1.65.0.tgz
+
+Source revision: cd6612380c7e3f1261d74b9b550e6fc3b65a53bc

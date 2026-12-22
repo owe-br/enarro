@@ -1,0 +1,83 @@
+{
+  "recording": {
+    "id": "f063a137-5da9-480a-90f6-fe7c0a9869d2",
+    "title": "Connecting Your Calendar in Fennel",
+    "source": "tab",
+    "language": "en",
+    "status": "complete",
+    "owner": "offscreen",
+    "tabId": 160957373,
+    "startedAt": 1793861765285,
+    "updatedAt": 1793861786699,
+    "endedAt": 1793861786699,
+    "durationMs": 21390.399999976158,
+    "bytes": 117367,
+    "chunks": 4,
+    "mimeType": "video/mp4;codecs=avc3",
+    "width": 1280,
+    "height": 720,
+    "error": null
+  },
+  "entries": [
+    {
+      "id": "830e21dd-1940-44ff-84e1-9c077adce447",
+      "recordingId": "f063a137-5da9-480a-90f6-fe7c0a9869d2",
+      "atMs": 36,
+      "durationMs": 14,
+      "kind": "inspect",
+      "label": "observe",
+      "outcome": "ok",
+      "url": "http://localhost:43127/fennel",
+      "error": null
+    },
+    {
+      "id": "fd948321-0b62-4434-a405-a7207c83e133",
+      "recordingId": "f063a137-5da9-480a-90f6-fe7c0a9869d2",
+      "atMs": 5821,
+      "durationMs": 67,
+      "kind": "click",
+      "label": "Connect calendar",
+      "outcome": "ok",
+      "url": "http://localhost:43127/fennel",
+      "error": null,
+      "planStep": 2
+    },
+    {
+      "id": "5e2053d1-b90e-42fa-9e40-70488ba2b417",
+      "recordingId": "f063a137-5da9-480a-90f6-fe7c0a9869d2",
+      "atMs": 5895,
+      "durationMs": 133,
+      "kind": "inspect",
+      "label": "observe",
+      "outcome": "ok",
+      "url": "http://localhost:43127/fennel/id",
+      "error": null,
+      "planStep": 2
+    },
+    {
+      "id": "33a79f04-4d0a-4ea3-935b-d2c6d799b9f3",
+      "recordingId": "f063a137-5da9-480a-90f6-fe7c0a9869d2",
+      "atMs": 11690,
+      "durationMs": 6056,
+      "kind": "handoff",
+      "label": "Please sign in to Fennel ID and authorize calendar access.",
+      "outcome": "ok",
+      "url": "http://localhost:43127/fennel/id",
+      "error": null,
+      "startedBy": "agent",
+      "planStep": 3
+    },
+    {
+      "id": "c56c8ff7-bab9-4104-9de5-0488b5a303a2",
+      "recordingId": "f063a137-5da9-480a-90f6-fe7c0a9869d2",
+      "atMs": 17767,
+      "durationMs": 13,
+      "kind": "inspect",
+      "label": "observe",
+      "outcome": "ok",
+      "url": "http://localhost:43127/fennel/connected",
+      "error": null,
+      "planStep": 3
+    }
+  ]
+}

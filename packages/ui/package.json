@@ -1,0 +1,21 @@
+{
+  "name": "@enarro/ui",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Shared Enarro colors, type, icon paths, local assets and the Help link's loader.",
+  "exports": {
+    "./tokens.css": "./src/tokens.css",
+    "./base.css": "./src/base.css",
+    "./icons": "./src/icons.ts",
+    "./help": "./src/help.ts",
+    "./assets/*": "./assets/*"
+  },
+  "files": [
+    "src",
+    "assets"
+  ],
+  "sideEffects": [
+    "**/*.css"
+  ]
+}

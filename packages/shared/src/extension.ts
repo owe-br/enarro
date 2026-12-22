@@ -1,0 +1,4 @@
+// Chrome Web Store public identity. This is not a private signing key.
+export const EXTENSION_ID = "eaacffipoingejpojffdiifkkgffbaib";
+export const EXTENSION_PUBLIC_KEY =
+  "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAqYinSL5MBP7nSlQSGl5xDB+8I9oIUrq14QSn3L0WAZ+RE+F723tv+kb9eOJXJydc62tyj9G891L1kn75uSdGVjFfRLTtyWfZjWuHFJ2qR7qOclr57tXS6E7K4HzrXWbLbS1TQHVDLpDDL5YovrebgvAU9cxzq4AxrZ+JAfDtXSBTCVt4lHEJ0h2HS7r0YR+eQgkx+pLAs3DW8AZ1B2hIOBaR7Tzs97DpgprkhUr+1VE4LQe9loLkYYzN46E9ZwxtrIhV57Rhi5LNUktRcELgaccC0mYbeRdRFdR4/B1IcCPXecZvvAxj6kNBGLywmi/TN6TYf4EtXD3TH3Az9eLXLwIDAQAB";

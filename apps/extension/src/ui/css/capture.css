@@ -1,0 +1,150 @@
+/* Capture page: the screen-sharing tab that records and must stay open until the video is saved.
+   Shared tokens only. Selectors start at .capture-page so they win over older shared rules. */
+
+.capture-page {
+  display: grid;
+  place-items: center;
+  min-block-size: 100dvh;
+  padding: var(--space-6) var(--gutter);
+}
+
+.capture-page .capture-card {
+  display: grid;
+  gap: var(--space-6);
+  inline-size: min(100%, 34rem);
+  margin: 0;
+  padding: var(--space-5);
+  border-radius: var(--radius-panel);
+  background: var(--surface);
+  box-shadow: var(--shadow-rest);
+  animation: arrive var(--duration-arrive) var(--ease-settle) both;
+}
+
+.capture-page .display-status {
+  display: grid;
+  gap: var(--space-4);
+  align-items: stretch;
+  justify-content: stretch;
+}
+
+.capture-page h1 {
+  font-size: var(--text-panel-title);
+  line-height: var(--leading-panel-title);
+}
+
+/* The viewfinder: the logo's corner brackets around the place the video comes from. */
+.capture-page .viewfinder {
+  position: relative;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: var(--space-1);
+  min-block-size: clamp(8.5rem, 28vw, 10.5rem);
+  margin-block-end: var(--space-2);
+  padding: var(--space-6) var(--space-4);
+  text-align: center;
+}
+
+.capture-page .viewfinder::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 3px solid var(--line);
+  border-radius: var(--radius-card);
+  pointer-events: none;
+  mask:
+    linear-gradient(#000 0 0) top left / 2rem 2rem no-repeat,
+    linear-gradient(#000 0 0) top right / 2rem 2rem no-repeat,
+    linear-gradient(#000 0 0) bottom left / 2rem 2rem no-repeat,
+    linear-gradient(#000 0 0) bottom right / 2rem 2rem no-repeat;
+}
+
+/* Live: the brackets turn to ink around the red dot. Nothing here moves. */
+.capture-page .viewfinder[data-live]::before {
+  border-color: var(--ink);
+}
+
+.capture-page .viewfinder .dot-icon {
+  inline-size: 3.5rem;
+  block-size: 3.5rem;
+}
+
+.capture-page .viewfinder .state {
+  gap: var(--space-2) var(--space-3);
+  flex-wrap: wrap;
+  justify-content: center;
+  font-size: var(--text-section);
+  line-height: var(--leading-section);
+}
+
+.capture-page .viewfinder .state-mark {
+  inline-size: 0.875rem;
+  block-size: 0.875rem;
+}
+
+/* Schibsted Grotesk's tabular figures widen ":" too ("00 : 03"). A fixed box keeps the
+   centered line still while the digits stay proportional. */
+.capture-page .viewfinder .timer {
+  display: inline-block;
+  min-inline-size: 2.9em;
+  font-variant-numeric: normal;
+  text-align: start;
+}
+
+.capture-facts {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--muted);
+  font-size: var(--text-secondary);
+  line-height: var(--leading-secondary);
+}
+
+.capture-facts li {
+  display: grid;
+  grid-template-columns: 1.125rem 1fr;
+  gap: var(--space-3);
+  align-items: start;
+}
+
+.capture-facts .icon {
+  margin-block-start: 0.0625rem;
+}
+
+.capture-page .display-status > .actions {
+  margin-block-start: var(--space-2);
+}
+
+/* The result arrives like a dealt card. */
+.capture-page .recording-result {
+  animation: arrive var(--duration-arrive) var(--ease-settle) both;
+}
+
+@media (min-width: 40rem) {
+  .capture-page .capture-card {
+    padding: var(--space-8);
+  }
+
+  .capture-page h1 {
+    font-size: var(--text-app-title);
+    line-height: var(--leading-app-title);
+  }
+}
+
+@media (max-width: 26rem) {
+  .capture-page .display-status > .actions > :is(button, .button) {
+    flex: 1 1 100%;
+  }
+}
+
+@media (forced-colors: active) {
+  .capture-page .capture-card {
+    border: 1px solid CanvasText;
+  }
+
+  .capture-page .viewfinder::before {
+    border-color: CanvasText;
+  }
+}

@@ -1,0 +1,28 @@
+{
+  // The React rules run on the extension only, as in the old ESLint config. apps/web has React
+  // code that ESLint never checked with them, so they stay off there.
+  "$schema": "../../node_modules/oxlint/configuration_schema.json",
+  "extends": ["../../node_modules/@gusnips/oxlint/react.json", "../../.oxlintrc.json"],
+  "plugins": [],
+  "jsPlugins": [{ "name": "react-hooks-js", "specifier": "@gusnips/oxlint/react-hooks" }],
+  "rules": {
+    // Keep the existing native check outside src; the source override replaces it below.
+    "react/purity": "error",
+    "react/unsupported-syntax": "warn",
+    // The React preset enables these by default; this repo scopes them to src below.
+    "react-hooks-js/purity": "off",
+    "react-hooks-js/config": "off",
+    "react-hooks-js/gating": "off"
+  },
+  "overrides": [
+    {
+      "files": ["src/**/*.{ts,tsx}"],
+      "rules": {
+        "react/purity": "off",
+        "react-hooks-js/purity": "error",
+        "react-hooks-js/config": "error",
+        "react-hooks-js/gating": "error"
+      }
+    }
+  ]
+}

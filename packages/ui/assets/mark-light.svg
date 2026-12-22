@@ -1,0 +1,6 @@
+<!-- Derived from brand/mark.svg without its tile. Geometry unchanged; colors from packages/ui/src/tokens.css. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <title>Enarro</title>
+  <path d="M28 52V32a4 4 0 0 1 4-4h20M76 28h20a4 4 0 0 1 4 4v20M100 76v20a4 4 0 0 1-4 4H76M52 100H32a4 4 0 0 1-4-4V76" fill="none" stroke="#1d1d20" stroke-width="9" stroke-linecap="round"/>
+  <circle cx="64" cy="64" r="16" fill="#b42318"/>
+</svg>
