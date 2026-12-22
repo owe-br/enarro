@@ -48,6 +48,10 @@ export function App({ surface = "panel" }: { surface?: "panel" | "library" }) {
   const [retrying, setRetrying] = useState(false);
   const [newVideoPending, setNewVideoPending] = useState(false);
   const readVersion = useRef(0);
+  // The newest read each part shows. Reads overlap when changes come fast, and an older one never
+  // replaces a newer one. It still counts until then: waiting for the last read alone would keep a
+  // slow computer on "Loading..." for as long as the changes keep coming.
+  const shownVersion = useRef({ workspace: 0, mcp: 0 });
   const mounted = useRef(false);
   const activeId = useRef<string | null>(null);
 
@@ -56,7 +60,9 @@ export function App({ surface = "panel" }: { surface?: "panel" | "library" }) {
     // Tool requests are optional: a slow or failed read must never hold back Stop or the chat.
     void request({ target: "mcp", type: "status" }, McpUiStateSchema).then(
       (next) => {
-        if (mounted.current && version === readVersion.current) setMcp(next);
+        if (!mounted.current || version < shownVersion.current.mcp) return;
+        shownVersion.current.mcp = version;
+        setMcp(next);
       },
       () => undefined,
     );
@@ -65,7 +71,8 @@ export function App({ surface = "panel" }: { surface?: "panel" | "library" }) {
       request({ target: "background", type: "status" }, StatusSchema),
       request({ target: "agent", type: "status" }, RunSchema.nullable()),
     ]);
-    if (!mounted.current || version !== readVersion.current) return;
+    if (!mounted.current || version < shownVersion.current.workspace) return;
+    shownVersion.current.workspace = version;
     if (rows.status === "fulfilled") setRecordings(rows.value);
     if (current.status === "fulfilled") setStatus(current.value);
     if (nextRun.status === "fulfilled") setRun(nextRun.value);
