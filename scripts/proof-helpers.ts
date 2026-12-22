@@ -78,7 +78,7 @@ export async function approvalPlan(page: Page) {
   };
 }
 
-/** The run's plan stays pinned, folded and distinct from any earlier proposals. */
+/** A finished run keeps its plan in Plan and history, folded and distinct from earlier proposals. */
 export async function assertFinishedPlan(
   page: Page,
   title: string,
@@ -90,7 +90,7 @@ export async function assertFinishedPlan(
     await page.$('.chat .earlier-plan, .chat .now-tag, .run-plan [aria-current="step"]'),
     null,
   );
-  const result = await page.$eval('.composer .run-plan[data-status="complete"]', (card) => {
+  const result = await page.$eval('.run-history .run-plan[data-status="complete"]', (card) => {
     const part = card.querySelector('.plan-tracker[data-phase="ended"] [data-part="plan"]');
     return {
       title: card.querySelector("h2")?.textContent,

@@ -8,6 +8,7 @@ import { z } from "zod";
 import { JournalEntrySchema, RecordingSchema } from "../apps/extension/src/shared/protocol.ts";
 import { RunSchema, type AgentRun } from "../apps/extension/src/shared/agent.ts";
 import { PROOF_ORIGIN } from "../apps/extension/src/shared/fixture.ts";
+import { SIGN_IN_PROVIDER_IDS } from "../apps/extension/src/shared/providers.ts";
 import en from "../apps/extension/src/i18n/locales/en.json";
 import es from "../apps/extension/src/i18n/locales/es.json";
 import ptBR from "../apps/extension/src/i18n/locales/pt-BR.json";
@@ -115,6 +116,8 @@ function testChrome(): string {
 }
 
 const server = createProofServer();
+/** How long a page may take to show something. Long, so a busy computer is not a broken page. */
+const WAIT_MS = 60_000;
 const browser = await puppeteer.launch({
   executablePath: testChrome(),
   headless: true,
@@ -125,6 +128,8 @@ const browser = await puppeteer.launch({
   args: [
     "--lang=en-US",
     "--window-size=1440,900",
+    // With the Mac's screen locked, drawing on the graphics card takes seconds per picture.
+    "--disable-gpu",
     // No provider request can leave this disposable browser, even if a mock is lost on restart.
     "--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE localhost, EXCLUDE 127.0.0.1",
   ],
@@ -157,6 +162,7 @@ try {
 
   /** Every extension page this proof opens reports its uncaught errors here. */
   function watchErrors(target: Page): Page {
+    target.setDefaultTimeout(WAIT_MS);
     target.on("pageerror", (error) => {
       errors.push(`${target.url()}: ${String(error)}`);
     });
@@ -171,13 +177,13 @@ try {
   });
   const page = watchErrors(await browser.newPage());
   await page.goto(extensionUrl("library.html"), { waitUntil: "load" });
-  await page.waitForSelector(".empty", { timeout: 10_000 });
+  await page.waitForSelector(".empty", { timeout: WAIT_MS });
 
   // The toolbar action is what grants tab capture. Chrome treats it like a real click.
   await fixture.bringToFront();
   await extension.triggerAction(fixture);
   await page.bringToFront();
-  await page.waitForSelector(".empty", { timeout: 10_000 });
+  await page.waitForSelector(".empty", { timeout: WAIT_MS });
   // Keep the native panel out of library screenshots in the disposable test profile.
   await page.evaluate("chrome.sidePanel.setOptions({ enabled: false })");
 
@@ -241,7 +247,7 @@ try {
   async function startRecording(): Promise<void> {
     await tap('[data-action="start-recording"]');
     const failure = ".start-panel .feedback.error, .chat .feedback.error:has(.error-details)";
-    await page.waitForSelector(`.live-bar, ${failure}`, { timeout: 30_000 });
+    await page.waitForSelector(`.live-bar, ${failure}`, { timeout: WAIT_MS });
     const error = await page.$(failure);
     if (!error) return;
     const words = await error.evaluate((element) => element.textContent);
@@ -260,7 +266,7 @@ try {
         if (y < 0 || y > innerHeight) return false;
         return element.contains(document.elementFromPoint(x, y));
       },
-      { polling: 100, timeout: 5_000 },
+      { polling: 100, timeout: WAIT_MS },
       selector,
     );
   }
@@ -284,7 +290,7 @@ try {
             (item.textContent.trim() === text ||
               item.querySelector("strong")?.textContent === text),
         ),
-      { polling: 100, timeout: 10_000 },
+      { polling: 100, timeout: WAIT_MS },
       label,
     );
     await target.evaluate((text) => {
@@ -298,7 +304,7 @@ try {
     }, label);
   }
 
-  async function waitForText(text: string, target: Page = page, timeout = 10_000): Promise<void> {
+  async function waitForText(text: string, target: Page = page, timeout = WAIT_MS): Promise<void> {
     await target.waitForFunction(
       (text) => document.body.innerText.includes(text),
       { polling: 100, timeout },
@@ -455,7 +461,7 @@ try {
               [...document.querySelectorAll("video")].every(
                 (video) => !video.seeking && (video.readyState >= 2 || video.error !== null),
               ),
-            { timeout: 15_000 },
+            { timeout: WAIT_MS },
           );
           const measuredAt = Date.now();
           const metrics = await targetPage.evaluate(
@@ -662,7 +668,7 @@ try {
   async function waitForTheme(attribute: "light" | "dark", target: Page = page): Promise<void> {
     await target.waitForFunction(
       (attribute) => document.documentElement.getAttribute("data-theme") === attribute,
-      { polling: 100, timeout: 5_000 },
+      { polling: 100, timeout: WAIT_MS },
       attribute,
     );
   }
@@ -703,7 +709,7 @@ try {
       const marks: unknown = Reflect.get(window, "enarroThemeMarks");
       return typeof marks === "object" && marks !== null && Reflect.get(marks, "paintAt") !== -1;
     },
-    { timeout: 10_000 },
+    { timeout: WAIT_MS },
   );
   const marks = z
     .object({ themeAt: z.number(), paintAt: z.number() })
@@ -788,7 +794,7 @@ try {
     () =>
       !!document.querySelector(".live-bar .state.recording") ||
       !!document.querySelector('[role="alert"]'),
-    { timeout: 15_000 },
+    { timeout: WAIT_MS },
   );
   const failure = await page.$eval(
     "body",
@@ -805,11 +811,11 @@ try {
       [...document.querySelectorAll('[role="status"]')].some((element) =>
         element.textContent.includes(done),
       ),
-    { timeout: 20_000 },
+    { timeout: WAIT_MS },
     en.testDone,
   );
   await page.waitForSelector('.live-bar [data-action="stop-run"]:not(:disabled)', {
-    timeout: 10_000,
+    timeout: WAIT_MS,
   });
   await page.goto(extensionUrl("sidepanel.html"));
   await page.waitForSelector('.live-bar [data-action="stop-run"]:not(:disabled)');
@@ -844,7 +850,7 @@ try {
   });
   await degraded.goto(extensionUrl("sidepanel.html"));
   await degraded.waitForSelector('.live-bar [data-action="stop-run"]:not(:disabled)', {
-    timeout: 10_000,
+    timeout: WAIT_MS,
   });
   await degraded.evaluate("enarroRejectMcpRead()");
   await degraded.reload({ waitUntil: "load" });
@@ -856,7 +862,7 @@ try {
   );
   await captureMatrix("mcp-read-error-recording", [320, 390, 700], degraded);
   await degraded.click('.live-bar [data-action="stop-run"]');
-  await degraded.waitForSelector(".recording-result .state.complete", { timeout: 15_000 });
+  await degraded.waitForSelector(".recording-result .state.complete", { timeout: WAIT_MS });
   report.optionalMcpRead = {
     pendingReadDidNotBlockStop: true,
     failedReadKeptLiveBar: true,
@@ -864,7 +870,7 @@ try {
   };
   await degraded.close();
   await page.bringToFront();
-  await page.waitForSelector(".recording-result .state.complete", { timeout: 15_000 });
+  await page.waitForSelector(".recording-result .state.complete", { timeout: WAIT_MS });
   await screenshotUi("recording-complete.png");
 
   await tap('.recording-result [data-action="preview"]');
@@ -873,7 +879,7 @@ try {
       const video = document.querySelector<HTMLVideoElement>(".recording-result video[controls]");
       return !!video && video.readyState >= 1 && video.videoWidth > 0;
     },
-    { timeout: 15_000 },
+    { timeout: WAIT_MS },
   );
   const rawMedia: unknown = await page.$eval(".recording-result video[controls]", async (video) => {
     if (!(video instanceof HTMLVideoElement)) throw new Error("The preview is missing");
@@ -1018,7 +1024,7 @@ try {
       const video = document.querySelector<HTMLVideoElement>(".recording-result video[controls]");
       return !!video && !video.seeking && video.readyState >= 2;
     },
-    { timeout: 10_000 },
+    { timeout: WAIT_MS },
   );
   await screenshotUi("inline-preview.png");
   report.inlinePreview = await page.$eval(
@@ -1172,18 +1178,20 @@ try {
   await cancellationPage.click('.display-status button[data-action="panel"]');
   await cancellationPage.waitForFunction(
     () => !document.querySelector('.display-status button[data-action="panel"]:disabled'),
-    { polling: 100, timeout: 5_000 },
+    { polling: 100, timeout: WAIT_MS },
   );
   const panelFailure = await cancellationPage.$('[role="alert"]');
   if (panelFailure) throw new Error("Back to Enarro failed in the test browser.");
   await page.bringToFront();
   await page.waitForSelector(".live-bar .state.recording");
   await page.click('.live-bar [data-action="stop-run"]');
+  // The panel opens the finished video by itself. Wait for that before going anywhere else.
+  await page.waitForSelector(".recording-result .state.complete");
   await cancellationPage.waitForFunction(
     () =>
       !document.querySelector('.display-status [data-action="stop"]') &&
       !!document.querySelector(".display-status .actions"),
-    { polling: 100, timeout: 10_000 },
+    { polling: 100, timeout: WAIT_MS },
   );
   report.drawerCaptureControls = {
     returnToPanel: true,
@@ -1409,10 +1417,12 @@ try {
       });
       const packagedFetch = globalThis.fetch.bind(globalThis);
       Reflect.set(globalThis, "fetch", (url: unknown, init?: RequestInit) => {
-        // The extension's own files, such as a notification's icon, never leave the browser.
+        // The extension's own files, such as a notification's icon, never leave the browser, and
+        // its question to the local bridge before it connects never leaves this computer.
         if (
           (typeof url === "string" || url instanceof URL) &&
-          String(url).startsWith(chrome.runtime.getURL(""))
+          (String(url).startsWith(chrome.runtime.getURL("")) ||
+            /^http:\/\/127\.0\.0\.1:\d+\/health$/.test(String(url)))
         )
           return packagedFetch(url, init);
         const method = init?.method ?? "GET";
@@ -1557,7 +1567,7 @@ try {
   async function assertFixtureDetached(after: string): Promise<void> {
     const tabId = (await agentRun())?.tabId;
     assert(tabId);
-    const deadline = Date.now() + 5_000;
+    const deadline = Date.now() + WAIT_MS;
     while (await enarroAttached(tabId)) {
       if (Date.now() > deadline)
         throw new Error(`Enarro's debugger stayed attached to the test site after ${after}`);
@@ -1571,7 +1581,7 @@ try {
     // and keep it in front until the run's recording has saved its first video data.
     await source.bringToFront();
     const recordingId = (await agentRun())?.recordingId;
-    const deadline = Date.now() + 10_000;
+    const deadline = Date.now() + WAIT_MS;
     for (;;) {
       await source.evaluate(
         () =>
@@ -1596,7 +1606,7 @@ try {
     assert.equal(before?.status, expected);
     const oldTarget = workerTarget;
     await worker.close();
-    const deadline = Date.now() + 10_000;
+    const deadline = Date.now() + WAIT_MS;
     while (browser.targets().includes(oldTarget)) {
       if (Date.now() > deadline) throw new Error("The extension service worker did not stop");
       await new Promise((done) => setTimeout(done, 100));
@@ -1635,11 +1645,11 @@ try {
           rows[rows.length - 1]?.querySelector(".journal-step")?.firstChild?.textContent === label
         );
       },
-      { polling: 100, timeout: 10_000 },
+      { polling: 100, timeout: WAIT_MS },
       label,
     );
   }
-  async function waitForLiveLine(text: string, timeout = 10_000): Promise<void> {
+  async function waitForLiveLine(text: string, timeout = WAIT_MS): Promise<void> {
     await page.waitForFunction(
       (text) =>
         document.querySelector(".chat .trail li.live .journal-step > span")?.firstChild
@@ -1660,7 +1670,7 @@ try {
     const progress = `${filled(part === "setup" ? en.planSetupProgress : en.planProgress, { current: step, total: steps.length })}: ${text}`;
     await page.waitForFunction(
       (progress) => document.querySelector('.live-bar [role="status"]')?.textContent === progress,
-      { polling: 100, timeout: 10_000 },
+      { polling: 100, timeout: WAIT_MS },
       progress,
     );
     const active = `.composer .run-plan [data-phase="${part}"] [data-part="${part}"][open]`;
@@ -1752,7 +1762,7 @@ try {
       providersEn.sectionOther,
     ],
   );
-  assert.deepEqual(providerList.sections[0]?.providers, ["antigravity", "chatgpt", "claude"]);
+  assert.deepEqual(providerList.sections[0]?.providers, [...SIGN_IN_PROVIDER_IDS]);
   assert(providerList.sections[1]?.providers.includes("openai"));
   assert.deepEqual(providerList.sections[3]?.providers, ["custom"]);
   assert.equal(await page.$(".welcome .suggestions"), null);
@@ -1869,7 +1879,7 @@ try {
   // Answered, the choices leave the thread.
   await page.waitForFunction(() => !document.querySelector(".answer-chip"), {
     polling: 100,
-    timeout: 5_000,
+    timeout: WAIT_MS,
   });
   assert.equal(
     await page.$eval("#chat-input", (field) =>
@@ -1894,11 +1904,15 @@ try {
   await page.keyboard.press("Enter");
   const failedBody = await nextModelRequest();
   assert.deepEqual(wireMessages(failedBody).at(-1), { role: "user", content: answer });
-  await httpReply(
-    JSON.stringify({ error: { message: "The fake provider is busy." } }),
-    "application/json",
-    503,
-  );
+  // A busy provider is asked four times (MODEL_RETRY in agent/model.ts) before the run gives up.
+  for (let attempt = 1; attempt <= 4; attempt++) {
+    if (attempt > 1) assert.equal(await nextModelRequest(), failedBody);
+    await httpReply(
+      JSON.stringify({ error: { message: "The fake provider is busy." } }),
+      "application/json",
+      503,
+    );
+  }
   const notSent = await waitForRun("question");
   assert.equal(notSent.error, "model-unavailable");
   // The provider's own status and words stay with the run for a bug report.
@@ -1969,7 +1983,7 @@ try {
     consequentialSteps: [2],
   });
   await page.waitForSelector('[data-action="start-recording"]:not(:disabled)', {
-    timeout: 10_000,
+    timeout: WAIT_MS,
   });
   // The plan arrived at the bottom of the thread: Start recording is already in view.
   await assertInView('[data-action="start-recording"]');
@@ -2099,7 +2113,7 @@ try {
     en.sourceTab,
     "Before the agent names a step, the live bar says what it records",
   );
-  await page.waitForSelector(".chat .trail li.live .wait-clock", { timeout: 6_000 });
+  await page.waitForSelector(".chat .trail li.live .wait-clock", { timeout: WAIT_MS });
   assert.deepEqual(await trail(), [], "A page read never gets a row");
   const handoffMessage = "Finish signing in, then give control back.";
   await modelReply("handoff", { message: handoffMessage, blocker: "login-required", step: 1 });
@@ -2183,7 +2197,7 @@ try {
       }
       continue;
     }
-    await page.waitForSelector('[data-action="allow"]:not(:disabled)', { timeout: 10_000 });
+    await page.waitForSelector('[data-action="allow"]:not(:disabled)', { timeout: WAIT_MS });
     await assertInView('[data-action="allow"]');
     await assertPlanCursor(instruction.step, planSteps, confirmed);
     assert.equal(
@@ -2350,7 +2364,7 @@ try {
     throw new Error("The agent did not reach the result page");
   const doneMessage = "The local result page is visible. No live account was changed.";
   await modelReply("done", { message: doneMessage, completedStep: 4 });
-  await page.waitForSelector(".chat .recording-result .state.complete", { timeout: 15_000 });
+  await page.waitForSelector(".chat .recording-result .state.complete", { timeout: WAIT_MS });
   await page.waitForFunction(
     (doneMessage) =>
       [...document.querySelectorAll(".message.agent .bubble")].some(
@@ -2361,6 +2375,23 @@ try {
   );
   assert.equal(await page.$(".live-bar"), null);
   await assertFixtureDetached("own-provider run");
+  // Enarro makes the copy with captions by itself. Its button names the file once it is ready.
+  await page.waitForFunction(
+    async () => {
+      const reply: unknown = await chrome.runtime.sendMessage({
+        target: "narration-export",
+        type: "status",
+      });
+      return (
+        JSON.stringify(reply).includes('"state":"complete"') &&
+        /^Download (MP4|WebM) with captions$/.test(
+          document.querySelector('.chat .recording-result [data-action="download"]')?.textContent ??
+            "",
+        )
+      );
+    },
+    { polling: 250, timeout: 120_000 },
+  );
   const resultCard = await page.$eval(".chat .recording-result", (card) => ({
     title: card.querySelector(".recording-name a")?.textContent,
     timecode: card.querySelector(".timecode [aria-hidden='true']")?.textContent,
@@ -2373,7 +2404,6 @@ try {
   assert.match(resultCard.timecode ?? "", /^\d+:\d{2}$/);
   assert.match(resultCard.meta ?? "", /\d/);
   assert.equal(resultCard.play, true);
-  assert.match(resultCard.download ?? "", /^Download (MP4|WebM)$/);
   assert.match(resultCard.open ?? "", /library\.html#recording\/[a-z0-9-]+~[0-9a-f-]{36}$/);
   assert(
     await page.$eval("body", (element, hint) => element.innerText.includes(hint), en.checkVideo),
@@ -2409,7 +2439,7 @@ try {
   });
   await page.waitForFunction(
     (runLine) => document.querySelector(".chat .trail-fold > summary")?.textContent === runLine,
-    { polling: 100, timeout: 5_000 },
+    { polling: 100, timeout: WAIT_MS },
     runLine,
   );
   assert.equal(
@@ -2448,7 +2478,8 @@ try {
     labelledReport: true,
   };
   // The plan's captions caption the video alone: no action label, nothing for the step without
-  // one, and the first cue from the first logged row of step 1, page reads included.
+  // one. The first cue covers the opening page reads. A later one starts at the first row of its
+  // step that was not skipped.
   const captionPage = watchErrors(await browser.newPage());
   await captionPage.goto(new URL(resultCard.open ?? "", extensionUrl("")).href, {
     waitUntil: "load",
@@ -2464,10 +2495,11 @@ try {
   assert(!planVtt.includes(filled(en.stepClick, { control: "Show result" })), planVtt);
   // A WebVTT time as the track writes it: 00:00:01.234.
   const vttTime = (ms: number) => new Date(Math.round(ms)).toISOString().slice(11, 23);
-  const firstStepAt = (await journalRows(endedRecording.id))
-    .filter((entry) => entry.planStep === 1)
+  const thirdStepAt = (await journalRows(endedRecording.id))
+    .filter((entry) => entry.planStep === 3 && entry.outcome !== "declined" && !entry.paused)
     .reduce((first, entry) => Math.min(first, entry.atMs), Infinity);
-  assert(planVtt.includes(`${vttTime(firstStepAt)} --> `), planVtt);
+  assert(planVtt.includes("\n\n00:00:00.000 --> "), planVtt);
+  assert(planVtt.includes(`\n\n${vttTime(thirdStepAt)} --> `), planVtt);
   report.planCaptions = {
     planCardShowsEachUnderItsStep: true,
     exportedTrackHoldsOnlyPlanCaptions: true,
@@ -2481,7 +2513,7 @@ try {
       );
       return !!video && video.readyState >= 2 && video.videoWidth > 0;
     },
-    { timeout: 15_000 },
+    { timeout: WAIT_MS },
   );
   await screenshotUi("agent-complete.png");
   await captureMatrix("chat-result", [320, 390, 700]);
@@ -2657,7 +2689,7 @@ try {
           context.documentUrl && new URL(context.documentUrl).pathname === "/sidepanel.html",
       );
     },
-    { timeout: 5_000, polling: 100 },
+    { timeout: WAIT_MS, polling: 100 },
   );
   assert.equal(await page.$('[role="alert"]'), null);
   report.libraryToNativePanel = true;
@@ -2710,7 +2742,7 @@ try {
     sites: [],
   });
   await page.waitForSelector('[data-action="start-recording"]:not(:disabled)', {
-    timeout: 10_000,
+    timeout: WAIT_MS,
   });
   const approvalStatus = await mcp.waitFor(requestId, (value) => value.state === "approval");
   assert(approvalStatus.runId);
@@ -2728,7 +2760,7 @@ try {
     message: "The local start page is visible. No live account was changed.",
     step: 1,
   });
-  await page.waitForSelector(".chat .recording-result .state.complete", { timeout: 15_000 });
+  await page.waitForSelector(".chat .recording-result .state.complete", { timeout: WAIT_MS });
   await assertFixtureDetached("coding-tool run");
 
   report.agentPhase = "mcp-export-consent";
@@ -2758,7 +2790,7 @@ try {
         );
         return !!video && video.readyState >= 2 && video.videoWidth > 0;
       },
-      { timeout: 15_000 },
+      { timeout: WAIT_MS },
     );
     return z
       .object({
@@ -2929,7 +2961,7 @@ try {
   // Enarro brought the recorded tab to the front; Chrome barely paints the panel's tab behind it.
   await page.bringToFront();
   await page.goto(extensionUrl("sidepanel.html#chat"));
-  await page.waitForSelector(".chat .recording-result .state.complete", { timeout: 15_000 });
+  await page.waitForSelector(".chat .recording-result .state.complete", { timeout: WAIT_MS });
   const unattendedMedia = await chatPreviewMedia();
   const unattendedArtifact = await mcp.verifyArtifact(unattendedId, unattendedMedia);
   const screencastFrames = z
@@ -2940,6 +2972,7 @@ try {
   assert(engine.fps >= 5, `The screencast video ran at ${engine.fps} fps`);
   // Seek in the saved take using the journal times. The two fixture pages have different
   // background colors, so the saved file must show the first page, the second, then the first.
+  // A busy computer opens a tab slowly, so each page counts from the end of the action.
   const journal = await journalRows(unattendedRecording.id);
   const opened = journal.find((entry) => entry.kind === "navigate" && entry.planStep === 2);
   const switched = journal.find((entry) => entry.kind === "switch" && entry.planStep === 3);
@@ -2947,8 +2980,8 @@ try {
   assert(opened.atMs < switched.atMs && switched.atMs / 1_000 < engine.seconds);
   const at = [
     opened.atMs / 2,
-    (opened.atMs + switched.atMs) / 2,
-    (switched.atMs + engine.seconds * 1_000) / 2,
+    (opened.atMs + opened.durationMs + switched.atMs) / 2,
+    (switched.atMs + switched.durationMs + engine.seconds * 1_000) / 2,
   ];
   const colors = await page.$eval(
     ".chat .recording-result video[controls]",
@@ -3089,12 +3122,14 @@ try {
   const dialogId = z.uuid().parse(dialogRequest.requestId);
   await mcp.waitFor(dialogId, (value) => value.state === "approval");
   await page.bringToFront();
+  await page.waitForSelector('[data-action="start-recording"]:not(:disabled)');
   await tap('[data-action="start-recording"]');
   const dialogTarget = await browser.waitForTarget((item) => item.url() === dialogUrl);
   const dialogTab = await dialogTarget.page();
   if (!dialogTab) throw new Error("The browser dialog fixture did not open.");
+  // Only a click that may send, pay or delete checks that the pointer reached the page.
   const before = lastPage(await nextModelRequest()).controls.find(
-    (item) => item.name === "Continue on the page",
+    (item) => item.name === "Send the test form",
   );
   assert(before);
   await modelReply("click", { ref: before.ref, step: 1 });
@@ -3103,11 +3138,11 @@ try {
     (item) => item.name === "Open saved logins",
   );
   assert(login);
-  assert.equal(await clickCount(), "1", "An ordinary click did not reach the page");
+  assert.equal(await clickCount(), "1", "The click before the prompt did not reach the page");
   await modelReply("click", { ref: login.ref, step: 1 });
   await dialogTab.waitForSelector('[data-state="pending"]');
   const after = lastPage(await nextModelRequest()).controls.find(
-    (item) => item.name === "Continue on the page",
+    (item) => item.name === "Send the test form",
   );
   assert(after);
   await modelReply("click", { ref: after.ref, step: 1 });
@@ -3284,7 +3319,7 @@ try {
   await captureMatrix("agent-saving", [320, 390, 700]);
   const sharingClosed = new Promise<void>((resolve) => savingCapture.once("close", resolve));
   await savingCapture.evaluate("enarroFinishEncoderStop()");
-  await page.waitForSelector(".chat .recording-result .state.complete", { timeout: 15_000 });
+  await page.waitForSelector(".chat .recording-result .state.complete", { timeout: WAIT_MS });
   await assertFixtureDetached("stop while saving a screen recording");
   assert.equal(await page.$(".agent-report-label, .agent-report"), null);
   // Clear the aborted fake HTTP response without applying its now-stale model result.
@@ -3425,7 +3460,7 @@ try {
   }
   const setupSharingClosed = new Promise<void>((resolve) => setupCapture.once("close", resolve));
   await modelReply("done", { message: "The result is visible.", completedStep: 1 });
-  await page.waitForSelector(".chat .recording-result .state.complete", { timeout: 15_000 });
+  await page.waitForSelector(".chat .recording-result .state.complete", { timeout: WAIT_MS });
   assert.deepEqual((await agentRun())?.completedSteps, { setup: [1], plan: [1] });
   assert.equal((await recordingRows()).length, recordingsBeforeSetup + 1);
   const setupJournal = await journalRows(preparingRun.id);
@@ -3569,7 +3604,7 @@ try {
     message: "The user completed sign-in. The popup is not in the video.",
     step: 3,
   });
-  await page.waitForSelector(".chat .recording-result .state.complete", { timeout: 15_000 });
+  await page.waitForSelector(".chat .recording-result .state.complete", { timeout: WAIT_MS });
   const tabsRun = await agentRun();
   assert(tabsRun?.recordingId);
   const tabsJournal = await journalRows(tabsRun.recordingId);
@@ -3637,7 +3672,7 @@ try {
         [...row.querySelectorAll("p, button")].map((node) => node.textContent.trim()),
       ),
     ),
-    [[proofSite, en.passwordsOnDevice, en.remove]],
+    [[proofSite, en.passwordNoAccount, en.passwordsOnDevice, en.remove]],
   );
   assert.equal(
     await page.$eval('.settings-section form input[type="password"]', (field) =>
@@ -3691,7 +3726,7 @@ try {
     "The saved password did not reach the site's field",
   );
   await modelReply("done", { message: "Signed in with the saved password.", step: 2 });
-  await page.waitForSelector(".chat .recording-result .state.complete", { timeout: 15_000 });
+  await page.waitForSelector(".chat .recording-result .state.complete", { timeout: WAIT_MS });
   const savedRun = await agentRun();
   assert(savedRun?.recordingId);
   // Typed while the video recorded, so an AI app would get this video only with a yes.
@@ -3739,7 +3774,7 @@ try {
   await page.waitForSelector(".recording-list .recording-row");
   await page.waitForFunction(() => document.activeElement?.closest(".recording-row") !== null, {
     polling: 100,
-    timeout: 5_000,
+    timeout: WAIT_MS,
   });
   // Let late content (poster frames, the upload banner) settle before reading the position.
   await settle(page);
@@ -3866,7 +3901,7 @@ try {
       const video = document.querySelector<HTMLVideoElement>(".recording-detail video");
       return video !== null && video.readyState >= 2;
     },
-    { timeout: 15_000 },
+    { timeout: WAIT_MS },
   );
   await captureMatrix("partial-recording", [390, 1440]);
   report.partialStates = {
@@ -3921,6 +3956,9 @@ try {
     { legacyId, original },
   );
   await setLanguage("pt-BR");
+  await page.goto(extensionUrl("library.html"));
+  await worker.evaluate(() => chrome.runtime.sendMessage({ target: "ui", type: "refresh" }));
+  await page.waitForSelector(`[data-recording-id="${legacyId}"]`);
   await page.goto(extensionUrl(`library.html#recording/example-legacy~${legacyId}`));
   await page.waitForSelector(".recording-detail");
   await page.click(".more-exports summary");

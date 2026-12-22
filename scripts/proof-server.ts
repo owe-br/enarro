@@ -39,7 +39,7 @@ const pages: Record<string, { title: string; body: string }> = {
   },
   "/browser-dialog": {
     title: "Local sign-in prompt",
-    body: '<h1>Local sign-in prompt</h1><p>These buttons use test accounts in the disposable browser profile.</p><button id="saved-login">Open saved logins</button><button id="after-dialog">Continue on the page</button>',
+    body: '<h1>Local sign-in prompt</h1><p>These buttons use test accounts in the disposable browser profile.</p><button id="saved-login">Open saved logins</button><button id="after-dialog">Send the test form</button>',
   },
   "/passkey-dialog": {
     title: "Local passkey prompt",

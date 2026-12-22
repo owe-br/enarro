@@ -103,6 +103,8 @@ async function runProof() {
     args: [
       "--lang=en-US",
       "--autoplay-policy=no-user-gesture-required",
+      // With the Mac's screen locked, drawing on the graphics card takes seconds per picture.
+      "--disable-gpu",
       "--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE localhost, EXCLUDE 127.0.0.1",
     ],
   });

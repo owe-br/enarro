@@ -10,14 +10,14 @@ In Brave, on 2026-10-29: recording a tab, recording a window with its address ba
 
 | Check                                                                                        | Last full pass |
 | -------------------------------------------------------------------------------------------- | -------------- |
-| Chat, question, plan, Start, clicks, typing, password fill, takeover, Stop and the saved MP4 | 2026-12-10     |
-| A request from an AI app with no click, from the request to the saved file                   | 2026-12-10     |
-| The extension's worker restarted while a run waits for an answer or for Start                | 2026-11-01     |
-| Voice-over editor, caption times and the exported copy, in MP4 and WebM                      | 2026-11-26     |
-| A person's own voice: every failure, Stop, lost replies and where the key goes               | 2026-11-04     |
+| Chat, question, plan, Start, clicks, typing, password fill, takeover, Stop and the saved MP4 | 2026-12-22     |
+| A request from an AI app with no click, from the request to the saved file                   | 2026-12-22     |
+| The extension's worker restarted while a run waits for an answer or for Start                | 2026-12-22     |
+| Voice-over editor, caption times and the exported copy, in MP4 and WebM                      | 2026-12-22     |
+| A person's own voice: every failure, Stop, lost replies and where the key goes               | 2026-12-22     |
 | Two minutes of tab recording: 128 seconds of video in three saved pieces                     | 2026-10-31     |
 
-The account and Enarro's server were removed in December 2026, and the first screen, the Deepgram voice and the video templates were added. After that, the voice cases ran again on 2026-12-22, Deepgram included: every case passed, and the script then hung while it closed its own browser. The full browser check has not run on that version yet.
+The account and Enarro's server were removed in December 2026, and the first screen, the Deepgram voice and the video templates were added. The 2026-12-22 passes ran on that version, with fake AI and voice services.
 
 With a real Gemini key, on 2026-11-04, the packaged extension made one short voice test (2.24 s of audio in 5 s). A line of 1,889 characters took 38.8 s for 102.4 s of audio.
 

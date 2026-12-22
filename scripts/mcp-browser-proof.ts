@@ -126,6 +126,7 @@ export async function startMcpBrowserProof(cache: string) {
       "request_recording",
       "save_recording",
       "stop",
+      "video_template",
     ]);
     outputs.push({ name: "listTools", result: tools });
 
@@ -150,7 +151,7 @@ export async function startMcpBrowserProof(cache: string) {
       requestId: string,
       predicate: (body: z.infer<typeof ToolBodySchema>) => boolean,
     ) {
-      const deadline = Date.now() + 20_000;
+      const deadline = Date.now() + 60_000;
       let body = await status(requestId);
       while (!predicate(body)) {
         assert(
