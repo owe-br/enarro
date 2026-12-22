@@ -1788,7 +1788,7 @@ try {
   await page.click('.welcome .settings-form button[type="submit"]');
   await page.waitForSelector(".welcome .suggestions");
   await page.waitForFunction(() =>
-    document.querySelector(".composer .ai-chip")?.textContent.includes("OpenAI"),
+    document.querySelector(".composer .ai-chip")?.textContent.includes("enarro-browser-test"),
   );
   assert.equal(await modelRequestCount(), 0);
   await page.reload({ waitUntil: "load" });
