@@ -100,7 +100,7 @@ These match `apps/extension/wxt.config.ts`.
 - `debugger`: send clicks and typing to the tab of a recording the person approved. Chrome's debugging notice stays visible. When an AI app starts a recording and Chrome doesn't allow tab capture without a click, the frames of the same session make the video.
 - `alarms`: keep the local MCP bridge connected while the person has it on. Cleared when it is off.
 - `notifications`: tell the person that an AI app started a recording or that a recording waits for them.
-- `declarativeNetRequestWithHostAccess`: set the headers some AI providers need, only on the extension's own requests to them: no `Origin` or `Referer` for `api.anthropic.com` and for Ollama on this computer, and the User-Agent the Google Antigravity hosts expect. Websites and the person's tabs keep their headers.
+- `declarativeNetRequestWithHostAccess`: set the headers some AI providers need, only on the extension's own requests to them: no `Origin` or `Referer` for the providers in Enarro's list and for Ollama on this computer, and the User-Agent that the Google Antigravity and OpenCode hosts expect. Websites, the person's tabs and an address the person typed keep their headers.
 - Optional `https://*/*` and `http://*/*`: asked for one site at a time, when the person starts a plan on it or saves a provider. Installing grants none.
 - Optional `webNavigation`: asked when the person presses Start on a plan that may open tabs. It identifies the exact tab a click opened, so the recording can follow it. Enarro doesn't read browsing history.
 
