@@ -51,11 +51,17 @@ function start(film: HTMLElement): void {
   };
   let time = reduced.matches ? finished(0) : 0;
   let wanted = !reduced.matches;
-  let visible = false;
+  let panelShown = false;
+  let stageShown = false;
+  let asked = false;
   let frameId = 0;
   let last = 0;
   let held = 0;
-  const running = () => wanted && visible && !document.hidden;
+  // The film starts by itself only with its whole panel on screen. Someone who pressed a control
+  // asked to see it, so then the stage filling half the screen is enough: on a phone the sign-in
+  // chapter sits at the top of the stage and leaves part of the panel below the screen.
+  const visible = () => panelShown || (asked && stageShown);
+  const running = () => wanted && visible() && !document.hidden;
 
   const buttons = chapters.map((chapter, index) => {
     const button = document.createElement("button");
@@ -69,7 +75,7 @@ function start(film: HTMLElement): void {
     button.addEventListener("click", () => {
       jump(index);
       history.replaceState(null, "", `#${chapter.id}`);
-      if (!visible) showPanel(index);
+      if (!panelShown) showPanel(index);
     });
     return button;
   });
@@ -141,6 +147,8 @@ function start(film: HTMLElement): void {
   // taller than the screen, the panel's bottom edge goes to the bottom of the screen: the story is
   // told there. The sign-in chapter is the page at the top of the stage instead.
   const showPanel = (index: number, behavior?: ScrollBehavior): void => {
+    asked = true;
+    update();
     const how = behavior ?? (reduced.matches ? "instant" : "smooth");
     if (stage.offsetHeight > innerHeight && chapters[index]?.id !== "take-over")
       dock.scrollIntoView({ block: "end", behavior: how });
@@ -161,7 +169,7 @@ function start(film: HTMLElement): void {
     } else wanted = !wanted;
     held = 0;
     update();
-    if (wanted && !visible) showPanel(chapterAt(time));
+    if (wanted && !visible()) showPanel(chapterAt(time));
   };
 
   toggle.addEventListener("click", togglePlay);
@@ -179,7 +187,7 @@ function start(film: HTMLElement): void {
   // When the thumb is let go, show the frame it chose. Not while it moves: the page would scroll
   // under the finger.
   scrubber.addEventListener("change", () => {
-    if (!visible) showPanel(chapterAt(time));
+    if (!panelShown) showPanel(chapterAt(time));
   });
   reduced.addEventListener("change", () => {
     if (reduced.matches) wanted = false;
@@ -193,17 +201,20 @@ function start(film: HTMLElement): void {
   // starts only when the whole panel is on screen (the composer is its lowest part, on a phone it
   // scrolls in last), and keeps playing until half of it has gone. A panel taller than the screen
   // (a phone held sideways) plays while half the screen shows it. The 21 steps include 0.5 and 0.95.
-  new IntersectionObserver(
-    ([entry]) => {
-      if (!entry) return;
-      visible =
-        entry.boundingClientRect.height > innerHeight
-          ? entry.intersectionRect.height >= innerHeight / 2
-          : entry.intersectionRatio >= (visible ? 0.5 : 0.95);
+  const seen = new IntersectionObserver(
+    (entries) => {
+      for (const { target, boundingClientRect, intersectionRect, intersectionRatio } of entries) {
+        const fillsHalf = intersectionRect.height >= innerHeight / 2;
+        if (target === stage) stageShown = fillsHalf || intersectionRatio >= 0.5;
+        else if (boundingClientRect.height > innerHeight) panelShown = fillsHalf;
+        else panelShown = intersectionRatio >= (panelShown ? 0.5 : 0.95);
+      }
       update();
     },
     { threshold: Array.from({ length: 21 }, (_, step) => step / 20) },
-  ).observe(dock);
+  );
+  seen.observe(dock);
+  seen.observe(stage);
 
   film.classList.add("is-film");
   controls.hidden = false;

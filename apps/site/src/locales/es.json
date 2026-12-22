@@ -211,12 +211,17 @@
       },
       "own": {
         "title": "O usa otra IA",
-        "body": "Inicia sesión con un plan de Google Antigravity, ChatGPT o Claude que ya tengas, pega la clave de otro proveedor o ejecuta un modelo en tu ordenador.",
+        "body": "Inicia sesión con un plan que ya tengas, como el de ChatGPT, Claude o GitHub Copilot, pega la clave de otro proveedor o ejecuta un modelo en tu ordenador.",
         "providersLabel": "Proveedores que puedes elegir",
         "providers": [
           "Google Antigravity",
           "ChatGPT",
           "Claude",
+          "OpenCode Zen",
+          "Kimi Coding",
+          "Grok",
+          "Meta Muse",
+          "GitHub Copilot",
           "OpenAI",
           "Anthropic",
           "Google Gemini",
@@ -227,6 +232,7 @@
           "xAI",
           "Moonshot (Kimi)",
           "Z.ai",
+          "Qwen",
           "OpenCode Go",
           "Together",
           "Fireworks",
@@ -276,7 +282,7 @@
         },
         {
           "q": "¿Puedo usar mi suscripción de ChatGPT o Claude?",
-          "a": "Sí. En la configuración de IA de Enarro, inicia sesión con tu plan de Google Antigravity, ChatGPT o Claude. Se aplican los límites de uso de tu plan."
+          "a": "Sí. En la configuración de IA de Enarro, inicia sesión con tu plan de ChatGPT o Claude. También puedes entrar con Google Antigravity, GitHub Copilot, Grok, Kimi Coding, Meta Muse u OpenCode Zen. Se aplican los límites de uso de tu plan, y Anthropic y Google pueden limitar el uso fuera de sus propias apps."
         },
         {
           "q": "¿Cuánto cuesta?",
@@ -419,7 +425,7 @@
         "heading": "Qué se queda en tu ordenador",
         "paragraphs": [
           "La extensión guarda en este navegador tus grabaciones, conversaciones, planes, registros de acciones, narración, audios importados, instrucciones y ajustes. Los subtítulos, las guías escritas y los vídeos finales también se hacen ahí.",
-          "La clave de un proveedor o la contraseña de un sitio dura hasta que cierras el navegador, salvo que elijas guardarla en este dispositivo. El inicio de sesión con un plan de Google Antigravity, ChatGPT o Claude se queda en este dispositivo hasta que cierres sesión. Todo ello está en el almacenamiento de la extensión, donde Enarro no añade cifrado propio.",
+          "La clave de un proveedor o la contraseña de un sitio dura hasta que cierras el navegador, salvo que elijas guardarla en este dispositivo. El inicio de sesión con un plan, como el de ChatGPT o Claude, se queda en este dispositivo hasta que cierres sesión. Todo ello está en el almacenamiento de la extensión, donde Enarro no añade cifrado propio.",
           "Ese almacenamiento no es una copia de seguridad. Si quitas Enarro o borras sus datos, se borra todo lo que contiene, así que descarga los vídeos que quieras conservar."
         ]
       },

@@ -211,12 +211,17 @@
       },
       "own": {
         "title": "Or bring another AI",
-        "body": "Sign in with a Google Antigravity, ChatGPT or Claude plan you already have, paste another provider's key, or run a model on your own computer.",
+        "body": "Sign in with a plan you already have, such as ChatGPT, Claude or GitHub Copilot, paste another provider's key, or run a model on your own computer.",
         "providersLabel": "Providers you can pick",
         "providers": [
           "Google Antigravity",
           "ChatGPT",
           "Claude",
+          "OpenCode Zen",
+          "Kimi Coding",
+          "Grok",
+          "Meta Muse",
+          "GitHub Copilot",
           "OpenAI",
           "Anthropic",
           "Google Gemini",
@@ -227,6 +232,7 @@
           "xAI",
           "Moonshot (Kimi)",
           "Z.ai",
+          "Qwen",
           "OpenCode Go",
           "Together",
           "Fireworks",
@@ -276,7 +282,7 @@
         },
         {
           "q": "Can I use my ChatGPT or Claude subscription?",
-          "a": "Yes. In Enarro's AI settings, sign in with your Google Antigravity, ChatGPT or Claude plan. Your plan's usage limits apply."
+          "a": "Yes. In Enarro's AI settings, sign in with your ChatGPT or Claude plan. You can also sign in with Google Antigravity, GitHub Copilot, Grok, Kimi Coding, Meta Muse or OpenCode Zen. Your plan's usage limits apply, and Anthropic and Google may limit use outside their own apps."
         },
         {
           "q": "What does it cost?",
@@ -419,7 +425,7 @@
         "heading": "What stays on your computer",
         "paragraphs": [
           "The extension keeps your recordings, chats, plans, action logs, voice-over, imported audio, instructions and settings in this browser. Captions, written guides and final videos are made there too.",
-          "A provider key or a site password lasts until you close the browser, unless you choose to keep it on this device. Signing in with a Google Antigravity, ChatGPT or Claude plan stays on this device until you sign out. All of these sit in the extension's storage, where Enarro adds no encryption of its own.",
+          "A provider key or a site password lasts until you close the browser, unless you choose to keep it on this device. Signing in with a plan, such as ChatGPT or Claude, stays on this device until you sign out. All of these sit in the extension's storage, where Enarro adds no encryption of its own.",
           "This storage is not a backup. Removing Enarro or clearing its data deletes everything in it, so download the videos you want to keep."
         ]
       },

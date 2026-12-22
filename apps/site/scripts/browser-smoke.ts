@@ -50,7 +50,11 @@ const browser = await puppeteer
   .launch({
     executablePath: chrome(),
     headless: true,
-    args: ["--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE localhost, EXCLUDE 127.0.0.1"],
+    args: [
+      // With the Mac's screen locked, drawing on the graphics card takes seconds per picture.
+      "--disable-gpu",
+      "--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE localhost, EXCLUDE 127.0.0.1",
+    ],
   })
   .catch(async (error: unknown) => {
     await server.stop(true);
@@ -109,6 +113,12 @@ try {
     }
     assert.fail(`Browser condition did not become true: ${check.toString()}`);
   };
+  // For what takes time to happen (a smooth scroll, the film moving on), however busy the computer.
+  const until = async (check: (time: number) => boolean, time = 0): Promise<boolean> =>
+    page.waitForFunction(check, { timeout: 15_000 }, time).then(
+      () => true,
+      () => false,
+    );
   const screenshot = async (name: string, fullPage = false) => {
     await pause(80);
     const file = resolve(cache, `${name}.png`);
@@ -122,9 +132,9 @@ try {
       `${name}: no overflow`,
     );
   const open = async (target: Page, path: string) => {
-    const response = await target.goto(new URL(path, server.url).href, {
-      waitUntil: "networkidle0",
-    });
+    const response = await target.goto(new URL(path, server.url).href);
+    // goto's own "networkidle0" is reported by Chrome only once the film stops drawing.
+    await target.waitForNetworkIdle();
     await target.evaluate(() => document.fonts.ready);
     return response;
   };
@@ -334,7 +344,8 @@ try {
           await page.$eval(".chapters", (row) =>
             row.scrollIntoView({ block: "center", behavior: "instant" }),
           );
-          await page.click(`#${chapter.id} .chapter-button`);
+          // A locator clicks once the button has stopped moving: the page may still be scrolling.
+          await page.locator(`#${chapter.id} .chapter-button`).click();
           const time = await filmTime();
           assert(
             time >= chapter.start && time < (ends[index] ?? filmDuration),
@@ -799,16 +810,23 @@ try {
       });
       const frame = await page.$(".film-frame");
       if (!frame) throw new Error("Missing film frame");
-      // Two frames and a short wait let the compositor finish re-rasterising every tile: a shot taken
-      // mid-way keeps some old pixels, which reads as text with no contrast.
-      const settled = async () => {
-        await page.evaluate(
-          () => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))),
-        );
-        await pause(120);
+      // A shot taken before the compositor has painted every tile again keeps some old pixels, which
+      // reads as text with no contrast. The picture is done when two shots in a row are the same,
+      // and no longer the one from before the change.
+      const settledShot = async (before = "") => {
+        let last = "";
+        for (let attempt = 0; attempt < 20; attempt++) {
+          await page.evaluate(
+            () => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))),
+          );
+          await pause(120);
+          const shot = await frame.screenshot({ encoding: "base64" });
+          if (shot === last && shot !== before) return shot;
+          last = shot;
+        }
+        return last;
       };
-      await settled();
-      const drawn = await frame.screenshot({ encoding: "base64" });
+      const drawn = await settledShot();
       await page.evaluate(() => {
         const sheet = new CSSStyleSheet();
         sheet.replaceSync(
@@ -816,8 +834,7 @@ try {
         );
         document.adoptedStyleSheets = [sheet];
       });
-      await settled();
-      const bare = await frame.screenshot({ encoding: "base64" });
+      const bare = await settledShot(drawn);
       await page.evaluate(() => {
         document.adoptedStyleSheets = [];
       });
@@ -1001,6 +1018,7 @@ try {
   // to jump while only the buttons were on screen and stay frozen under a "Pause" label).
   for (const viewport of [
     { width: 390, height: 844 },
+    { width: 393, height: 700 },
     { width: 360, height: 740 },
     { width: 320, height: 640 },
   ]) {
@@ -1013,15 +1031,15 @@ try {
       `${viewport.width} px: the film waits until its panel is in view`,
     );
     await page.click("#take-over .chapter-button");
-    await pause(2_200);
-    const tap = await page.evaluate(() => ({
-      stageTop: document.querySelector(".stage")?.getBoundingClientRect().top ?? -1e6,
-    }));
     assert(
-      (await filmTime()) > filmChapters[4].start + 300,
-      `${viewport.width} px: a chapter button on a phone plays the film from that chapter`,
+      await until(
+        (time) =>
+          Number(document.querySelector<HTMLInputElement>(".film-scrubber")?.value) > time &&
+          (document.querySelector(".stage")?.getBoundingClientRect().top ?? -1e6) > -2,
+        filmChapters[4].start + 300,
+      ),
+      `${viewport.width} px: a chapter button on a phone brings the stage back and plays from there`,
     );
-    assert(tap.stageTop > -2, `${viewport.width} px: a chapter button brings the stage into view`);
     // Play from the controls with the picture off screen: the label must not lie. The page scrolls
     // the panel back, with its bottom edge at the bottom of the screen, and the film plays.
     await seek(1_000);
@@ -1032,18 +1050,19 @@ try {
     assert.equal(await filmState(), "paused");
     await page.click(".film-toggle");
     const beforePlay = await filmTime();
-    await pause(1_800);
-    const panel = await page.evaluate(() => {
-      const box = document.querySelector(".dock")?.getBoundingClientRect();
-      return { top: box?.top ?? -1e6, bottom: box?.bottom ?? 1e6, screen: innerHeight };
-    });
     assert(
-      (await filmTime()) > beforePlay + 600,
+      await until(
+        (time) => Number(document.querySelector<HTMLInputElement>(".film-scrubber")?.value) > time,
+        beforePlay + 600,
+      ),
       `${viewport.width} px: Play with the picture off screen plays it`,
     );
     assert(
-      panel.top >= -2 && panel.bottom <= panel.screen + 2,
-      `${viewport.width} px: Play brings the whole panel into view (${panel.top} to ${panel.bottom})`,
+      await until(() => {
+        const box = document.querySelector(".dock")?.getBoundingClientRect();
+        return box !== undefined && box.top >= -2 && box.bottom <= innerHeight + 2;
+      }),
+      `${viewport.width} px: Play brings the whole panel into view`,
     );
   }
 
@@ -1210,8 +1229,8 @@ try {
   );
   // Play advances one finished chapter frame every 3.5 s, and nothing in between.
   await open(page, "/en");
-  const slideshowStart = Date.now();
   await page.click(".film-toggle");
+  const slideshowStart = Date.now();
   const slides: { value: number; at: number }[] = [];
   while (Date.now() - slideshowStart < 8_000) {
     const value = await filmTime();
@@ -1224,7 +1243,10 @@ try {
     "The slideshow shows chapter 1, 2 and 3 as finished frames, one after the other",
   );
   assert(
-    slides.every((slide, index) => index === 0 || Math.abs(slide.at - index * 3_500) < 700),
+    slides.every((slide, index) => {
+      const previous = slides[index - 1];
+      return !previous || Math.abs(slide.at - previous.at - 3_500) < 700;
+    }),
     `The slideshow steps about every 3.5 s (${slides.map((slide) => slide.at).join(", ")} ms)`,
   );
   await page.setViewport(viewports.phone);
