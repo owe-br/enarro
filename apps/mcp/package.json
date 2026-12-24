@@ -5,7 +5,7 @@
   "type": "module",
   "license": "MIT",
   "author": "Gustavo Salomé <contato@openwings.com.br>",
-  "homepage": "https://enarro.app",
+  "homepage": "https://enarro.owe.com.br",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/owe-br/enarro.git",
@@ -20,7 +20,7 @@
     "demo",
     "enarro"
   ],
-  "mcpName": "app.enarro/enarro",
+  "mcpName": "io.github.owe-br/enarro",
   "bin": {
     "enarro-mcp": "dist/enarro-mcp.js"
   },

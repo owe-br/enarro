@@ -14,16 +14,29 @@ A direct push to `main` starts nothing.
 
 ## Releases
 
-A tag `ext-v<version>` starts `release-extension.yml`. It checks that every manifest names that version, packs the extension zip and the MCP bundle, attaches both to the GitHub release, publishes `enarro-mcp` to npm and updates the MCP Registry.
+`bun run release patch` prepares the version, the commit and the tag. `git push --atomic --follow-tags origin main` sends them (`--atomic` keeps the tag back when `main` is refused), and the tag `ext-v<version>` starts `release-extension.yml`. It:
 
-`bun run release patch` prepares the version, the commit and the tag. Sending the zip to the Chrome Web Store is done by hand.
+1. checks that every manifest names that version and packs the extension zip and the MCP bundle
+2. attaches both to the GitHub release
+3. publishes `enarro-mcp` to npm
+4. publishes `io.github.owe-br/enarro` to the MCP Registry
+5. copies `plugin/` and the registry entry to [owe-br/plugins](https://github.com/owe-br/plugins)
+
+If a step fails, fix the cause and run the failed job again: what is already published is skipped. Sending the zip to the Chrome Web Store is done by hand.
+
+npm and the MCP Registry need no secret. npm trusts this repository and this workflow file (npmjs.com, `enarro-mcp`, Settings, Trusted Publisher), so renaming the file or moving the repository means setting that again. Allow `npm publish` there, and release within 2 days: npm drops a new publisher that has not published by then. The registry gives the `io.github.owe-br` names to repositories of this organization.
+
+## Addresses
+
+The site is https://enarro.owe.com.br. The old address, enarro.app, sends each path to the same path on the new one until it expires on 2027-10-25. The rule lives in Cloudflare, on the enarro.app zone.
+
+Before that day, take the old registry name out of use (`app.enarro/enarro`, signed with the key for enarro.app). Whoever registers the domain next can publish under it.
 
 ## Secrets and variables
 
-| Kind     | Name                    | Used for                                                                 |
-| -------- | ----------------------- | ------------------------------------------------------------------------ |
-| Secret   | `CLOUDFLARE_API_TOKEN`  | Site deploy. Needs Cloudflare Pages: Edit                                |
-| Secret   | `CLOUDFLARE_ACCOUNT_ID` | Site deploy                                                              |
-| Secret   | `NPM_TOKEN`             | Publishing `enarro-mcp`. Not needed when that version is already on npm  |
-| Secret   | `MCP_REGISTRY_KEY`      | Signs the MCP Registry entry for `enarro.app`. Skipped when it isn't set |
-| Variable | `CI_RUNNER`             | Another runner. Defaults to `ubuntu-24.04`                               |
+| Kind     | Name                    | Used for                                                                                                |
+| -------- | ----------------------- | ------------------------------------------------------------------------------------------------------- |
+| Secret   | `CLOUDFLARE_API_TOKEN`  | Site deploy. Needs only Cloudflare Pages: Edit                                                          |
+| Secret   | `CLOUDFLARE_ACCOUNT_ID` | Site deploy                                                                                             |
+| Secret   | `PLUGINS_DEPLOY_KEY`    | Writes the plugin to owe-br/plugins. A deploy key of that repository only                               |
+| Variable | `CI_RUNNER`             | Another runner for CI and the site deploy. Defaults to `ubuntu-24.04`. Releases always use GitHub's own |

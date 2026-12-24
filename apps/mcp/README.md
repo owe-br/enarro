@@ -1,6 +1,6 @@
 # enarro-mcp
 
-The local MCP server for [Enarro](https://enarro.app). Let Claude Code, Cursor, Codex or any MCP client ask the Enarro Chrome extension to record real browser videos.
+The local MCP server for [Enarro](https://enarro.owe.com.br). Let Claude Code, Cursor, Codex or any MCP client ask the Enarro Chrome extension to record real browser videos.
 
 ```text
 request_recording(goal: "Show how to invite a teammate", site: "https://app.example.com")

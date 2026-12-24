@@ -9,15 +9,11 @@
  * `apps/extension/package.json` is the single source of truth: the git tag
  * (`ext-v<version>`), extension zip (`apps/extension/dist/enarro-<version>-chrome.zip`),
  * standalone MCP bundle (`dist/enarro-<version>-mcp.js`), npm package (`enarro-mcp`),
- * MCP Registry manifest and plugin launchers all move together. It also commits the new plugin/
- * and registry entry to a local clone of the public marketplace (owe-br/plugins). Never pushes:
- * pushing stays explicit, and the final lines print both push commands.
+ * MCP Registry manifest and plugin launchers all move together. Never pushes: pushing stays
+ * explicit. The pushed tag starts release-extension.yml, which publishes everything.
  * Run `bun run release --check` to verify the version helpers without changing files.
  */
 import assert from "node:assert/strict";
-import { existsSync, mkdirSync, rmSync } from "node:fs";
-import { homedir } from "node:os";
-import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { $ } from "bun";
 import { z } from "zod";
@@ -36,11 +32,6 @@ const FOLLOWERS = [
 
 /** Plugin launchers pinning the exact `enarro-mcp@<version>` npm release. */
 const PINNED = ["plugin/.mcp.json", "plugin/mcp.json"] as const;
-
-/** The public marketplace: `claude plugin install enarro --marketplace owe-br/plugins`. */
-const MARKETPLACE = "owe-br/plugins";
-/** The release's clone of the marketplace. Safe to delete: the next release clones it again. */
-const MARKETPLACE_CLONE = resolve(homedir(), ".cache/enarro/plugins");
 
 /** All JSON files rewritten by a bump. */
 const JSON_FILES = [VERSION_FILE, ...FOLLOWERS, ...PINNED] as const;
@@ -77,25 +68,6 @@ function replacePinnedLauncher(text: string, from: string, to: string): string {
   const target = `enarro-mcp@${from}`;
   if (!text.includes(target)) throw new Error(`Expected ${target} to replace with ${to}.`);
   return text.replaceAll(target, `enarro-mcp@${to}`);
-}
-
-/**
- * Commit the released plugin/ and MCP Registry entry to the marketplace clone, on a branch made
- * from its main. Only tracked files go in, so no local scratch file reaches the public repository.
- */
-async function stageMarketplace(version: string): Promise<void> {
-  const clone = MARKETPLACE_CLONE;
-  if (!existsSync(resolve(clone, ".git"))) await $`gh repo clone ${MARKETPLACE} ${clone} -- -q`;
-  await $`git -C ${clone} fetch -q origin main`;
-  await $`git -C ${clone} checkout -q -B enarro-release origin/main`;
-  const plugin = resolve(clone, "plugins/enarro");
-  rmSync(plugin, { recursive: true, force: true });
-  mkdirSync(plugin, { recursive: true });
-  await $`git archive HEAD plugin | tar -x --strip-components=1 -C ${plugin}`;
-  // Bun.write makes the registry folder when it is missing.
-  await Bun.write(resolve(clone, "registry/enarro/server.json"), Bun.file("apps/mcp/server.json"));
-  await $`git -C ${clone} add -A plugins/enarro registry/enarro`;
-  await $`git -C ${clone} commit -q -m ${`chore(enarro): release ${version}`} -m ${`Copy Enarro's plugin/ and MCP Registry entry at ${version}, pinned to enarro-mcp@${version}.`}`;
 }
 
 function fail(...lines: string[]): never {
@@ -278,24 +250,13 @@ async function main(): Promise<void> {
     );
   }
 
-  // The marketplace copy goes live only after npm serves the new package: a plugin pinned to a
-  // version npm does not have yet cannot start its server.
-  let marketplace: string;
-  try {
-    await stageMarketplace(next);
-    marketplace = `until npm view enarro-mcp@${next} version >/dev/null 2>&1; do sleep 10; done; git -C ${MARKETPLACE_CLONE} push origin HEAD:main`;
-  } catch (error) {
-    marketplace = `not staged (${error instanceof Error ? error.message : String(error)}). In ${MARKETPLACE}, copy plugin/ to plugins/enarro and apps/mcp/server.json to registry/enarro/server.json once npm serves enarro-mcp@${next}.`;
-  }
-
   console.log(`\nReleased ${next}`);
   console.log(`  artifact  ${archive}`);
   console.log(`  artifact  ${daemonBundle}`);
   console.log(`  tag       ${tag}`);
   console.log(
-    "  publish   git push --follow-tags (CI attaches the artifacts to the GitHub Release and publishes enarro-mcp)",
+    "  publish   git push --atomic --follow-tags origin main (GitHub publishes the release, npm, the MCP Registry and the plugin)",
   );
-  console.log(`  plugin    ${marketplace}`);
 }
 
 if (import.meta.main) await main();
