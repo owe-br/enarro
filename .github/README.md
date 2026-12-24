@@ -30,7 +30,7 @@ npm and the MCP Registry need no secret. npm trusts this repository and this wor
 
 The site is https://enarro.owe.com.br. The old address, enarro.app, sends each path to the same path on the new one until it expires on 2027-10-25. The rule lives in Cloudflare, on the enarro.app zone.
 
-Before that day, take the old registry name out of use (`app.enarro/enarro`, signed with the key for enarro.app). Whoever registers the domain next can publish under it.
+The old registry name, `app.enarro/enarro`, is marked deprecated and points to the new one. Before that day, mark it deleted, with the key for enarro.app. Whoever registers the domain next can publish under it.
 
 ## Secrets and variables
 
