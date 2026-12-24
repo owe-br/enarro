@@ -3,7 +3,7 @@
   "owner": {
     "name": "Gustavo Salomé",
     "email": "contato@openwings.com.br",
-    "url": "https://enarro.app"
+    "url": "https://enarro.owe.com.br"
   },
   "description": "The Enarro plugin: lets Claude Code, Codex and other MCP clients request real browser recordings from the Enarro Chrome extension.",
   "plugins": [

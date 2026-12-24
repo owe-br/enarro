@@ -75,13 +75,13 @@ One language per video. The plan, the agent's messages, captions, guide and voic
 ### Storage and availability
 
 - Recordings, chats and settings live in the extension's local storage until the person deletes them. Removing the extension deletes them all. There is no upload and no share link: the person downloads the file and puts it where the reviewer or the reader needs it.
-- The site (enarro.app) has a home page and one page per reviewed kind of video, in three languages, built from the same templates the extension uses. In Portuguese, a Help link in the top bar opens the help center (help.featury.app/olhary/enarro) in a featury panel beside the link, and featury receives what the person searches for or comments on there. The help pages exist only in Portuguese.
+- The site (enarro.owe.com.br) has a home page and one page per reviewed kind of video, in three languages, built from the same templates the extension uses. In Portuguese, a Help link in the top bar opens the help center (help.featury.app/olhary/enarro) in a featury panel beside the link, and featury receives what the person searches for or comments on there. The help pages exist only in Portuguese.
 - Free, under the MIT license. No plans, prices or paid features.
-- The extension is not in the Chrome Web Store yet. The zip is on the GitHub releases page.
+- The Chrome Web Store still has 0.3.33, the last version with an account. The current zip is on the GitHub releases page.
 
 ## Voice and brand
 
-The name is Enarro (from "narrar", to narrate); the domain is enarro.app. Talk like a helpful teammate: short sentences, plain verbs, the real numbers and names. A child should follow what a button does; a junior developer should follow the first example without looking anything up.
+The name is Enarro (from "narrar", to narrate); the domain is enarro.owe.com.br. Talk like a helpful teammate: short sentences, plain verbs, the real numbers and names. A child should follow what a button does; a junior developer should follow the first example without looking anything up.
 
 Describe what happens, at the moment it matters ("Messages and page text go to OpenAI to plan and drive this video."). Never add reassurances about things nobody asked about ("we never upload", "we don't keep your key"): they plant a worry. No hype, no exclamation marks, no em dashes, sentence case everywhere.
 

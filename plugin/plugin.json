@@ -6,9 +6,9 @@
   "author": {
     "name": "Gustavo Salomé",
     "email": "contato@openwings.com.br",
-    "url": "https://enarro.app"
+    "url": "https://enarro.owe.com.br"
   },
-  "homepage": "https://enarro.app",
+  "homepage": "https://enarro.owe.com.br",
   "repository": "https://github.com/owe-br/plugins",
   "license": "MIT",
   "keywords": ["browser", "chrome", "video", "recording", "demo", "enarro"],
@@ -26,9 +26,9 @@
           "Follow the recording step by step until it is complete",
           "Save the finished MP4 or WebM video locally"
         ],
-        "websiteURL": "https://enarro.app",
-        "privacyPolicyURL": "https://enarro.app/privacy",
-        "termsOfServiceURL": "https://enarro.app/terms",
+        "websiteURL": "https://enarro.owe.com.br",
+        "privacyPolicyURL": "https://enarro.owe.com.br/privacy",
+        "termsOfServiceURL": "https://enarro.owe.com.br/terms",
         "defaultPrompt": [
           "Use Enarro to record a short tour of our settings page.",
           "Ask Enarro to record how to invite a teammate, step by step.",

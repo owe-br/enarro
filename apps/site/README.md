@@ -1,6 +1,6 @@
 # Enarro public site
 
-The static site at [enarro.app](https://enarro.app): real HTML and CSS plus small first-party scripts. Portuguese pages also load featury's help panel. There is no form, account or analytics.
+The static site at [enarro.owe.com.br](https://enarro.owe.com.br): real HTML and CSS plus small first-party scripts. Portuguese pages also load featury's help panel. There is no form, account or analytics.
 
 ## Build and view
 

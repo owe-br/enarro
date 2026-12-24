@@ -404,7 +404,7 @@
     "description": "O que o Enarro guarda no seu computador, o que vai para a IA e a voz que você escolher e como apagar.",
     "heading": "Política de privacidade",
     "intro": "O Enarro roda no seu navegador. Seus vídeos e configurações ficam no seu computador. O que a IA e a voz precisam vai direto para o provedor que você escolher.",
-    "notice": "Atualizado em 22 de dezembro de 2026.",
+    "notice": "Atualizado em 24 de dezembro de 2026.",
     "sections": [
       {
         "heading": "Quem opera o Enarro",
@@ -417,7 +417,7 @@
       {
         "heading": "O que esta política cobre",
         "paragraphs": [
-          "Esta política cobre o enarro.app, a extensão Enarro e a ponte MCP dela, o pequeno programa que permite a um app de IA no seu computador pedir um vídeo ao Enarro.",
+          "Esta política cobre o enarro.owe.com.br, a extensão Enarro e a ponte MCP dela, o pequeno programa que permite a um app de IA no seu computador pedir um vídeo ao Enarro.",
           "O Enarro funciona sem conta. Suas gravações, mensagens, chaves e senhas não passam por um servidor nosso."
         ]
       },
@@ -464,7 +464,7 @@
       {
         "heading": "Este site",
         "paragraphs": [
-          "A Cloudflare hospeda o enarro.app. Para entregar as páginas e proteger o site, ela processa o seu endereço de internet (IP), os dados do navegador e o horário de cada acesso.",
+          "A Cloudflare hospeda o enarro.owe.com.br. Para entregar as páginas e proteger o site, ela processa o seu endereço de internet (IP), os dados do navegador e o horário de cada acesso.",
           "Nas páginas em português, o painel de Ajuda vem do featury, nosso produto irmão. Ele recebe o seu endereço de internet e o que você busca ou escreve ali.",
           "O site não tem anúncios, medição de visitas nem cookies opcionais. Ele guarda no navegador a sua escolha de tema claro ou escuro."
         ]

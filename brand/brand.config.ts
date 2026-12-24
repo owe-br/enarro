@@ -1,5 +1,5 @@
 /**
- * Generator-facing brand config for enarro.app.
+ * Generator-facing brand config for enarro.owe.com.br.
  *
  * The masters live beside this file:
  *   - icon.svg: the mark (four viewfinder corner brackets around the red tally dot).
@@ -15,7 +15,7 @@ export const BRAND = {
   name: "Enarro",
   tagline:
     "You describe the video. Enarro plans the steps, drives your browser and records it while you approve each click.",
-  domain: "enarro.app",
+  domain: "enarro.owe.com.br",
   /**
    * One site share card per language. `title` must be the site's own home heading in that
    * language (home.heading in apps/site/src/locales) and `subtitle` one sentence of its home.intro:

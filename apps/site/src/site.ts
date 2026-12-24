@@ -24,7 +24,7 @@ type Page = (typeof pages)[number] | "notFound";
 type Catalog = typeof en;
 type FilmCopy = Catalog["home"]["film"];
 export const catalogs: Record<Locale, Catalog> = { en, "pt-BR": ptBR, es };
-export const origin = "https://enarro.app";
+export const origin = "https://enarro.owe.com.br";
 const languageNames = { en: "English", "pt-BR": "Português", es: "Español" };
 const sourceUrl = "https://github.com/owe-br/enarro";
 // The permanent extension ID's store page.
@@ -113,12 +113,12 @@ const template = `<!doctype html>
   <title>Enarro</title>
   <meta name="description" content="Enarro">
   <meta name="robots" content="index, follow">
-  <link rel="canonical" href="https://enarro.app/en">
+  <link rel="canonical" href="${origin}/en">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Enarro">
   <meta property="og:title" content="Enarro">
   <meta property="og:description" content="Enarro">
-  <meta property="og:url" content="https://enarro.app/en">
+  <meta property="og:url" content="${origin}/en">
   <meta property="og:image" content="${origin}/${ogFallback}">
   <meta property="og:image:alt" content="${escapeAttr(en.home.heading)}">
   <meta property="og:image:width" content="1200">

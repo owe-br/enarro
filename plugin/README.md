@@ -4,7 +4,7 @@ Lets Claude Code, Codex, Cursor and other MCP clients ask the Enarro Chrome exte
 
 ## What you need
 
-1. The Enarro Chrome extension, with your AI set up in it. See [enarro.app](https://enarro.app).
+1. The Enarro Chrome extension, with your AI set up in it. See [enarro.owe.com.br](https://enarro.owe.com.br).
 2. **Enable the bridge** turned on in Enarro under **Settings -> MCP**. It stays off until you turn it on. Right below it, **Let AI apps record without asking** (on by default) lets an ordinary plan record and save with no click; turn it off to start each one yourself in Enarro's chat.
 3. [bun](https://bun.sh). The plugin starts the shared local bridge with `bunx enarro-mcp`.
 
@@ -40,4 +40,4 @@ The bridge runs locally on `127.0.0.1` and shares one process across your MCP cl
 - Planning and browser actions run inside Enarro using the AI provider the person selected there. Your API keys and saved passwords never cross the MCP bridge. An AI app can send the sign-in of a test account, for that video only.
 - `save_recording` writes only this session's completed video into the private mode-700 local recordings folder (mode 600 per file). With the switch off, the person allows each video in Enarro first.
 
-See the [privacy policy](https://enarro.app/privacy) and [terms of use](https://enarro.app/terms).
+See the [privacy policy](https://enarro.owe.com.br/privacy) and [terms of use](https://enarro.owe.com.br/terms).

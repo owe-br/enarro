@@ -6,14 +6,14 @@
   "author": {
     "name": "Gustavo Salomé",
     "email": "contato@openwings.com.br",
-    "url": "https://enarro.app"
+    "url": "https://enarro.owe.com.br"
   },
-  "homepage": "https://enarro.app",
+  "homepage": "https://enarro.owe.com.br",
   "repository": "https://github.com/owe-br/plugins",
   "license": "MIT",
   "keywords": ["browser", "chrome", "video", "recording", "demo", "enarro"],
   "icon": "./assets/logo.png",
-  "documentationUrl": "https://enarro.app",
-  "privacyPolicyUrl": "https://enarro.app/privacy",
-  "termsOfServiceUrl": "https://enarro.app/terms"
+  "documentationUrl": "https://enarro.owe.com.br",
+  "privacyPolicyUrl": "https://enarro.owe.com.br/privacy",
+  "termsOfServiceUrl": "https://enarro.owe.com.br/terms"
 }

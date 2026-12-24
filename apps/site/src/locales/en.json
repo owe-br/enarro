@@ -404,7 +404,7 @@
     "description": "What Enarro keeps on your computer, what goes to the AI and the voice you choose, and how to delete it.",
     "heading": "Privacy policy",
     "intro": "Enarro runs in your browser. Your videos and settings stay on your computer. What the AI and the voice need goes straight to the provider you choose.",
-    "notice": "Updated December 22, 2026.",
+    "notice": "Updated December 24, 2026.",
     "sections": [
       {
         "heading": "Who operates Enarro",
@@ -417,7 +417,7 @@
       {
         "heading": "What this policy covers",
         "paragraphs": [
-          "This policy covers enarro.app, the Enarro browser extension and its MCP bridge, the small program that lets an AI app on your computer ask Enarro for a video.",
+          "This policy covers enarro.owe.com.br, the Enarro browser extension and its MCP bridge, the small program that lets an AI app on your computer ask Enarro for a video.",
           "Enarro works without an account. Your recordings, messages, keys and passwords don't pass through a server of ours."
         ]
       },
@@ -464,7 +464,7 @@
       {
         "heading": "This website",
         "paragraphs": [
-          "Cloudflare hosts enarro.app. To deliver the pages and protect the site, it processes your internet address (IP), your browser details and the time of each request.",
+          "Cloudflare hosts enarro.owe.com.br. To deliver the pages and protect the site, it processes your internet address (IP), your browser details and the time of each request.",
           "On the pages in Portuguese, the Help panel comes from featury, our sister product. It receives your internet address and what you search for or write there.",
           "The site has no ads, visit analytics or optional cookies. It saves your choice of light or dark in your browser."
         ]

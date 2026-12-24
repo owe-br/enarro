@@ -2,23 +2,25 @@
 
 The texts and answers for the store's dashboard. Sending a version to review is done by hand.
 
+The store still shows 0.3.33, from when Enarro had an account and a server. Both are gone, so the next version replaces it.
+
 The first submission was rejected on 2026-12-20 for keyword spam: the descriptions listed AI providers by name. The descriptions below name none. Keep it that way in the dashboard. The short description comes from the package (`apps/extension/public/_locales`).
 
 Package: the `enarro-<version>-chrome.zip` file on the [latest release](https://github.com/owe-br/enarro/releases/latest).
 
 ## Identity
 
-| Field          | Value                               |
-| -------------- | ----------------------------------- |
-| Name           | Enarro                              |
-| Extension ID   | eaacffipoingejpojffdiifkkgffbaib    |
-| Homepage       | https://enarro.app/en               |
-| Privacy policy | https://enarro.app/en/privacy       |
-| Terms          | https://enarro.app/en/terms         |
-| Support URL    | https://enarro.app/en/privacy       |
-| Support email  | contato@openwings.com.br            |
-| Operator       | OPENWINGS AUTOMACAO COMERCIAL LTDA. |
-| CNPJ           | 63.852.648/0001-06                  |
+| Field          | Value                                |
+| -------------- | ------------------------------------ |
+| Name           | Enarro                               |
+| Extension ID   | eaacffipoingejpojffdiifkkgffbaib     |
+| Homepage       | https://enarro.owe.com.br/en         |
+| Privacy policy | https://enarro.owe.com.br/en/privacy |
+| Terms          | https://enarro.owe.com.br/en/terms   |
+| Support URL    | https://enarro.owe.com.br/en/privacy |
+| Support email  | contato@openwings.com.br             |
+| Operator       | OPENWINGS AUTOMACAO COMERCIAL LTDA.  |
+| CNPJ           | 63.852.648/0001-06                   |
 
 Store descriptions are plain text, not Markdown.
 
@@ -142,6 +144,6 @@ With AI: open https://example.com, click Enarro and paste a Google AI Studio key
 
 - [ ] Run the whole flow by hand in the packaged build with a real key.
 - [ ] Make the screenshots again (`bun run ext:shots`) and look at them.
-- [ ] Update the descriptions, the privacy answers and the reviewer notes in the dashboard.
-- [ ] Check that the privacy policy on enarro.app is the one in this version.
+- [ ] Update the addresses (homepage, privacy policy, support), the descriptions, the privacy answers and the reviewer notes in the dashboard.
+- [ ] Check that the privacy policy on enarro.owe.com.br is the one in this version.
 - [ ] Upload the zip and send it to review.

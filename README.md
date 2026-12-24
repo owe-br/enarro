@@ -12,7 +12,7 @@ It is free and open source. There is no account: you connect your own AI, and yo
 
 ## Install
 
-Enarro isn't in the Chrome Web Store yet.
+The Chrome Web Store still has an older version, 0.3.33, from when Enarro had an account. Until the store has the new one, install it from the zip:
 
 1. Download `enarro-<version>-chrome.zip` from the [latest release](https://github.com/owe-br/enarro/releases/latest) and unzip it.
 2. Open `chrome://extensions` and turn on Developer mode.
@@ -34,12 +34,12 @@ To record without AI, choose **Record without AI** and use the site yourself.
 
 Some platforms ask for a video before they approve your app. Enarro knows what each one wants to see:
 
-| Review                    | Guide                                          |
-| ------------------------- | ---------------------------------------------- |
-| Google OAuth verification | https://enarro.app/en/videos/google-oauth      |
-| Meta App Review           | https://enarro.app/en/videos/meta-app-review   |
-| TikTok app review         | https://enarro.app/en/videos/tiktok-app-review |
-| Slack Marketplace         | https://enarro.app/en/videos/slack-marketplace |
+| Review                    | Guide                                                 |
+| ------------------------- | ----------------------------------------------------- |
+| Google OAuth verification | https://enarro.owe.com.br/en/videos/google-oauth      |
+| Meta App Review           | https://enarro.owe.com.br/en/videos/meta-app-review   |
+| TikTok app review         | https://enarro.owe.com.br/en/videos/tiktok-app-review |
+| Slack Marketplace         | https://enarro.owe.com.br/en/videos/slack-marketplace |
 
 There are templates for a product tour, a how-to, a release demo and a bug report too. The reviewers decide on their own, so watch the video before you send it.
 
@@ -90,7 +90,7 @@ Load `apps/extension/dist/chrome-mv3` with **Load unpacked**. After another buil
 | ----------------- | ------------------------------------------------ |
 | `apps/extension`  | The Chrome extension                             |
 | `apps/mcp`        | `enarro-mcp`, the bridge for AI apps             |
-| `apps/site`       | [enarro.app](https://enarro.app)                 |
+| `apps/site`       | [enarro.owe.com.br](https://enarro.owe.com.br)   |
 | `packages/shared` | Contracts and templates all three use            |
 | `packages/ui`     | Colors, type, icons and the font                 |
 | `plugin`          | The plugin for Claude Code and other AI apps     |

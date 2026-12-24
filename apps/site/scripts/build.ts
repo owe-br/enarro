@@ -29,6 +29,8 @@ export const redirects = new Map([
 // The one third party is featury: the help panel behind the nav's Help link.
 export const securityHeaders = {
   "Cache-Control": "public, max-age=0, must-revalidate, no-transform",
+  // A .com.br address has no built-in HTTPS rule, so browsers learn it here.
+  "Strict-Transport-Security": "max-age=31536000",
   "X-Content-Type-Options": "nosniff",
   "Referrer-Policy": "strict-origin-when-cross-origin",
   "X-Frame-Options": "DENY",

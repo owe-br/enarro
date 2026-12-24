@@ -6,8 +6,8 @@ export const HELP = { url: "https://help.featury.app/olhary/enarro", locale: "pt
 
 /** A public widget key. It works only on this origin, and has visit counting, browser errors,
  * check-ins and the floating button off. */
-const ORIGIN = "https://enarro.app";
-const KEY = "fpk_gFdb8MXvy_WLKQztUhKzzaOAaZxzLi_3";
+const ORIGIN = "https://enarro.owe.com.br";
+const KEY = "fpk_f--eiDJ9o7mlwKIhipI1l8eAzWAwej6s";
 
 let loaded = false;
 

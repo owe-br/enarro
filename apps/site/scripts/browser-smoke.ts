@@ -11,6 +11,7 @@ import {
   filmChapters,
   filmDuration,
   locales,
+  origin,
   pageCopy,
   pages,
   route,
@@ -1323,10 +1324,10 @@ try {
   await page.click('.lang a[hreflang="pt-BR"]');
   await page.waitForSelector('html[lang="pt-BR"]');
   await page.click('footer a[href="/pt-BR/privacy"]');
-  await page.waitForSelector('link[rel="canonical"][href="https://enarro.app/pt-BR/privacy"]');
+  await page.waitForSelector(`link[rel="canonical"][href="${origin}/pt-BR/privacy"]`);
   await page.click(".lang summary");
   await page.click('.lang a[hreflang="es"]');
-  await page.waitForSelector('link[rel="canonical"][href="https://enarro.app/es/privacy"]');
+  await page.waitForSelector(`link[rel="canonical"][href="${origin}/es/privacy"]`);
 
   // 5b. Theme: Light, Dark or System, in the nav (the footer on a phone). A choice survives a reload
   // with no frame in the other theme, beats the system, flips the product mark and the toolbar

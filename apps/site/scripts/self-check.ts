@@ -271,7 +271,7 @@ try {
       );
       assert(!/<style|\sstyle=|\son\w+=/i.test(html), `${path}: no inline style or event handlers`);
       assert(html.includes('href="#main"'), `${path}: native skip link`);
-      assert(!html.includes("studio.enarro.app"), `${path}: no link to the closed Studio`);
+      assert(!html.includes("enarro.app"), `${path}: no link to the old address`);
       if (page === "home") {
         const store =
           'href="https://chromewebstore.google.com/detail/eaacffipoingejpojffdiifkkgffbaib"';
@@ -460,13 +460,13 @@ try {
   const sitemap = await Bun.file(resolve(dist, "sitemap.xml")).text();
   assert.equal((sitemap.match(/<url>/g) ?? []).length, locales.length * pages.length);
   assert(!sitemap.includes("404"));
-  assert(!sitemap.includes("studio.enarro.app"));
+  assert(!sitemap.includes("enarro.app"));
   for (const locale of locales)
     for (const page of pages)
       assert(sitemap.includes(`<loc>${origin}${route(locale, page)}</loc>`));
   assert((await Bun.file(resolve(dist, "robots.txt")).text()).includes(`${origin}/sitemap.xml`));
   // llms.txt: what Enarro is, then every public page, and nothing else. It names no store: the
-  // project docs say the extension is not in one yet.
+  // Chrome Web Store still has the old version, with an account.
   const llms = await Bun.file(resolve(dist, "llms.txt")).text();
   assert(llms.startsWith("# Enarro\n\n> "), "llms.txt opens with the name and a summary");
   assert(!llms.includes(String.fromCodePoint(0x2014)), "llms.txt: no em dash");

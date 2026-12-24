@@ -404,7 +404,7 @@
     "description": "Qué guarda Enarro en tu ordenador, qué va a la IA y a la voz que elijas, y cómo borrarlo.",
     "heading": "Política de privacidad",
     "intro": "Enarro funciona en tu navegador. Tus vídeos y ajustes se quedan en tu ordenador. Lo que necesitan la IA y la voz va directamente al proveedor que elijas.",
-    "notice": "Actualizado el 22 de diciembre de 2026.",
+    "notice": "Actualizado el 24 de diciembre de 2026.",
     "sections": [
       {
         "heading": "Quién opera Enarro",
@@ -417,7 +417,7 @@
       {
         "heading": "Qué cubre esta política",
         "paragraphs": [
-          "Esta política cubre enarro.app, la extensión Enarro y su puente MCP, el pequeño programa que permite a una app de IA de tu ordenador pedirle un vídeo a Enarro.",
+          "Esta política cubre enarro.owe.com.br, la extensión Enarro y su puente MCP, el pequeño programa que permite a una app de IA de tu ordenador pedirle un vídeo a Enarro.",
           "Enarro funciona sin cuenta. Tus grabaciones, mensajes, claves y contraseñas no pasan por un servidor nuestro."
         ]
       },
@@ -464,7 +464,7 @@
       {
         "heading": "Este sitio web",
         "paragraphs": [
-          "Cloudflare aloja enarro.app. Para entregar las páginas y proteger el sitio, procesa tu dirección de internet (IP), los datos de tu navegador y la hora de cada acceso.",
+          "Cloudflare aloja enarro.owe.com.br. Para entregar las páginas y proteger el sitio, procesa tu dirección de internet (IP), los datos de tu navegador y la hora de cada acceso.",
           "En las páginas en portugués, el panel de Ayuda viene de featury, nuestro producto hermano. Recibe tu dirección de internet y lo que buscas o escribes ahí.",
           "El sitio no tiene anuncios, medición de visitas ni cookies opcionales. Guarda en tu navegador si prefieres el tema claro u oscuro."
         ]
