@@ -77,7 +77,7 @@ One language per video. The plan, the agent's messages, captions, guide and voic
 - Recordings, chats and settings live in the extension's local storage until the person deletes them. Removing the extension deletes them all. There is no upload and no share link: the person downloads the file and puts it where the reviewer or the reader needs it.
 - The site (enarro.owe.com.br) has a home page and one page per reviewed kind of video, in three languages, built from the same templates the extension uses. In Portuguese, a Help link in the top bar opens the help center (help.featury.app/olhary/enarro) in a featury panel beside the link, and featury receives what the person searches for or comments on there. The help pages exist only in Portuguese.
 - Free, under the MIT license. No plans, prices or paid features.
-- The Chrome Web Store still has 0.3.33, the last version with an account. The current zip is on the GitHub releases page.
+- People install it from the Chrome Web Store, which has had the version without an account since 2026-12-26 (0.4.1). Each version is also a zip on the GitHub releases page.
 
 ## Voice and brand
 

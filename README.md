@@ -12,13 +12,13 @@ It is free and open source. There is no account: you connect your own AI, and yo
 
 ## Install
 
-The Chrome Web Store still has an older version, 0.3.33, from when Enarro had an account. Until the store has the new one, install it from the zip:
+Open [Enarro in the Chrome Web Store](https://chromewebstore.google.com/detail/eaacffipoingejpojffdiifkkgffbaib) and press **Add to Chrome**. It needs desktop Chrome or another Chromium browser, version 118 or newer.
+
+A new version can reach GitHub some days before the store. To install it from the zip:
 
 1. Download `enarro-<version>-chrome.zip` from the [latest release](https://github.com/owe-br/enarro/releases/latest) and unzip it.
 2. Open `chrome://extensions` and turn on Developer mode.
 3. Press **Load unpacked** and pick the unzipped folder.
-
-It needs desktop Chrome or another Chromium browser, version 118 or newer.
 
 ## Record your first video
 

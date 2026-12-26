@@ -2,7 +2,7 @@
 
 The texts and answers for the store's dashboard. Sending a version to review is done by hand.
 
-The store still shows 0.3.33, from when Enarro had an account and a server. Both are gone, so the next version replaces it.
+The store has 0.4.1 since 2026-12-26. Its privacy policy link still has the old address, https://enarro.app/en/privacy, which redirects until enarro.app expires on 2027-10-25. Change it when you send the next version.
 
 The first submission was rejected on 2026-12-20 for keyword spam: the descriptions listed AI providers by name. The descriptions below name none. Keep it that way in the dashboard. The short description comes from the package (`apps/extension/public/_locales`).
 
